@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 const items = [
   { label: "Location", value: "Dholera Smart City" },
   { label: "Site visits", value: "Personally guided" },
-  { label: "Our promise", value: "Clear titles first" },
+  { label: "Our promise", value: "Verified documentation" },
   { label: "Response time", value: "Within 24 hours" },
 ];
 

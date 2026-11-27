@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { EnquireForm } from "@/components/EnquireForm";
+import { Reveal } from "@/components/Reveal";
 import { TrustStrip } from "@/components/TrustStrip";
 
 const whyDholera = [
@@ -85,13 +86,23 @@ export default function Home() {
 
       <main id="top">
         <section className="grain relative min-h-[100svh] overflow-hidden bg-forest text-cream">
+          <div aria-hidden className="absolute inset-0">
+            <Image
+              src="/hero-dholera.jpg"
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="hero-kenburns object-cover object-center"
+            />
+          </div>
           <div
             aria-hidden
-            className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_20%,#1d4d38_0%,transparent_45%),radial-gradient(ellipse_at_80%_70%,#0a1f17_0%,#0f3326_55%)]"
+            className="hero-veil absolute inset-0 bg-[linear-gradient(105deg,rgba(11,35,25,0.88)_0%,rgba(15,51,38,0.72)_42%,rgba(15,51,38,0.45)_100%)]"
           />
           <div
             aria-hidden
-            className="absolute -right-24 top-24 h-[28rem] w-[28rem] rounded-full bg-gold/10 blur-3xl"
+            className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_30%,rgba(184,146,74,0.12),transparent_50%)]"
           />
           <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-end px-5 pb-16 pt-28 md:px-8 md:pb-24">
             <div className="anim-rise max-w-xl">
@@ -104,8 +115,8 @@ export default function Home() {
                   priority
                 />
               </div>
-              <p className="anim-rise anim-rise-delay-1 max-w-md font-sans text-base leading-relaxed text-cream/80 md:text-lg">
-                Land advisory for Dholera Smart City — clear titles, honest
+              <p className="anim-rise anim-rise-delay-1 max-w-md font-sans text-base leading-relaxed text-cream/85 md:text-lg">
+                Land advisory for Dholera Smart City — verified papers, honest
                 counsel, and site visits before you commit.
               </p>
               <div className="anim-rise anim-rise-delay-2 mt-8 flex flex-wrap gap-3">
@@ -119,7 +130,7 @@ export default function Home() {
                   href="https://wa.me/918595111222"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="border border-cream/30 px-6 py-3.5 text-sm font-semibold tracking-[0.08em] text-cream uppercase transition hover:border-gold hover:text-gold"
+                  className="border border-cream/40 px-6 py-3.5 text-sm font-semibold tracking-[0.08em] text-cream uppercase transition hover:border-gold hover:text-gold"
                 >
                   WhatsApp
                 </a>
@@ -132,7 +143,7 @@ export default function Home() {
 
         <section id="dholera" className="bg-cream px-5 py-20 md:px-8 md:py-28">
           <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-[0.9fr_1.1fr] md:gap-16">
-            <div>
+            <Reveal>
               <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">
                 Why Dholera
               </p>
@@ -143,16 +154,18 @@ export default function Home() {
                 Dholera Smart City is shaped for manufacturing, logistics, and
                 residential growth — with infrastructure still compounding.
               </p>
-            </div>
+            </Reveal>
             <ul className="space-y-0 border-t border-forest/15">
-              {whyDholera.map((item) => (
-                <li
+              {whyDholera.map((item, i) => (
+                <Reveal
                   key={item}
+                  as="li"
+                  delayMs={i * 70}
                   className="flex gap-4 border-b border-forest/15 py-4 text-[15px] leading-snug text-forest/85"
                 >
                   <span className="mt-1 h-1.5 w-1.5 shrink-0 bg-gold" />
                   {item}
-                </li>
+                </Reveal>
               ))}
             </ul>
           </div>
@@ -160,21 +173,22 @@ export default function Home() {
 
         <section id="ethique" className="bg-forest px-5 py-20 text-cream md:px-8 md:py-28">
           <div className="mx-auto max-w-6xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">
-              Why Ethique
-            </p>
-            <h2 className="mt-4 max-w-2xl font-display text-4xl leading-tight md:text-5xl">
-              Your ethical partner — not another brochure factory.
-            </h2>
-            <div className="gold-rule my-10 max-w-xs" />
+            <Reveal>
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">
+                Why Ethique
+              </p>
+              <h2 className="mt-4 max-w-2xl font-display text-4xl leading-tight md:text-5xl">
+                Your ethical partner — not another brochure factory.
+              </h2>
+              <div className="gold-rule my-10 max-w-xs" />
+            </Reveal>
             <div className="grid gap-x-10 gap-y-8 md:grid-cols-2">
-              {whyEthique.map((item) => (
-                <p
-                  key={item}
-                  className="border-l border-gold/50 pl-5 text-[15px] leading-relaxed text-cream/80"
-                >
-                  {item}
-                </p>
+              {whyEthique.map((item, i) => (
+                <Reveal key={item} delayMs={i * 80}>
+                  <p className="border-l border-gold/50 pl-5 text-[15px] leading-relaxed text-cream/80">
+                    {item}
+                  </p>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -182,28 +196,29 @@ export default function Home() {
 
         <section className="bg-cream px-5 py-20 md:px-8 md:py-28">
           <div className="mx-auto max-w-6xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">
-              Offerings
-            </p>
-            <h2 className="mt-4 font-display text-4xl text-forest md:text-5xl">
-              What we help you acquire
-            </h2>
+            <Reveal>
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">
+                Offerings
+              </p>
+              <h2 className="mt-4 font-display text-4xl text-forest md:text-5xl">
+                What we help you acquire
+              </h2>
+            </Reveal>
             <div className="mt-12 divide-y divide-forest/15 border-y border-forest/15">
               {offerings.map((item, i) => (
-                <div
-                  key={item.title}
-                  className="grid gap-3 py-8 md:grid-cols-[8rem_1fr_1.2fr] md:items-baseline md:gap-8"
-                >
-                  <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-forest/40">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="font-display text-2xl text-forest md:text-3xl">
-                    {item.title}
-                  </h3>
-                  <p className="text-[15px] leading-relaxed text-forest/70">
-                    {item.copy}
-                  </p>
-                </div>
+                <Reveal key={item.title} delayMs={i * 90}>
+                  <div className="grid gap-3 py-8 md:grid-cols-[8rem_1fr_1.2fr] md:items-baseline md:gap-8">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-forest/40">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="font-display text-2xl text-forest md:text-3xl">
+                      {item.title}
+                    </h3>
+                    <p className="text-[15px] leading-relaxed text-forest/70">
+                      {item.copy}
+                    </p>
+                  </div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -211,15 +226,17 @@ export default function Home() {
 
         <section id="process" className="bg-cream-deep px-5 py-20 md:px-8 md:py-28">
           <div className="mx-auto max-w-6xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">
-              How to buy
-            </p>
-            <h2 className="mt-4 font-display text-4xl text-forest md:text-5xl">
-              Five clear steps
-            </h2>
+            <Reveal>
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">
+                How to buy
+              </p>
+              <h2 className="mt-4 font-display text-4xl text-forest md:text-5xl">
+                Five clear steps
+              </h2>
+            </Reveal>
             <ol className="mt-12 grid gap-8 md:grid-cols-5 md:gap-4">
-              {steps.map((step) => (
-                <li key={step.n} className="relative">
+              {steps.map((step, i) => (
+                <Reveal key={step.n} as="li" delayMs={i * 100} className="relative">
                   <p className="font-mono text-[11px] tracking-[0.18em] text-gold">
                     {step.n}
                   </p>
@@ -229,7 +246,7 @@ export default function Home() {
                   <p className="mt-2 text-sm leading-relaxed text-forest/65">
                     {step.copy}
                   </p>
-                </li>
+                </Reveal>
               ))}
             </ol>
           </div>
@@ -237,7 +254,7 @@ export default function Home() {
 
         <section id="enquire" className="bg-forest px-5 py-20 text-cream md:px-8 md:py-28">
           <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-2 md:gap-16">
-            <div>
+            <Reveal>
               <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">
                 Enquire
               </p>
@@ -264,8 +281,10 @@ export default function Home() {
                 </p>
                 <p className="text-cream/55">Contact · Ashish JP</p>
               </div>
-            </div>
-            <EnquireForm />
+            </Reveal>
+            <Reveal delayMs={120}>
+              <EnquireForm />
+            </Reveal>
           </div>
         </section>
       </main>

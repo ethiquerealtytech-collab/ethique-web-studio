@@ -23,7 +23,7 @@ const mono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   title: "Ethique Realty | Your Ethical Partner",
   description:
-    "Ethique Realty — premium land advisory for Dholera Smart City. Clear titles, guided site visits, and ethical investment support.",
+    "Ethique Realty — premium land advisory for Dholera Smart City. Verified documentation, guided site visits, and ethical investment support.",
   openGraph: {
     title: "Ethique Realty",
     description: "Your ethical partner for Dholera Smart City plots.",

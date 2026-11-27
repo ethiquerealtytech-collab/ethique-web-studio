@@ -74,8 +74,35 @@ body {
   }
 }
 
+@keyframes kenburns {
+  from {
+    transform: scale(1.08) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.18) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@keyframes soft-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 .anim-rise {
   animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-kenburns {
+  animation: kenburns 22s ease-out both;
+  will-change: transform;
+}
+
+.hero-veil {
+  animation: soft-fade 1.4s ease both;
 }
 
 .anim-rise-delay-1 {
@@ -130,6 +157,8 @@ body {
   .anim-rise-delay-1,
   .anim-rise-delay-2,
   .anim-rise-delay-3,
+  .hero-kenburns,
+  .hero-veil,
   .trust-cell,
   .reveal {
     animation: none;
