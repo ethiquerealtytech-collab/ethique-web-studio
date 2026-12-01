@@ -13,18 +13,20 @@ studio/
   instructions/        How we build & deploy
   designs/             Per-site briefs & notes
 sites/
-  dholera-sir-gyan/    Next.js site
+  ethique-realty/      Next.js site (first live site)
 ```
 
-## Dholera SIR Gyan
+## Ethique Realty
 
 ```bash
-cd sites/dholera-sir-gyan
+cd sites/ethique-realty
 npm install
 npm run dev
 ```
 
-`sites/ethique-realty` moved to `swan-engine/gaia-sites/ethique-realty`.
+Live: https://ethique-realty.vercel.app
+
+`sites/dholera-sir-gyan` moved to `swan-engine/gaia-sites/dholera-sir-gyan`.
 
 ## New site
 
