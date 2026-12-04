@@ -74,14 +74,18 @@ export function SiteHeader({ locale = "en" }: Props) {
             <a
               key={link.href}
               href={link.href}
-              className={solid ? "hover:text-cognac" : "hover:text-cognac-soft"}
+              className={solid ? "hover:text-mehroon" : "hover:text-mehroon-soft"}
             >
               {link.label}
             </a>
           ))}
           <a
             href={t.langHref}
-            className={solid ? "text-cognac hover:text-cognac-soft" : "text-gold-soft hover:text-gold"}
+            className={
+              solid
+                ? "text-mehroon hover:text-mehroon-soft"
+                : "text-gold-soft hover:text-gold"
+            }
           >
             {t.langLabel}
           </a>
@@ -93,7 +97,7 @@ export function SiteHeader({ locale = "en" }: Props) {
           <a
             href={t.langHref}
             className={`font-mono text-[11px] uppercase tracking-[0.14em] ${
-              solid ? "text-cognac" : "text-gold-soft"
+              solid ? "text-mehroon" : "text-gold-soft"
             }`}
           >
             {t.langLabel}
@@ -101,7 +105,7 @@ export function SiteHeader({ locale = "en" }: Props) {
           <a
             href="tel:+918595111222"
             className={`font-mono text-[11px] uppercase tracking-[0.14em] ${
-              solid ? "text-forest" : "text-cognac-soft"
+              solid ? "text-forest" : "text-mehroon-soft"
             }`}
           >
             {t.call}

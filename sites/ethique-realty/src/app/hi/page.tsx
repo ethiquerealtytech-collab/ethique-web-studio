@@ -425,7 +425,7 @@ export default function HindiHome() {
         href="https://wa.me/918595111222"
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-5 right-5 z-50 bg-cognac px-4 py-3 font-mono text-[11px] uppercase tracking-[0.14em] text-cream shadow-lg transition hover:bg-cognac-soft"
+        className="btn-cta fixed bottom-5 right-5 z-50 shadow-lg"
       >
         WhatsApp
       </a>

@@ -11,10 +11,15 @@
   --gold-soft: #d4b16c;
   --cognac: #6b4a2f;
   --cognac-soft: #8a6545;
+  /* Mehroon accent (requested signal) */
+  --mehroon-from: #b31217;
+  --mehroon-to: #e52d27;
+  --mehroon: #c71f1f;
+  --mehroon-soft: #e52d27;
+  --mehroon-gradient: linear-gradient(to right, #b31217, #e52d27);
   --mist: rgba(243, 235, 224, 0.72);
   --background: var(--cream);
   --foreground: var(--ink);
-  /* Craft rhythm inspired by Ananda site quality (not Ananda colours) */
   --btn-radius: 0;
   --btn-height: 48px;
   --btn-min-width: 120px;
@@ -36,6 +41,8 @@
   --color-gold-soft: var(--gold-soft);
   --color-cognac: var(--cognac);
   --color-cognac-soft: var(--cognac-soft);
+  --color-mehroon: var(--mehroon);
+  --color-mehroon-soft: var(--mehroon-soft);
   --font-display: var(--font-display);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
@@ -81,18 +88,19 @@ body {
   min-width: var(--btn-min-width);
   padding: 0 var(--btn-pad-x);
   border-radius: var(--btn-radius);
-  background: var(--cognac);
-  color: var(--cream);
+  background: var(--mehroon-from);
+  background-image: var(--mehroon-gradient);
+  color: #fff;
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  transition: background-color 0.2s ease;
+  transition: filter 0.2s ease, opacity 0.2s ease;
 }
 
 .btn-cta:hover {
-  background: var(--cognac-soft);
+  filter: brightness(1.06);
 }
 
 .btn-ghost {
@@ -116,12 +124,20 @@ body {
 }
 
 .btn-ghost:hover {
-  border-color: var(--cognac-soft);
-  color: var(--cognac-soft);
+  border-color: var(--mehroon-soft);
+  color: var(--mehroon-soft);
+}
+
+.accent-mehroon {
+  color: var(--mehroon);
+}
+
+.accent-rule-mehroon {
+  background: var(--mehroon-gradient);
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--cognac) 35%, transparent);
+  background: color-mix(in srgb, var(--mehroon) 28%, transparent);
   color: var(--ink);
 }
 
@@ -164,14 +180,14 @@ body {
   font-style: italic;
   font-size: 1.125rem;
   line-height: 1;
-  color: var(--cognac);
+  color: var(--mehroon);
 }
 
 .chapter-mark::before {
   content: "";
   width: 1.75rem;
-  height: 1px;
-  background: var(--cognac);
+  height: 2px;
+  background: var(--mehroon-gradient);
   align-self: center;
 }
 
@@ -255,8 +271,8 @@ body {
   width: 1px;
   background: linear-gradient(
     180deg,
-    var(--cognac),
-    color-mix(in srgb, var(--cognac) 40%, var(--beige))
+    var(--mehroon-from),
+    color-mix(in srgb, var(--mehroon-to) 45%, var(--beige))
   );
 }
 
