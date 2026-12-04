@@ -3,7 +3,7 @@
 
 This site sits inside a larger git repo. The **binding** agent/developer rules are in the repo-root `AGENTS.md` (think-twice gate, skills-first, learn from mistakes / open to feedback, simple Indian English with no em dashes, continuous improvement of skills/docs, Gaia commit identity).
 
-Follow that file. Do not develop blindly. Suggest and use project skills. Leave prompts/skills/docs better when you change code. Stay open to feedback and revise the path when a better one appears. Never use em dashes in copy. Keep language simple.
+Follow that file. Do not develop blindly. Suggest and use project skills. Leave prompts/skills/docs better when you change code. Stay open to feedback and revise the path when a better one appears. Never use em dashes in copy. Keep language simple for Indian readers.
 <!-- END:repo-agent-doctrine -->
 
 <!-- BEGIN:nextjs-agent-rules -->

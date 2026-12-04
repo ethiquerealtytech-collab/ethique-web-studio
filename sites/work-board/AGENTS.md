@@ -6,7 +6,7 @@ This file is binding for every human developer and every coding agent working in
 
 **Do not develop blindly.** Before writing or changing production code, you must pause, think twice, and justify the work.
 
-Any change to this codebase is incomplete unless it also leaves the **supporting agent infrastructure** better than you found it — skills, prompts, docs, checklists, and repo instructions — whenever that is relevant.
+Any change to this codebase is incomplete unless it also leaves the **supporting agent infrastructure** better than you found it (skills, prompts, docs, checklists, and repo instructions) whenever that is relevant.
 
 Development here is not “ship a feature and leave.” Development here is continuous professional improvement of:
 
@@ -34,7 +34,7 @@ If you skip this gate, you are out of process.
 
 ## Skills-first development (required)
 
-Project skills live under `.agents/skills/` (and agent copies). They exist to raise the bar — use them.
+Project skills live under `.agents/skills/` (and agent copies). They exist to raise the bar. Use them.
 
 - **Before UI / motion / landing work:** load and follow relevant skills (`design-taste-frontend`, `web-design-guidelines`, GSAP skills as applicable).
 - **Suggest skill usage** when a request would benefit from a skill that is installed but unused. Do not silently ignore them.
@@ -60,7 +60,7 @@ Do not copy `.agents/` between repos as a substitute for `npx skills add` in tha
 Every meaningful session should leave breadcrumbs for the next professional:
 
 - Fix or extend outdated instructions in `AGENTS.md`, README, studio docs, or skill references when you discover drift.
-- If you invent a useful checklist, decision rule, or anti-pattern note — write it down in-repo.
+- If you invent a useful checklist, decision rule, or anti-pattern note, write it down in-repo.
 - Prefer durable repo artifacts over one-off chat answers.
 - When you correct a mistake, encode the prevention (doc, skill note, lint, test, or checklist) so it does not recur.
 
@@ -72,9 +72,9 @@ Every meaningful session should leave breadcrumbs for the next professional:
 
 We improve by iteration, not ego.
 
-- **Treat mistakes as signal.** When something breaks, ships poorly, or gets corrected — capture what went wrong and what “better next time” looks like (in docs, skills, tests, or this file).
+- **Treat mistakes as signal.** When something breaks, ships poorly, or gets corrected, capture what went wrong and what “better next time” looks like (in docs, skills, tests, or this file).
 - **Stay open to feedback.** Human review, user reactions, deploy failures, SEO/a11y notes, and peer critique override prior assumptions. Do not defend a weak approach just because it was already coded.
-- **Update the path when a better one appears.** If a cleaner architecture, clearer prompt, stronger skill usage, or simpler UX becomes obvious — say so and steer toward it. “We already started” is not a reason to keep a worse plan.
+- **Update the path when a better one appears.** If a cleaner architecture, clearer prompt, stronger skill usage, or simpler UX becomes obvious, say so and steer toward it. “We already started” is not a reason to keep a worse plan.
 - **Prefer the best professional path available now**, even if that means revising earlier work in this session. Continuous improvement beats sunk-cost stubbornness.
 - **Close the loop.** After feedback or a mistake: fix the issue, record the lesson, and adjust process/skills so the same miss is harder to repeat.
 
@@ -103,10 +103,10 @@ Verify with `git log -1 --format='%an <%ae>'` before pushing.
 
 Target readers are mostly in India. **Simple English wins.**
 
-- **Never use the em dash (`—`).** It reads as AI-generated. Use a comma, period, colon, or parentheses instead. Also avoid en dashes (`–`) in marketing copy unless needed in a number range.
-- **Keep words short and plain.** No heavy, fancy, or “corporate poet” vocabulary. Prefer everyday words an Indian reader understands quickly (including first-time land / SIR researchers).
+- **Never use the em dash (`—`).** It looks AI-written. Use a comma, period, colon, or parentheses instead. Also avoid en dashes (`–`) in marketing copy unless needed in a number range (like 2024-2026).
+- **Keep words short and plain.** No heavy or fancy words. Prefer everyday words an Indian reader understands quickly (including first-time land / SIR researchers).
 - **Short sentences.** One idea per sentence when you can. Cut filler.
-- **No fake-smart tone.** Avoid stacked abstractions, buzzwords, and ornate phrasing that sounds generated.
+- **No fake-smart tone.** Avoid buzzwords and ornate phrasing that sounds generated.
 - Apply this to **UI copy, README, marketing pages, session scripts, and agent-written docs** in this repo.
 
 Bad: `Know the region — then decide with clarity.`  
