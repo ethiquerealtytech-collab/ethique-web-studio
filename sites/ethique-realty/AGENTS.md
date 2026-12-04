@@ -1,3 +1,11 @@
+<!-- BEGIN:repo-agent-doctrine -->
+# Repo doctrine (read first)
+
+This site sits inside a larger git repo. The **binding** agent/developer rules are in the repo-root `AGENTS.md` (think-twice gate, skills-first, continuous improvement of skills/docs, Gaia commit identity).
+
+Follow that file. Do not develop blindly. Suggest and use project skills. Leave prompts/skills/docs better when you change code.
+<!-- END:repo-agent-doctrine -->
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

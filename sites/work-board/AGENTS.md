@@ -1,0 +1,98 @@
+# Agent & developer instructions
+
+This file is binding for every human developer and every coding agent working in this repository.
+
+## Non-negotiable operating standard
+
+**Do not develop blindly.** Before writing or changing production code, you must pause, think twice, and justify the work.
+
+Any change to this codebase is incomplete unless it also leaves the **supporting agent infrastructure** better than you found it — skills, prompts, docs, checklists, and repo instructions — whenever that is relevant.
+
+Development here is not “ship a feature and leave.” Development here is continuous professional improvement of:
+
+1. The product / code
+2. The prompts and skills that guide future work
+3. The docs and process that prevent repeated mistakes
+
+If you cannot explain how your change improves at least one of those layers (and does not degrade the others), stop and rethink.
+
+---
+
+## Think twice gate (required before coding)
+
+Before implementing, answer these out loud (or in the PR / session notes):
+
+1. **Why now?** What problem are we solving, and for whom?
+2. **What skill applies?** Which installed project skill(s) should steer this work? Name them.
+3. **What could go wrong?** Regressions, SEO, a11y, performance, brand, deploy author, secrets.
+4. **What will we leave better?** Code quality, tests, docs, skill notes, AGENTS.md, checklists.
+5. **Is this the smallest professional change?** Prefer focused diffs over drive-by rewrites.
+
+If you skip this gate, you are out of process.
+
+---
+
+## Skills-first development (required)
+
+Project skills live under `.agents/skills/` (and agent copies). They exist to raise the bar — use them.
+
+- **Before UI / motion / landing work:** load and follow relevant skills (`design-taste-frontend`, `web-design-guidelines`, GSAP skills as applicable).
+- **Suggest skill usage** when a request would benefit from a skill that is installed but unused. Do not silently ignore them.
+- **Propose skill / prompt improvements** when you hit a gap, ambiguity, or repeated failure mode. Prefer updating skill docs or this AGENTS.md over tribal knowledge in chat.
+- **Never treat skills as optional decoration.** If a skill conflicts with a hard product constraint, call out the conflict explicitly and resolve it deliberately.
+
+### Install skills per repo (not shared)
+
+Skills are **not** shared across repos. Install them separately inside each git repo (and each site app directory you open as a project):
+
+```bash
+npx skills add https://github.com/greensock/gsap-skills --all
+npx skills add vercel-labs/agent-skills@web-design-guidelines --all
+npx skills add Leonxlnx/taste-skill@design-taste-frontend --all
+```
+
+Do not copy `.agents/` between repos as a substitute for `npx skills add` in that repo.
+
+---
+
+## Continuous improvement of agent infra
+
+Every meaningful session should leave breadcrumbs for the next professional:
+
+- Fix or extend outdated instructions in `AGENTS.md`, README, studio docs, or skill references when you discover drift.
+- If you invent a useful checklist, decision rule, or anti-pattern note — write it down in-repo.
+- Prefer durable repo artifacts over one-off chat answers.
+- When you correct a mistake, encode the prevention (doc, skill note, lint, test, or checklist) so it does not recur.
+
+**Definition of done** for non-trivial work includes: code works **and** future agents/developers are less likely to mess up the same area.
+
+---
+
+## Git commit identity (required)
+
+Hobby Vercel blocks deploys when the commit author is not the Gaia GitHub user on these private / linked repos.
+
+**Every commit in this repo must use:**
+
+```bash
+git config --local user.name "gaiarealestate"
+git config --local user.email "gaia.dholerarealestate@gmail.com"
+```
+
+- `user.name`: `gaiarealestate`
+- `user.email`: `gaia.dholerarealestate@gmail.com`
+
+Do **not** commit as `vaibhavgt`, `ethiquerealtytech-collab`, or any other account.  
+Verify with `git log -1 --format='%an <%ae>'` before pushing.
+
+---
+
+## Professional bar
+
+- Prefer clarity over cleverness.
+- Prefer reversible, reviewable commits.
+- Prefer evidence (build, lint, browser check) over assumption.
+- Prefer matching existing architecture over introducing parallel systems.
+- Refuse sloppy “AI slop” UI, invented facts, and unowned secrets.
+
+If pressed to rush past this file: push back once, document the risk, then proceed only with explicit human override.
