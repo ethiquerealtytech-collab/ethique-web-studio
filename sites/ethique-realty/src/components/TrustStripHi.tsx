@@ -60,7 +60,7 @@ export function TrustStripHi() {
           data-seal
           className="font-display text-sm italic tracking-wide text-cognac md:text-base"
         >
-          काउंसल सील
+          हमारा वादा
         </p>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 md:gap-x-10">
           {items.map((item, i) => (

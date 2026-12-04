@@ -12,12 +12,6 @@
   --gold-soft: #d4b16c;
   --cognac: #6b4a2f;
   --cognac-soft: #8a6545;
-  /* Mehroon accent (requested signal) */
-  --mehroon-from: #b31217;
-  --mehroon-to: #e52d27;
-  --mehroon: #c71f1f;
-  --mehroon-soft: #e52d27;
-  --mehroon-gradient: linear-gradient(to right, #b31217, #e52d27);
   --mist: rgba(241, 232, 216, 0.72);
   --background: var(--cream);
   --foreground: var(--ink);
@@ -42,8 +36,6 @@
   --color-gold-soft: var(--gold-soft);
   --color-cognac: var(--cognac);
   --color-cognac-soft: var(--cognac-soft);
-  --color-mehroon: var(--mehroon);
-  --color-mehroon-soft: var(--mehroon-soft);
   --font-display: var(--font-display);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
@@ -184,27 +176,19 @@ body {
   }
 }
 
-.section-mehroon-wash {
+/* Soft warm band: cognac-tinted beige, not mehroon */
+.section-warm {
   background:
     linear-gradient(
       180deg,
-      color-mix(in srgb, var(--mehroon-from) 10%, var(--cream)) 0%,
-      color-mix(in srgb, var(--mehroon-to) 6%, var(--beige)) 100%
+      color-mix(in srgb, var(--cognac) 8%, var(--beige)) 0%,
+      var(--cream) 100%
     );
 }
 
-.section-mehroon-deep {
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--mehroon-from) 88%, #1a0505) 0%,
-    color-mix(in srgb, var(--mehroon-to) 75%, #2a0a0a) 100%
-  );
-  color: var(--cream);
-}
-
 ::selection {
-  background: color-mix(in srgb, var(--mehroon) 28%, transparent);
-  color: var(--ink);
+  background: color-mix(in srgb, var(--cognac) 28%, transparent);
+  color: var(--cream);
 }
 
 .grain {
@@ -237,24 +221,13 @@ body {
   will-change: transform;
 }
 
-/* Chapter mark: replaces mono gold eyebrows */
+/* Chapter mark: italic label only, no dash prefix */
 .chapter-mark {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.75rem;
   font-family: var(--font-display), Georgia, serif;
   font-style: italic;
   font-size: 1.125rem;
   line-height: 1;
   color: var(--cognac);
-}
-
-.chapter-mark::before {
-  content: "";
-  width: 1.75rem;
-  height: 1px;
-  background: var(--cognac);
-  align-self: center;
 }
 
 .corner-frame {

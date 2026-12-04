@@ -14,7 +14,7 @@ const items = [
   { label: "Reply", value: "Within 24 hours" },
 ];
 
-/** Single assurance seal ribbon: not a 4-cell trust grid */
+/** Promise strip: not a 4-cell trust grid */
 export function TrustStrip() {
   const ref = useRef<HTMLElement>(null);
 
@@ -55,14 +55,14 @@ export function TrustStrip() {
     <section
       ref={ref}
       className="border-y border-cognac/15 bg-beige"
-      aria-label="Assurance"
+      aria-label="Our promise"
     >
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-5 px-5 py-6 md:px-8 md:py-7">
         <p
           data-seal
           className="font-display text-sm italic tracking-wide text-cognac md:text-base"
         >
-          Counsel seal
+          Our promise
         </p>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 md:gap-x-10">
           {items.map((item, i) => (

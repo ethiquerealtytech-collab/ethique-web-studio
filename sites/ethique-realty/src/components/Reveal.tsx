@@ -7,18 +7,14 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
+/** Restrained entrances for counsel-grade pages. */
 export type RevealVariant =
   | "rise"
-  | "blur"
+  | "fade"
   | "slide-start"
   | "slide-end"
-  | "scale"
-  | "clip-wipe"
-  | "mask-up"
-  | "drop"
-  | "skew"
-  | "zoom-out"
-  | "rotate";
+  | "soft-scale"
+  | "soft-blur";
 
 type Tone = "default" | "premium";
 
@@ -27,134 +23,54 @@ type Props = {
   className?: string;
   delayMs?: number;
   as?: ElementType;
-  /** Named entrance. Prefer this over tone for distinct section motion. */
   variant?: RevealVariant;
-  /** @deprecated use variant. premium → blur, default → rise */
+  /** @deprecated use variant. premium → soft-blur, default → rise */
   tone?: Tone;
 };
 
-const CLEAR =
-  "filter,clipPath,transform,x,y,scale,rotation,skewY,skewX";
+const CLEAR = "filter,transform,x,y,scale";
 
 function fromState(variant: RevealVariant): gsap.TweenVars {
   switch (variant) {
-    case "blur":
-      return {
-        autoAlpha: 0,
-        y: 48,
-        scale: 0.97,
-        filter: "blur(10px)",
-      };
+    case "fade":
+      return { autoAlpha: 0 };
     case "slide-start":
-      return { autoAlpha: 0, x: -72, y: 8 };
+      return { autoAlpha: 0, x: -28 };
     case "slide-end":
-      return { autoAlpha: 0, x: 72, y: 8 };
-    case "scale":
-      return { autoAlpha: 0, scale: 0.78, y: 24 };
-    case "clip-wipe":
-      return {
-        autoAlpha: 1,
-        clipPath: "inset(0 100% 0 0)",
-      };
-    case "mask-up":
-      return {
-        autoAlpha: 1,
-        clipPath: "inset(100% 0 0 0)",
-      };
-    case "drop":
-      return { autoAlpha: 0, y: -56, scale: 1.04 };
-    case "skew":
-      return { autoAlpha: 0, y: 40, skewY: 5 };
-    case "zoom-out":
-      return { autoAlpha: 0, scale: 1.18, filter: "blur(6px)" };
-    case "rotate":
-      return { autoAlpha: 0, y: 36, rotation: 3.5, transformOrigin: "left bottom" };
+      return { autoAlpha: 0, x: 28 };
+    case "soft-scale":
+      return { autoAlpha: 0, y: 16, scale: 0.98 };
+    case "soft-blur":
+      return { autoAlpha: 0, y: 24, filter: "blur(6px)" };
     case "rise":
     default:
-      return { autoAlpha: 0, y: 32 };
+      return { autoAlpha: 0, y: 24 };
   }
 }
 
 function toState(variant: RevealVariant): gsap.TweenVars {
+  const base = {
+    autoAlpha: 1,
+    x: 0,
+    y: 0,
+    scale: 1,
+    filter: "blur(0px)",
+    ease: "power2.out" as const,
+  };
+
   switch (variant) {
-    case "blur":
-      return {
-        autoAlpha: 1,
-        y: 0,
-        scale: 1,
-        filter: "blur(0px)",
-        duration: 1.15,
-        ease: "power3.out",
-      };
+    case "fade":
+      return { ...base, duration: 0.7 };
     case "slide-start":
     case "slide-end":
-      return {
-        autoAlpha: 1,
-        x: 0,
-        y: 0,
-        duration: 0.95,
-        ease: "power3.out",
-      };
-    case "scale":
-      return {
-        autoAlpha: 1,
-        scale: 1,
-        y: 0,
-        duration: 0.9,
-        ease: "back.out(1.4)",
-      };
-    case "clip-wipe":
-      return {
-        clipPath: "inset(0 0% 0 0)",
-        duration: 1.05,
-        ease: "power4.inOut",
-      };
-    case "mask-up":
-      return {
-        clipPath: "inset(0% 0 0 0)",
-        duration: 1.1,
-        ease: "power4.inOut",
-      };
-    case "drop":
-      return {
-        autoAlpha: 1,
-        y: 0,
-        scale: 1,
-        duration: 1,
-        ease: "bounce.out",
-      };
-    case "skew":
-      return {
-        autoAlpha: 1,
-        y: 0,
-        skewY: 0,
-        duration: 0.95,
-        ease: "power3.out",
-      };
-    case "zoom-out":
-      return {
-        autoAlpha: 1,
-        scale: 1,
-        filter: "blur(0px)",
-        duration: 1.2,
-        ease: "power2.out",
-      };
-    case "rotate":
-      return {
-        autoAlpha: 1,
-        y: 0,
-        rotation: 0,
-        duration: 1,
-        ease: "power3.out",
-      };
+      return { ...base, duration: 0.85 };
+    case "soft-scale":
+      return { ...base, duration: 0.9 };
+    case "soft-blur":
+      return { ...base, duration: 1 };
     case "rise":
     default:
-      return {
-        autoAlpha: 1,
-        y: 0,
-        duration: 0.85,
-        ease: "power2.out",
-      };
+      return { ...base, duration: 0.8 };
   }
 }
 
@@ -163,7 +79,7 @@ function resolveVariant(
   tone: Tone,
 ): RevealVariant {
   if (variant) return variant;
-  return tone === "premium" ? "blur" : "rise";
+  return tone === "premium" ? "soft-blur" : "rise";
 }
 
 export function Reveal({
@@ -190,10 +106,7 @@ export function Reveal({
           x: 0,
           y: 0,
           scale: 1,
-          rotation: 0,
-          skewY: 0,
           filter: "none",
-          clipPath: "none",
           clearProps: CLEAR,
         });
       });

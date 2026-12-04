@@ -10,24 +10,23 @@
 | forest-mid | `#164433` | Form fields on dark |
 | gold | `#B8924A` | Secondary accent / logo kinship |
 | gold-soft | `#D4B16C` | Hover gold |
-| cognac | `#6B4A2F` | Warm walnut (secondary, frames) |
-| cognac-soft | `#8A6545` | Soft bronze |
-| mehroon-from | `#b31217` | Primary accent start |
-| mehroon-to | `#e52d27` | Primary accent end |
-| mehroon | `#c71f1f` | Solid mehroon text / marks |
+| cognac | `#6B4A2F` | Primary warm accent, CTAs, frames |
+| cognac-soft | `#8A6545` | Soft bronze / hover |
 
 ## Page ground
 
 Use **L136 / `#F1E8D8`** as the default light page beige (warm pebble white). Do not drift back to cooler greys.
 
-## Mehroon (structure, not buttons)
+## Section bands
 
-```css
-linear-gradient(to right, #b31217, #e52d27)
-```
+- Light pages: cream / beige / `section-warm` (cognac-tinted beige)
+- Dark pages: forest
+- Dividers: quiet cognac hairlines
+- Do **not** use red / mehroon section grounds
 
-Use for soft section washes and occasional deep section grounds.  
-**Do not** use mehroon on thin section dividers (those stay cognac hairlines) or primary CTAs. Buttons stay cognac. Floating WhatsApp uses the WhatsApp mark.
+## Motion
+
+Restrained GSAP: rise, fade, soft slide, soft scale, soft blur. No bounce, elastic, flip, or heavy skew. Staggers stay subtle.
 
 ## Type
 
@@ -37,4 +36,4 @@ Use for soft section washes and occasional deep section grounds.
 
 ## Mood
 
-L136 warm ground + forest darks + mehroon action. Cognac for frames. Gold for logo kinship. Simple Indian English. No em dashes.
+L136 warm ground + forest darks + cognac action. Gold for logo kinship. Simple Indian English. No em dashes.

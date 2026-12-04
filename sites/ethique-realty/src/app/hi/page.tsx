@@ -6,6 +6,7 @@ import { Reveal } from "@/components/Reveal";
 import { SiteHeader } from "@/components/SiteHeader";
 import { StaggerReveal } from "@/components/StaggerReveal";
 import { TrustStripHi } from "@/components/TrustStripHi";
+import { HandBullet } from "@/components/HandBullet";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
 import { placeSlides } from "@/data/places";
 
@@ -85,10 +86,10 @@ export default function HindiHome() {
 
         <section id="about" className="bg-cream px-5 py-20 md:px-8 md:py-28">
           <div className="mx-auto max-w-6xl">
-            <Reveal variant="clip-wipe">
-              <p className="chapter-mark">काउंसल</p>
+            <Reveal variant="soft-blur">
+              <p className="chapter-mark">हम कैसे काम करते हैं</p>
               <h2 className="mt-5 max-w-3xl font-display text-4xl leading-[1.1] text-forest md:text-6xl">
-                साफ़ धोलेरा फ़ैसले. पहले कागज़ात, फिर ज़मीन।
+                खरीदने से पहले धोलेरा समझें. पहले कागज़ात, फिर ज़मीन।
               </h2>
             </Reveal>
             <div className="mt-12 grid gap-10 md:grid-cols-[1.15fr_0.85fr] md:gap-16 md:items-start">
@@ -106,7 +107,7 @@ export default function HindiHome() {
               <Reveal delayMs={140} variant="slide-end">
                 <aside className="corner-frame bg-beige">
                   <p className="font-display text-3xl leading-snug text-cognac md:text-4xl">
-                    ब्रॉशर की भीड़ से ऊपर: नैतिक सलाह।
+                    साफ़ सलाह. कोई ब्रॉशर दबाव नहीं।
                   </p>
                   <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-forest/45">
                     धोलेरा स्मार्ट सिटी, गुजरात
@@ -119,7 +120,7 @@ export default function HindiHome() {
 
         <section id="places" className="bg-forest px-5 py-20 text-cream md:px-8 md:py-28">
           <div className="mx-auto max-w-6xl">
-            <Reveal variant="zoom-out">
+            <Reveal variant="soft-blur">
               <p className="chapter-mark !text-cognac-soft">कॉरिडोर दृश्य</p>
               <h2 className="mt-5 max-w-3xl font-display text-4xl leading-tight md:text-5xl">
                 एंकर्स जो शहर को ऑनलाइन ला रहे हैं।
@@ -131,7 +132,7 @@ export default function HindiHome() {
               </p>
             </Reveal>
           </div>
-          <StaggerReveal className="filmstrip mx-auto mt-12 max-w-6xl" from="start" variant="fan">
+          <StaggerReveal className="filmstrip mx-auto mt-12 max-w-6xl" from="start" variant="soft-scale">
             {placeSlides.map((place) => (
               <div
                 key={place.title}
@@ -160,9 +161,9 @@ export default function HindiHome() {
         </section>
 
         <div className="section-rule" aria-hidden />
-        <section id="corridor" className="section-mehroon-wash px-5 py-20 md:px-8 md:py-28">
+        <section id="corridor" className="section-warm px-5 py-20 md:px-8 md:py-28">
           <div className="mx-auto max-w-6xl">
-            <Reveal variant="skew">
+            <Reveal variant="rise">
               <p className="chapter-mark">ज़मीन</p>
               <h2 className="mt-5 max-w-2xl font-display text-4xl leading-tight text-forest md:text-5xl">
                 ग्रीनफील्ड शहर. स्पाइन अभी बन रही है।
@@ -174,22 +175,27 @@ export default function HindiHome() {
             </Reveal>
 
             <div className="mt-14 grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
-              <ul className="space-y-0 border-l border-cognac/40 pl-5">
+              <ul className="space-y-0">
                 {whyDholera.map((item, i) => (
                   <Reveal
                     key={item}
                     as="li"
                     variant="slide-start"
                     delayMs={i * 60}
-                    className="border-b border-forest/10 py-3.5 text-[15px] leading-snug text-forest/85 last:border-b-0"
+                    className="border-b border-forest/10 py-3.5 last:border-b-0"
                   >
-                    {item}
+                    <HandBullet
+                      iconClassName="mt-0.5 h-4 w-4 shrink-0 text-cognac"
+                      textClassName="text-[15px] leading-snug text-forest/85"
+                    >
+                      {item}
+                    </HandBullet>
                   </Reveal>
                 ))}
               </ul>
               <div className="grid gap-6 sm:grid-cols-2">
                 {locationPoints.map((item, i) => (
-                  <Reveal key={item.title} variant="scale" delayMs={i * 70}>
+                  <Reveal key={item.title} variant="soft-scale" delayMs={i * 70}>
                     <div className="h-full bg-cream px-5 py-6">
                       <h3 className="font-display text-2xl text-cognac">
                         {item.title}
@@ -223,7 +229,7 @@ export default function HindiHome() {
             className="absolute inset-0 bg-[linear-gradient(120deg,rgba(11,35,25,0.92)_0%,rgba(107,74,47,0.35)_55%,rgba(11,35,25,0.7)_100%)]"
           />
           <div className="relative z-10 mx-auto max-w-6xl">
-            <Reveal variant="drop">
+            <Reveal variant="soft-blur">
               <p className="chapter-mark !text-cognac-soft">फ्रेट</p>
               <h2 className="mt-5 max-w-4xl font-display text-4xl leading-[1.05] md:text-6xl">
                 भीमनाथ रेलवे कार्गो जंक्शन
@@ -237,39 +243,29 @@ export default function HindiHome() {
             <StaggerReveal
               className="mt-12 grid gap-6 border-t border-cognac/30 pt-10 md:grid-cols-3"
               from="start"
-              variant="flip"
+              variant="fade"
             >
               {[
                 "वेस्टर्न फ्रेट कॉरिडोर लिंकेज",
                 "इंडस्ट्री के लिए रेल कार्गो एक्सेस",
                 "गुजरात शहरों और पोर्ट्स तक पहुँच",
               ].map((line) => (
-                <p
-                  key={line}
-                  data-stagger-item
-                  className="border-l border-cognac-soft/70 pl-4 font-display text-2xl text-cream/90"
-                >
-                  {line}
-                </p>
+                <div key={line} data-stagger-item>
+                  <HandBullet
+                    iconClassName="mt-1.5 h-5 w-5 shrink-0 text-cognac-soft"
+                    textClassName="font-display text-2xl text-cream/90"
+                  >
+                    {line}
+                  </HandBullet>
+                </div>
               ))}
             </StaggerReveal>
           </div>
         </section>
 
         <section id="logistics" className="bg-cream px-5 py-20 md:px-8 md:py-28">
-          <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-[1.05fr_0.95fr] md:items-center md:gap-16">
-            <Reveal variant="slide-start">
-              <div className="relative min-h-[320px] overflow-hidden md:min-h-[440px]">
-                <Image
-                  src="/place-industry.jpg"
-                  alt="DSIR में इंडस्ट्री वेयरहाउस और लॉजिस्टिक्स"
-                  fill
-                  sizes="(max-width:768px) 100vw, 50vw"
-                  className="object-cover"
-                />
-              </div>
-            </Reveal>
-            <Reveal delayMs={100} variant="slide-end">
+          <div className="mx-auto max-w-3xl">
+            <Reveal variant="rise">
               <p className="chapter-mark">लॉजिस्टिक्स</p>
               <h2 className="mt-5 font-display text-4xl leading-tight text-forest md:text-5xl">
                 DSIR के अंदर कार्गो हब: TP-3C।
@@ -290,24 +286,25 @@ export default function HindiHome() {
         <div className="section-rule" aria-hidden />
         <section
           id="ethique"
-          className="section-mehroon-deep px-5 py-20 text-cream md:px-8 md:py-28"
+          className="bg-forest px-5 py-20 text-cream md:px-8 md:py-28"
         >
           <div className="mx-auto max-w-6xl">
-            <Reveal variant="rotate">
+            <Reveal variant="rise">
               <p className="chapter-mark !text-cream/80">Ethique क्यों</p>
               <h2 className="mt-5 max-w-2xl font-display text-4xl leading-tight md:text-5xl">
                 आपका नैतिक साथी, कोई ब्रॉशर फैक्ट्री नहीं।
               </h2>
             </Reveal>
-            <StaggerReveal className="mt-12 grid gap-x-12 gap-y-8 md:grid-cols-2" variant="spring">
+            <StaggerReveal className="mt-12 grid gap-x-12 gap-y-8 md:grid-cols-2" variant="rise">
               {whyEthique.map((item) => (
-                <p
-                  key={item}
-                  data-stagger-item
-                  className="border-l border-cognac-soft/60 pl-5 text-[15px] leading-relaxed text-cream/80"
-                >
-                  {item}
-                </p>
+                <div key={item} data-stagger-item>
+                  <HandBullet
+                    iconClassName="mt-0.5 h-4 w-4 shrink-0 text-cognac-soft"
+                    textClassName="text-[15px] leading-relaxed text-cream/80"
+                  >
+                    {item}
+                  </HandBullet>
+                </div>
               ))}
             </StaggerReveal>
           </div>
@@ -315,13 +312,13 @@ export default function HindiHome() {
 
         <section className="bg-beige px-5 py-20 md:px-8 md:py-28">
           <div className="mx-auto max-w-6xl">
-            <Reveal variant="blur">
+            <Reveal variant="soft-blur">
               <p className="chapter-mark">अधिग्रहण</p>
               <h2 className="mt-5 font-display text-4xl text-forest md:text-5xl">
                 हम क्या सुरक्षित करने में मदद करते हैं
               </h2>
             </Reveal>
-            <StaggerReveal className="mt-12 space-y-4" variant="wipe">
+            <StaggerReveal className="mt-12 space-y-4" variant="soft-scale">
               {offerings.map((item) => (
                 <div
                   key={item.title}
@@ -352,7 +349,7 @@ export default function HindiHome() {
             <StaggerReveal
               as="ol"
               className="process-rail mt-14 space-y-0"
-              variant="clip"
+              variant="rise"
             >
               {steps.map((step) => (
                 <li
@@ -377,7 +374,7 @@ export default function HindiHome() {
 
         <section id="enquire" className="bg-forest px-5 py-20 text-cream md:px-8 md:py-28">
           <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-2 md:gap-16">
-            <Reveal variant="mask-up">
+            <Reveal variant="rise">
               <p className="chapter-mark !text-cognac-soft">पूछताछ</p>
               <h2 className="mt-5 font-display text-4xl leading-tight md:text-5xl">
                 साइट विज़िट के लिए तैयार?
@@ -403,7 +400,7 @@ export default function HindiHome() {
                 </p>
               </div>
             </Reveal>
-            <Reveal delayMs={120} variant="scale">
+            <Reveal delayMs={120} variant="soft-scale">
               <div className="border border-cognac/40 bg-forest-mid/30 p-6 md:p-8">
                 <EnquireForm locale="hi" />
               </div>

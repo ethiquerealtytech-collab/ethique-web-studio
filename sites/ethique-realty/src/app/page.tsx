@@ -6,6 +6,7 @@ import { Reveal } from "@/components/Reveal";
 import { SiteHeader } from "@/components/SiteHeader";
 import { StaggerReveal } from "@/components/StaggerReveal";
 import { TrustStrip } from "@/components/TrustStrip";
+import { HandBullet } from "@/components/HandBullet";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
 import { placeSlides } from "@/data/places";
 
@@ -40,7 +41,7 @@ const locationPoints = [
 const whyEthique = [
   "Straight talk on title, paperwork, and risk - before any parcel shortlist",
   "Guided site visits so infrastructure claims meet the ground",
-  "Investor-first counsel, not inventory pressure",
+  "Investor-first advice, not inventory pressure",
   "One point of contact owns your thread from WhatsApp to registration",
   "WhatsApp-first support for NRI and local buyers",
   "Built for long-term Dholera relationships, not one-off brochure closes",
@@ -145,10 +146,10 @@ export default function Home() {
         {/* Manifesto: corner-framed ledger */}
         <section id="about" className="bg-cream px-5 py-20 md:px-8 md:py-28">
           <div className="mx-auto max-w-6xl">
-            <Reveal variant="clip-wipe">
-              <p className="chapter-mark">Counsel</p>
+            <Reveal variant="soft-blur">
+              <p className="chapter-mark">How we work</p>
               <h2 className="mt-5 max-w-3xl font-display text-4xl leading-[1.1] text-forest md:text-6xl">
-                Clear Dholera decisions. Papers first, ground next.
+                Understand Dholera before you buy. Papers first, ground next.
               </h2>
             </Reveal>
             <div className="mt-12 grid gap-10 md:grid-cols-[1.15fr_0.85fr] md:gap-16 md:items-start">
@@ -168,7 +169,7 @@ export default function Home() {
               <Reveal delayMs={140} variant="slide-end">
                 <aside className="corner-frame bg-beige">
                   <p className="font-display text-3xl leading-snug text-cognac md:text-4xl">
-                    Ethical counsel over brochure volume.
+                    Clear advice. No brochure pressure.
                   </p>
                   <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-forest/45">
                     Dholera Smart City, Gujarat
@@ -182,7 +183,7 @@ export default function Home() {
         {/* Places filmstrip */}
         <section id="places" className="bg-forest px-5 py-20 text-cream md:px-8 md:py-28">
           <div className="mx-auto max-w-6xl">
-            <Reveal variant="zoom-out">
+            <Reveal variant="soft-blur">
               <p className="chapter-mark !text-cognac-soft">
                 <span className="text-cognac-soft">Corridor in view</span>
               </p>
@@ -196,7 +197,7 @@ export default function Home() {
               </p>
             </Reveal>
           </div>
-          <StaggerReveal className="filmstrip mx-auto mt-12 max-w-6xl" from="start" variant="fan">
+          <StaggerReveal className="filmstrip mx-auto mt-12 max-w-6xl" from="start" variant="soft-scale">
             {placeSlides.map((place) => (
               <div
                 key={place.title}
@@ -226,9 +227,9 @@ export default function Home() {
 
         {/* Ground chapter */}
         <div className="section-rule" aria-hidden />
-        <section id="corridor" className="section-mehroon-wash px-5 py-20 md:px-8 md:py-28">
+        <section id="corridor" className="section-warm px-5 py-20 md:px-8 md:py-28">
           <div className="mx-auto max-w-6xl">
-            <Reveal variant="skew">
+            <Reveal variant="rise">
               <p className="chapter-mark">The ground</p>
               <h2 className="mt-5 max-w-2xl font-display text-4xl leading-tight text-forest md:text-5xl">
                 A greenfield city still building its spine.
@@ -240,22 +241,27 @@ export default function Home() {
             </Reveal>
 
             <div className="mt-14 grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
-              <ul className="space-y-0 border-l border-cognac/40 pl-5">
+              <ul className="space-y-0">
                 {whyDholera.map((item, i) => (
                   <Reveal
                     key={item}
                     as="li"
                     variant="slide-start"
                     delayMs={i * 60}
-                    className="border-b border-forest/10 py-3.5 text-[15px] leading-snug text-forest/85 last:border-b-0"
+                    className="border-b border-forest/10 py-3.5 last:border-b-0"
                   >
-                    {item}
+                    <HandBullet
+                      iconClassName="mt-0.5 h-4 w-4 shrink-0 text-cognac"
+                      textClassName="text-[15px] leading-snug text-forest/85"
+                    >
+                      {item}
+                    </HandBullet>
                   </Reveal>
                 ))}
               </ul>
               <div className="grid gap-6 sm:grid-cols-2">
                 {locationPoints.map((item, i) => (
-                  <Reveal key={item.title} variant="scale" delayMs={i * 70}>
+                  <Reveal key={item.title} variant="soft-scale" delayMs={i * 70}>
                     <div className="h-full bg-cream px-5 py-6">
                       <h3 className="font-display text-2xl text-cognac">
                         {item.title}
@@ -289,7 +295,7 @@ export default function Home() {
             className="absolute inset-0 bg-[linear-gradient(120deg,rgba(11,35,25,0.92)_0%,rgba(107,74,47,0.35)_55%,rgba(11,35,25,0.7)_100%)]"
           />
           <div className="relative z-10 mx-auto max-w-6xl">
-            <Reveal variant="drop">
+            <Reveal variant="soft-blur">
               <p className="chapter-mark !text-cognac-soft">Freight</p>
               <h2 className="mt-5 max-w-4xl font-display text-4xl leading-[1.05] md:text-6xl">
                 Bheemnath Railway Cargo Junction
@@ -304,39 +310,29 @@ export default function Home() {
             <StaggerReveal
               className="mt-12 grid gap-6 border-t border-cognac/30 pt-10 md:grid-cols-3"
               from="start"
-              variant="flip"
+              variant="fade"
             >
               {[
                 "Western Freight Corridor linkage",
                 "Rail cargo access for industry",
                 "Reach toward Gujarat cities & ports",
               ].map((line) => (
-                <p
-                  key={line}
-                  data-stagger-item
-                  className="border-l border-cognac-soft/70 pl-4 font-display text-2xl text-cream/90"
-                >
-                  {line}
-                </p>
+                <div key={line} data-stagger-item>
+                  <HandBullet
+                    iconClassName="mt-1.5 h-5 w-5 shrink-0 text-cognac-soft"
+                    textClassName="font-display text-2xl text-cream/90"
+                  >
+                    {line}
+                  </HandBullet>
+                </div>
               ))}
             </StaggerReveal>
           </div>
         </section>
 
         <section id="logistics" className="bg-cream px-5 py-20 md:px-8 md:py-28">
-          <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-[1.05fr_0.95fr] md:items-center md:gap-16">
-            <Reveal variant="slide-start">
-              <div className="relative min-h-[320px] overflow-hidden md:min-h-[440px]">
-                <Image
-                  src="/place-industry.jpg"
-                  alt="Industry warehouses and logistics context inside DSIR"
-                  fill
-                  sizes="(max-width:768px) 100vw, 50vw"
-                  className="object-cover"
-                />
-              </div>
-            </Reveal>
-            <Reveal delayMs={100} variant="slide-end">
+          <div className="mx-auto max-w-3xl">
+            <Reveal variant="rise">
               <p className="chapter-mark">Logistics</p>
               <h2 className="mt-5 font-display text-4xl leading-tight text-forest md:text-5xl">
                 Cargo hub forming inside DSIR: TP-3C.
@@ -357,24 +353,25 @@ export default function Home() {
         <div className="section-rule" aria-hidden />
         <section
           id="ethique"
-          className="section-mehroon-deep px-5 py-20 text-cream md:px-8 md:py-28"
+          className="bg-forest px-5 py-20 text-cream md:px-8 md:py-28"
         >
           <div className="mx-auto max-w-6xl">
-            <Reveal variant="rotate">
+            <Reveal variant="rise">
               <p className="chapter-mark !text-cream/80">Why Ethique</p>
               <h2 className="mt-5 max-w-2xl font-display text-4xl leading-tight md:text-5xl">
                 Your ethical partner, not another brochure factory.
               </h2>
             </Reveal>
-            <StaggerReveal className="mt-12 grid gap-x-12 gap-y-8 md:grid-cols-2" variant="spring">
+            <StaggerReveal className="mt-12 grid gap-x-12 gap-y-8 md:grid-cols-2" variant="rise">
               {whyEthique.map((item) => (
-                <p
-                  key={item}
-                  data-stagger-item
-                  className="border-l border-cognac-soft/60 pl-5 text-[15px] leading-relaxed text-cream/80"
-                >
-                  {item}
-                </p>
+                <div key={item} data-stagger-item>
+                  <HandBullet
+                    iconClassName="mt-0.5 h-4 w-4 shrink-0 text-cognac-soft"
+                    textClassName="text-[15px] leading-relaxed text-cream/80"
+                  >
+                    {item}
+                  </HandBullet>
+                </div>
               ))}
             </StaggerReveal>
           </div>
@@ -382,13 +379,13 @@ export default function Home() {
 
         <section className="bg-beige px-5 py-20 md:px-8 md:py-28">
           <div className="mx-auto max-w-6xl">
-            <Reveal variant="blur">
+            <Reveal variant="soft-blur">
               <p className="chapter-mark">Acquire</p>
               <h2 className="mt-5 font-display text-4xl text-forest md:text-5xl">
                 What we help you secure
               </h2>
             </Reveal>
-            <StaggerReveal className="mt-12 space-y-4" variant="wipe">
+            <StaggerReveal className="mt-12 space-y-4" variant="soft-scale">
               {offerings.map((item) => (
                 <div
                   key={item.title}
@@ -420,7 +417,7 @@ export default function Home() {
             <StaggerReveal
               as="ol"
               className="process-rail mt-14 space-y-0"
-              variant="clip"
+              variant="rise"
             >
               {steps.map((step) => (
                 <li
@@ -445,7 +442,7 @@ export default function Home() {
 
         <section id="enquire" className="bg-forest px-5 py-20 text-cream md:px-8 md:py-28">
           <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-2 md:gap-16">
-            <Reveal variant="mask-up">
+            <Reveal variant="rise">
               <p className="chapter-mark !text-cognac-soft">Enquire</p>
               <h2 className="mt-5 font-display text-4xl leading-tight md:text-5xl">
                 Ready for a site visit?
@@ -471,7 +468,7 @@ export default function Home() {
                 </p>
               </div>
             </Reveal>
-            <Reveal delayMs={120} variant="scale">
+            <Reveal delayMs={120} variant="soft-scale">
               <div className="border border-cognac/40 bg-forest-mid/30 p-6 md:p-8">
                 <EnquireForm locale="en" />
               </div>
