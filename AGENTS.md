@@ -99,6 +99,21 @@ Verify with `git log -1 --format='%an <%ae>'` before pushing.
 
 ---
 
+## Language & copy (required)
+
+Target readers are mostly in India. **Simple English wins.**
+
+- **Never use the em dash (`—`).** It reads as AI-generated. Use a comma, period, colon, or parentheses instead. Also avoid en dashes (`–`) in marketing copy unless needed in a number range.
+- **Keep words short and plain.** No heavy, fancy, or “corporate poet” vocabulary. Prefer everyday words an Indian reader understands quickly (including first-time land / SIR researchers).
+- **Short sentences.** One idea per sentence when you can. Cut filler.
+- **No fake-smart tone.** Avoid stacked abstractions, buzzwords, and ornate phrasing that sounds generated.
+- Apply this to **UI copy, README, marketing pages, session scripts, and agent-written docs** in this repo.
+
+Bad: `Know the region — then decide with clarity.`  
+Good: `Know the region. Then decide with clarity.`
+
+---
+
 ## Professional bar
 
 - Prefer clarity over cleverness.
