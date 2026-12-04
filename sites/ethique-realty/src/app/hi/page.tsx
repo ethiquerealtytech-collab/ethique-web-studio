@@ -1,11 +1,12 @@
 import Image from "next/image";
 import { EnquireForm } from "@/components/EnquireForm";
 import { HeroBrand } from "@/components/HeroBrand";
-import { HeroPlacesSlider } from "@/components/HeroPlacesSlider";
+import { HeroBackdrop } from "@/components/HeroBackdrop";
 import { Reveal } from "@/components/Reveal";
 import { SiteHeader } from "@/components/SiteHeader";
 import { StaggerReveal } from "@/components/StaggerReveal";
 import { TrustStripHi } from "@/components/TrustStripHi";
+import { WhatsAppFab } from "@/components/WhatsAppFab";
 import { placeSlides } from "@/data/places";
 
 const whyDholera = [
@@ -75,7 +76,7 @@ export default function HindiHome() {
 
       <main id="top" lang="hi">
         <section className="grain relative min-h-[100svh] overflow-hidden bg-forest text-cream">
-          <HeroPlacesSlider locale="hi" />
+          <HeroBackdrop />
           <HeroBrand locale="hi" />
         </section>
 
@@ -84,14 +85,14 @@ export default function HindiHome() {
 
         <section id="about" className="bg-cream px-5 py-20 md:px-8 md:py-28">
           <div className="mx-auto max-w-6xl">
-            <Reveal tone="premium">
+            <Reveal variant="clip-wipe">
               <p className="chapter-mark">काउंसल</p>
               <h2 className="mt-5 max-w-3xl font-display text-4xl leading-[1.1] text-forest md:text-6xl">
                 साफ़ धोलेरा फ़ैसले. पहले कागज़ात, फिर ज़मीन।
               </h2>
             </Reveal>
             <div className="mt-12 grid gap-10 md:grid-cols-[1.15fr_0.85fr] md:gap-16 md:items-start">
-              <Reveal>
+              <Reveal variant="slide-start">
                 <p className="max-w-xl text-base leading-relaxed text-forest/75">
                   Ethique Realty धोलेरा SIR के आसपास खरीदारों और इन्वेस्टर्स को
                   सलाह देता है। नियम सीधा है: वेरिफाइड कागज़ात, कमिटमेंट से पहले
@@ -102,7 +103,7 @@ export default function HindiHome() {
                   है, और क्या अभी ग्राउंड पर चेक करना बाकी है।
                 </p>
               </Reveal>
-              <Reveal delayMs={140} tone="premium">
+              <Reveal delayMs={140} variant="slide-end">
                 <aside className="corner-frame bg-beige">
                   <p className="font-display text-3xl leading-snug text-cognac md:text-4xl">
                     ब्रॉशर की भीड़ से ऊपर: नैतिक सलाह।
@@ -118,7 +119,7 @@ export default function HindiHome() {
 
         <section id="places" className="bg-forest px-5 py-20 text-cream md:px-8 md:py-28">
           <div className="mx-auto max-w-6xl">
-            <Reveal tone="premium">
+            <Reveal variant="zoom-out">
               <p className="chapter-mark !text-cognac-soft">कॉरिडोर दृश्य</p>
               <h2 className="mt-5 max-w-3xl font-display text-4xl leading-tight md:text-5xl">
                 एंकर्स जो शहर को ऑनलाइन ला रहे हैं।
@@ -130,7 +131,7 @@ export default function HindiHome() {
               </p>
             </Reveal>
           </div>
-          <StaggerReveal className="filmstrip mx-auto mt-12 max-w-6xl" from="start">
+          <StaggerReveal className="filmstrip mx-auto mt-12 max-w-6xl" from="start" variant="fan">
             {placeSlides.map((place) => (
               <div
                 key={place.title}
@@ -161,7 +162,7 @@ export default function HindiHome() {
         <div className="section-rule" aria-hidden />
         <section id="corridor" className="section-mehroon-wash px-5 py-20 md:px-8 md:py-28">
           <div className="mx-auto max-w-6xl">
-            <Reveal tone="premium">
+            <Reveal variant="skew">
               <p className="chapter-mark">ज़मीन</p>
               <h2 className="mt-5 max-w-2xl font-display text-4xl leading-tight text-forest md:text-5xl">
                 ग्रीनफील्ड शहर. स्पाइन अभी बन रही है।
@@ -178,6 +179,7 @@ export default function HindiHome() {
                   <Reveal
                     key={item}
                     as="li"
+                    variant="slide-start"
                     delayMs={i * 60}
                     className="border-b border-forest/10 py-3.5 text-[15px] leading-snug text-forest/85 last:border-b-0"
                   >
@@ -187,7 +189,7 @@ export default function HindiHome() {
               </ul>
               <div className="grid gap-6 sm:grid-cols-2">
                 {locationPoints.map((item, i) => (
-                  <Reveal key={item.title} delayMs={i * 70}>
+                  <Reveal key={item.title} variant="scale" delayMs={i * 70}>
                     <div className="h-full bg-cream px-5 py-6">
                       <h3 className="font-display text-2xl text-cognac">
                         {item.title}
@@ -221,7 +223,7 @@ export default function HindiHome() {
             className="absolute inset-0 bg-[linear-gradient(120deg,rgba(11,35,25,0.92)_0%,rgba(107,74,47,0.35)_55%,rgba(11,35,25,0.7)_100%)]"
           />
           <div className="relative z-10 mx-auto max-w-6xl">
-            <Reveal tone="premium">
+            <Reveal variant="drop">
               <p className="chapter-mark !text-cognac-soft">फ्रेट</p>
               <h2 className="mt-5 max-w-4xl font-display text-4xl leading-[1.05] md:text-6xl">
                 भीमनाथ रेलवे कार्गो जंक्शन
@@ -235,6 +237,7 @@ export default function HindiHome() {
             <StaggerReveal
               className="mt-12 grid gap-6 border-t border-cognac/30 pt-10 md:grid-cols-3"
               from="start"
+              variant="flip"
             >
               {[
                 "वेस्टर्न फ्रेट कॉरिडोर लिंकेज",
@@ -255,7 +258,7 @@ export default function HindiHome() {
 
         <section id="logistics" className="bg-cream px-5 py-20 md:px-8 md:py-28">
           <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-[1.05fr_0.95fr] md:items-center md:gap-16">
-            <Reveal>
+            <Reveal variant="slide-start">
               <div className="relative min-h-[320px] overflow-hidden md:min-h-[440px]">
                 <Image
                   src="/place-industry.jpg"
@@ -266,7 +269,7 @@ export default function HindiHome() {
                 />
               </div>
             </Reveal>
-            <Reveal delayMs={100} tone="premium">
+            <Reveal delayMs={100} variant="slide-end">
               <p className="chapter-mark">लॉजिस्टिक्स</p>
               <h2 className="mt-5 font-display text-4xl leading-tight text-forest md:text-5xl">
                 DSIR के अंदर कार्गो हब: TP-3C।
@@ -290,13 +293,13 @@ export default function HindiHome() {
           className="section-mehroon-deep px-5 py-20 text-cream md:px-8 md:py-28"
         >
           <div className="mx-auto max-w-6xl">
-            <Reveal tone="premium">
+            <Reveal variant="rotate">
               <p className="chapter-mark !text-cream/80">Ethique क्यों</p>
               <h2 className="mt-5 max-w-2xl font-display text-4xl leading-tight md:text-5xl">
                 आपका नैतिक साथी, कोई ब्रॉशर फैक्ट्री नहीं।
               </h2>
             </Reveal>
-            <StaggerReveal className="mt-12 grid gap-x-12 gap-y-8 md:grid-cols-2">
+            <StaggerReveal className="mt-12 grid gap-x-12 gap-y-8 md:grid-cols-2" variant="spring">
               {whyEthique.map((item) => (
                 <p
                   key={item}
@@ -312,65 +315,69 @@ export default function HindiHome() {
 
         <section className="bg-beige px-5 py-20 md:px-8 md:py-28">
           <div className="mx-auto max-w-6xl">
-            <Reveal tone="premium">
+            <Reveal variant="blur">
               <p className="chapter-mark">अधिग्रहण</p>
               <h2 className="mt-5 font-display text-4xl text-forest md:text-5xl">
                 हम क्या सुरक्षित करने में मदद करते हैं
               </h2>
             </Reveal>
-            <div className="mt-12 space-y-4">
-              {offerings.map((item, i) => (
-                <Reveal key={item.title} delayMs={i * 90}>
-                  <div className="grid gap-3 bg-cream px-6 py-8 md:grid-cols-[minmax(0,1fr)_1.2fr] md:items-baseline md:gap-12 md:px-8">
-                    <h3 className="font-display text-3xl text-cognac md:text-4xl">
-                      {item.title}
-                    </h3>
-                    <p className="text-[15px] leading-relaxed text-forest/70">
-                      {item.copy}
-                    </p>
-                  </div>
-                </Reveal>
+            <StaggerReveal className="mt-12 space-y-4" variant="wipe">
+              {offerings.map((item) => (
+                <div
+                  key={item.title}
+                  data-stagger-item
+                  className="grid gap-3 bg-cream px-6 py-8 md:grid-cols-[minmax(0,1fr)_1.2fr] md:items-baseline md:gap-12 md:px-8"
+                >
+                  <h3 className="font-display text-3xl text-cognac md:text-4xl">
+                    {item.title}
+                  </h3>
+                  <p className="text-[15px] leading-relaxed text-forest/70">
+                    {item.copy}
+                  </p>
+                </div>
               ))}
-            </div>
+            </StaggerReveal>
           </div>
         </section>
 
         <div className="section-rule" aria-hidden />
         <section id="path" className="bg-cream px-5 py-20 md:px-8 md:py-28">
           <div className="mx-auto max-w-3xl">
-            <Reveal tone="premium">
+            <Reveal variant="rise">
               <p className="chapter-mark">पथ</p>
               <h2 className="mt-5 font-display text-4xl text-forest md:text-5xl">
                 पहली नोट से रजिस्ट्रेशन तक
               </h2>
             </Reveal>
-            <ol className="process-rail mt-14 space-y-0 pl-8">
-              {steps.map((step, i) => (
-                <Reveal
+            <StaggerReveal
+              as="ol"
+              className="process-rail mt-14 space-y-0"
+              variant="clip"
+            >
+              {steps.map((step) => (
+                <li
                   key={step.title}
-                  as="li"
-                  delayMs={i * 90}
-                  className="relative pb-10 last:pb-0"
+                  data-stagger-item
+                  className="pb-10 last:pb-0"
                 >
-                  <span
-                    aria-hidden
-                    className="absolute -left-8 top-1.5 h-3 w-3 rounded-full border-2 border-cognac bg-cream"
-                  />
-                  <h3 className="font-display text-2xl text-forest md:text-3xl">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 max-w-md text-sm leading-relaxed text-forest/65 md:text-[15px]">
+                  <div className="flex items-center gap-4">
+                    <span aria-hidden className="process-dot" />
+                    <h3 className="font-display text-2xl leading-none text-forest md:text-3xl">
+                      {step.title}
+                    </h3>
+                  </div>
+                  <p className="mt-2 max-w-md pl-7 text-sm leading-relaxed text-forest/65 md:text-[15px]">
                     {step.copy}
                   </p>
-                </Reveal>
+                </li>
               ))}
-            </ol>
+            </StaggerReveal>
           </div>
         </section>
 
         <section id="enquire" className="bg-forest px-5 py-20 text-cream md:px-8 md:py-28">
           <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-2 md:gap-16">
-            <Reveal tone="premium">
+            <Reveal variant="mask-up">
               <p className="chapter-mark !text-cognac-soft">पूछताछ</p>
               <h2 className="mt-5 font-display text-4xl leading-tight md:text-5xl">
                 साइट विज़िट के लिए तैयार?
@@ -396,7 +403,7 @@ export default function HindiHome() {
                 </p>
               </div>
             </Reveal>
-            <Reveal delayMs={120}>
+            <Reveal delayMs={120} variant="scale">
               <div className="border border-cognac/40 bg-forest-mid/30 p-6 md:p-8">
                 <EnquireForm locale="hi" />
               </div>
@@ -425,14 +432,7 @@ export default function HindiHome() {
         </div>
       </footer>
 
-      <a
-        href="https://wa.me/918595111222"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="btn-cta fixed bottom-5 right-5 z-50 shadow-lg"
-      >
-        WhatsApp
-      </a>
+      <WhatsAppFab label="WhatsApp" />
     </>
   );
 }

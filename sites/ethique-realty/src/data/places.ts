@@ -2,12 +2,12 @@ export type PlaceSlide = {
   title: string;
   titleHi: string;
   image: string;
-  /** Quiet infra cue — not a hard sell */
+  /** Quiet infra cue: not a hard sell */
   cue: string;
   cueHi: string;
 };
 
-/** Important places — used in hero slider and places grid */
+/** Corridor places with a dedicated photo each. No reused stock for multiple labels. */
 export const placeSlides: PlaceSlide[] = [
   {
     title: "Diamond Circle",
@@ -17,8 +17,8 @@ export const placeSlides: PlaceSlide[] = [
     cueHi: "सिविक स्पाइन आकार ले रही है",
   },
   {
-    title: "Ahmedabad–Dholera Expressway",
-    titleHi: "अहमदाबाद–धोलेरा एक्सप्रेसवे",
+    title: "Ahmedabad-Dholera Expressway",
+    titleHi: "अहमदाबाद-धोलेरा एक्सप्रेसवे",
     image: "/place-expressway.jpg",
     cue: "Road access tightening the corridor",
     cueHi: "कॉरिडोर की सड़क पहुँच मजबूत हो रही है",
@@ -29,20 +29,6 @@ export const placeSlides: PlaceSlide[] = [
     image: "/place-airport.jpg",
     cue: "Air connectivity on the map",
     cueHi: "हवाई कनेक्टिविटी नक्शे पर",
-  },
-  {
-    title: "Multi-bed hospital, Dholera",
-    titleHi: "मल्टी-बेड हॉस्पिटल, धोलेरा",
-    image: "/place-civic.jpg",
-    cue: "Healthcare capacity planned in",
-    cueHi: "हेल्थकेयर क्षमता प्लान में",
-  },
-  {
-    title: "Schools in Dholera",
-    titleHi: "धोलेरा के स्कूल",
-    image: "/place-civic.jpg",
-    cue: "Education infra for a lived city",
-    cueHi: "रहने योग्य शहर के लिए शिक्षा इन्फ्रा",
   },
   {
     title: "Industries inside DSIR",
@@ -66,13 +52,6 @@ export const placeSlides: PlaceSlide[] = [
     cueHi: "लैंडस्केप और सिविक एज",
   },
   {
-    title: "National Maritime Heritage Complex, Lothal",
-    titleHi: "नेशनल मैरीटाइम हेरिटेज कॉम्प्लेक्स, लोथल",
-    image: "/place-river.jpg",
-    cue: "Heritage anchor near the belt",
-    cueHi: "बेल्ट के पास हेरिटेज एंकर",
-  },
-  {
     title: "Bhavnagar Port",
     titleHi: "भावनगर पोर्ट",
     image: "/place-port.jpg",
@@ -85,11 +64,8 @@ export const placeGridSpans = [
   "md:col-span-2",
   "md:col-span-2",
   "",
-  "",
-  "",
   "md:col-span-2",
   "",
   "",
-  "md:col-span-2",
   "md:col-span-2",
 ] as const;

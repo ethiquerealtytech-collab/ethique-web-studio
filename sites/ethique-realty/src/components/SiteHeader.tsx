@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Props = {
   locale?: "en" | "hi";
@@ -38,22 +38,40 @@ const copy = {
 
 export function SiteHeader({ locale = "en" }: Props) {
   const [solid, setSolid] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const lastY = useRef(0);
   const t = copy[locale];
 
   useEffect(() => {
+    lastY.current = window.scrollY;
+    setSolid(window.scrollY > 40);
+
     const onScroll = () => {
-      setSolid(window.scrollY > 40);
+      const y = window.scrollY;
+      const delta = y - lastY.current;
+
+      setSolid(y > 40);
+
+      if (y < 48) {
+        setHidden(false);
+      } else if (delta > 6) {
+        setHidden(true);
+      } else if (delta < -6) {
+        setHidden(false);
+      }
+
+      lastY.current = y;
     };
-    onScroll();
+
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
     <header
-      className={`site-header fixed inset-x-0 top-0 z-40 transition-[background-color,border-color,backdrop-filter,color] duration-300 ${
+      className={`site-header fixed inset-x-0 top-0 z-40 transition-[background-color,border-color,backdrop-filter,color,transform,opacity] duration-300 ${
         solid ? "site-header--solid" : "site-header--over-hero"
-      }`}
+      }${hidden ? " site-header--hidden" : ""}`}
     >
       <div className="site-gutter mx-auto flex h-16 max-w-6xl items-center justify-between md:h-20">
         <a href="#top" className="relative h-10 w-36 md:h-12 md:w-44">

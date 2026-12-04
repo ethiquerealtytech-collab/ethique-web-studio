@@ -26,8 +26,8 @@ Use **L136 / `#F1E8D8`** as the default light page beige (warm pebble white). Do
 linear-gradient(to right, #b31217, #e52d27)
 ```
 
-Use for **section dividers**, soft section washes, and occasional deep section grounds.  
-**Do not** put mehroon on primary CTAs. Buttons stay cognac on cream/forest.
+Use for soft section washes and occasional deep section grounds.  
+**Do not** use mehroon on thin section dividers (those stay cognac hairlines) or primary CTAs. Buttons stay cognac. Floating WhatsApp uses the WhatsApp mark.
 
 ## Type
 

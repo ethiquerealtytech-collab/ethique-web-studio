@@ -1,11 +1,12 @@
 import Image from "next/image";
 import { EnquireForm } from "@/components/EnquireForm";
 import { HeroBrand } from "@/components/HeroBrand";
-import { HeroPlacesSlider } from "@/components/HeroPlacesSlider";
+import { HeroBackdrop } from "@/components/HeroBackdrop";
 import { Reveal } from "@/components/Reveal";
 import { SiteHeader } from "@/components/SiteHeader";
 import { StaggerReveal } from "@/components/StaggerReveal";
 import { TrustStrip } from "@/components/TrustStrip";
+import { WhatsAppFab } from "@/components/WhatsAppFab";
 import { placeSlides } from "@/data/places";
 
 const whyDholera = [
@@ -134,7 +135,7 @@ export default function Home() {
 
       <main id="top">
         <section className="grain relative min-h-[100svh] overflow-hidden bg-forest text-cream">
-          <HeroPlacesSlider locale="en" />
+          <HeroBackdrop />
           <HeroBrand locale="en" />
         </section>
 
@@ -144,14 +145,14 @@ export default function Home() {
         {/* Manifesto: corner-framed ledger */}
         <section id="about" className="bg-cream px-5 py-20 md:px-8 md:py-28">
           <div className="mx-auto max-w-6xl">
-            <Reveal tone="premium">
+            <Reveal variant="clip-wipe">
               <p className="chapter-mark">Counsel</p>
               <h2 className="mt-5 max-w-3xl font-display text-4xl leading-[1.1] text-forest md:text-6xl">
                 Clear Dholera decisions. Papers first, ground next.
               </h2>
             </Reveal>
             <div className="mt-12 grid gap-10 md:grid-cols-[1.15fr_0.85fr] md:gap-16 md:items-start">
-              <Reveal>
+              <Reveal variant="slide-start">
                 <p className="max-w-xl text-base leading-relaxed text-forest/75">
                   Ethique Realty advises buyers and investors around Dholera SIR
                   with a simple standard: verified documentation, a site visit
@@ -164,7 +165,7 @@ export default function Home() {
                   team owns the thread. That is how we work in Dholera.
                 </p>
               </Reveal>
-              <Reveal delayMs={140} tone="premium">
+              <Reveal delayMs={140} variant="slide-end">
                 <aside className="corner-frame bg-beige">
                   <p className="font-display text-3xl leading-snug text-cognac md:text-4xl">
                     Ethical counsel over brochure volume.
@@ -181,7 +182,7 @@ export default function Home() {
         {/* Places filmstrip */}
         <section id="places" className="bg-forest px-5 py-20 text-cream md:px-8 md:py-28">
           <div className="mx-auto max-w-6xl">
-            <Reveal tone="premium">
+            <Reveal variant="zoom-out">
               <p className="chapter-mark !text-cognac-soft">
                 <span className="text-cognac-soft">Corridor in view</span>
               </p>
@@ -195,7 +196,7 @@ export default function Home() {
               </p>
             </Reveal>
           </div>
-          <StaggerReveal className="filmstrip mx-auto mt-12 max-w-6xl" from="start">
+          <StaggerReveal className="filmstrip mx-auto mt-12 max-w-6xl" from="start" variant="fan">
             {placeSlides.map((place) => (
               <div
                 key={place.title}
@@ -227,7 +228,7 @@ export default function Home() {
         <div className="section-rule" aria-hidden />
         <section id="corridor" className="section-mehroon-wash px-5 py-20 md:px-8 md:py-28">
           <div className="mx-auto max-w-6xl">
-            <Reveal tone="premium">
+            <Reveal variant="skew">
               <p className="chapter-mark">The ground</p>
               <h2 className="mt-5 max-w-2xl font-display text-4xl leading-tight text-forest md:text-5xl">
                 A greenfield city still building its spine.
@@ -244,6 +245,7 @@ export default function Home() {
                   <Reveal
                     key={item}
                     as="li"
+                    variant="slide-start"
                     delayMs={i * 60}
                     className="border-b border-forest/10 py-3.5 text-[15px] leading-snug text-forest/85 last:border-b-0"
                   >
@@ -253,7 +255,7 @@ export default function Home() {
               </ul>
               <div className="grid gap-6 sm:grid-cols-2">
                 {locationPoints.map((item, i) => (
-                  <Reveal key={item.title} delayMs={i * 70}>
+                  <Reveal key={item.title} variant="scale" delayMs={i * 70}>
                     <div className="h-full bg-cream px-5 py-6">
                       <h3 className="font-display text-2xl text-cognac">
                         {item.title}
@@ -287,7 +289,7 @@ export default function Home() {
             className="absolute inset-0 bg-[linear-gradient(120deg,rgba(11,35,25,0.92)_0%,rgba(107,74,47,0.35)_55%,rgba(11,35,25,0.7)_100%)]"
           />
           <div className="relative z-10 mx-auto max-w-6xl">
-            <Reveal tone="premium">
+            <Reveal variant="drop">
               <p className="chapter-mark !text-cognac-soft">Freight</p>
               <h2 className="mt-5 max-w-4xl font-display text-4xl leading-[1.05] md:text-6xl">
                 Bheemnath Railway Cargo Junction
@@ -302,6 +304,7 @@ export default function Home() {
             <StaggerReveal
               className="mt-12 grid gap-6 border-t border-cognac/30 pt-10 md:grid-cols-3"
               from="start"
+              variant="flip"
             >
               {[
                 "Western Freight Corridor linkage",
@@ -322,7 +325,7 @@ export default function Home() {
 
         <section id="logistics" className="bg-cream px-5 py-20 md:px-8 md:py-28">
           <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-[1.05fr_0.95fr] md:items-center md:gap-16">
-            <Reveal>
+            <Reveal variant="slide-start">
               <div className="relative min-h-[320px] overflow-hidden md:min-h-[440px]">
                 <Image
                   src="/place-industry.jpg"
@@ -333,7 +336,7 @@ export default function Home() {
                 />
               </div>
             </Reveal>
-            <Reveal delayMs={100} tone="premium">
+            <Reveal delayMs={100} variant="slide-end">
               <p className="chapter-mark">Logistics</p>
               <h2 className="mt-5 font-display text-4xl leading-tight text-forest md:text-5xl">
                 Cargo hub forming inside DSIR: TP-3C.
@@ -357,13 +360,13 @@ export default function Home() {
           className="section-mehroon-deep px-5 py-20 text-cream md:px-8 md:py-28"
         >
           <div className="mx-auto max-w-6xl">
-            <Reveal tone="premium">
+            <Reveal variant="rotate">
               <p className="chapter-mark !text-cream/80">Why Ethique</p>
               <h2 className="mt-5 max-w-2xl font-display text-4xl leading-tight md:text-5xl">
                 Your ethical partner, not another brochure factory.
               </h2>
             </Reveal>
-            <StaggerReveal className="mt-12 grid gap-x-12 gap-y-8 md:grid-cols-2">
+            <StaggerReveal className="mt-12 grid gap-x-12 gap-y-8 md:grid-cols-2" variant="spring">
               {whyEthique.map((item) => (
                 <p
                   key={item}
@@ -379,26 +382,28 @@ export default function Home() {
 
         <section className="bg-beige px-5 py-20 md:px-8 md:py-28">
           <div className="mx-auto max-w-6xl">
-            <Reveal tone="premium">
+            <Reveal variant="blur">
               <p className="chapter-mark">Acquire</p>
               <h2 className="mt-5 font-display text-4xl text-forest md:text-5xl">
                 What we help you secure
               </h2>
             </Reveal>
-            <div className="mt-12 space-y-4">
-              {offerings.map((item, i) => (
-                <Reveal key={item.title} delayMs={i * 90}>
-                  <div className="grid gap-3 bg-cream px-6 py-8 md:grid-cols-[minmax(0,1fr)_1.2fr] md:items-baseline md:gap-12 md:px-8">
-                    <h3 className="font-display text-3xl text-cognac md:text-4xl">
-                      {item.title}
-                    </h3>
-                    <p className="text-[15px] leading-relaxed text-forest/70">
-                      {item.copy}
-                    </p>
-                  </div>
-                </Reveal>
+            <StaggerReveal className="mt-12 space-y-4" variant="wipe">
+              {offerings.map((item) => (
+                <div
+                  key={item.title}
+                  data-stagger-item
+                  className="grid gap-3 bg-cream px-6 py-8 md:grid-cols-[minmax(0,1fr)_1.2fr] md:items-baseline md:gap-12 md:px-8"
+                >
+                  <h3 className="font-display text-3xl text-cognac md:text-4xl">
+                    {item.title}
+                  </h3>
+                  <p className="text-[15px] leading-relaxed text-forest/70">
+                    {item.copy}
+                  </p>
+                </div>
               ))}
-            </div>
+            </StaggerReveal>
           </div>
         </section>
 
@@ -406,34 +411,41 @@ export default function Home() {
         {/* Vertical path */}
         <section id="path" className="bg-cream px-5 py-20 md:px-8 md:py-28">
           <div className="mx-auto max-w-3xl">
-            <Reveal tone="premium">
+            <Reveal variant="rise">
               <p className="chapter-mark">The path</p>
               <h2 className="mt-5 font-display text-4xl text-forest md:text-5xl">
                 From first note to registration
               </h2>
             </Reveal>
-            <ol className="process-rail mt-14 space-y-0 pl-8">
-              {steps.map((step, i) => (
-                <Reveal key={step.title} as="li" delayMs={i * 90} className="relative pb-10 last:pb-0">
-                  <span
-                    aria-hidden
-                    className="absolute -left-8 top-1.5 h-3 w-3 rounded-full border-2 border-cognac bg-cream"
-                  />
-                  <h3 className="font-display text-2xl text-forest md:text-3xl">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 max-w-md text-sm leading-relaxed text-forest/65 md:text-[15px]">
+            <StaggerReveal
+              as="ol"
+              className="process-rail mt-14 space-y-0"
+              variant="clip"
+            >
+              {steps.map((step) => (
+                <li
+                  key={step.title}
+                  data-stagger-item
+                  className="pb-10 last:pb-0"
+                >
+                  <div className="flex items-center gap-4">
+                    <span aria-hidden className="process-dot" />
+                    <h3 className="font-display text-2xl leading-none text-forest md:text-3xl">
+                      {step.title}
+                    </h3>
+                  </div>
+                  <p className="mt-2 max-w-md pl-7 text-sm leading-relaxed text-forest/65 md:text-[15px]">
                     {step.copy}
                   </p>
-                </Reveal>
+                </li>
               ))}
-            </ol>
+            </StaggerReveal>
           </div>
         </section>
 
         <section id="enquire" className="bg-forest px-5 py-20 text-cream md:px-8 md:py-28">
           <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-2 md:gap-16">
-            <Reveal tone="premium">
+            <Reveal variant="mask-up">
               <p className="chapter-mark !text-cognac-soft">Enquire</p>
               <h2 className="mt-5 font-display text-4xl leading-tight md:text-5xl">
                 Ready for a site visit?
@@ -459,7 +471,7 @@ export default function Home() {
                 </p>
               </div>
             </Reveal>
-            <Reveal delayMs={120}>
+            <Reveal delayMs={120} variant="scale">
               <div className="border border-cognac/40 bg-forest-mid/30 p-6 md:p-8">
                 <EnquireForm locale="en" />
               </div>
@@ -484,14 +496,7 @@ export default function Home() {
         </div>
       </footer>
 
-      <a
-        href="https://wa.me/918595111222"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="btn-cta fixed bottom-5 right-5 z-50 shadow-lg"
-      >
-        WhatsApp
-      </a>
+      <WhatsAppFab />
     </>
   );
 }

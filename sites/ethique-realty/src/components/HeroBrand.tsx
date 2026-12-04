@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
 gsap.registerPlugin(useGSAP);
 
@@ -98,7 +99,7 @@ export function HeroBrand({ locale = "en" }: Props) {
   return (
     <div
       ref={rootRef}
-      className="site-gutter relative z-10 mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-end pb-32 pt-28 md:pb-36"
+      className="site-gutter relative z-10 mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-end pb-20 pt-28 md:pb-24"
     >
       <div className="max-w-xl">
         <h1 className="sr-only">
@@ -126,8 +127,9 @@ export function HeroBrand({ locale = "en" }: Props) {
             href="https://wa.me/918595111222"
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-ghost cursor-pointer"
+            className="btn-ghost cursor-pointer gap-2"
           >
+            <WhatsAppIcon className="h-4 w-4" />
             {t.whatsapp}
           </a>
         </div>
