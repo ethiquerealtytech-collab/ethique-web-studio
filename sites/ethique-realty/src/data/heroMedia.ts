@@ -2,7 +2,7 @@ export type HeroMediaSlide =
   | {
       type: "image";
       src: string;
-      /** Dwell time in ms before advancing */
+      /** Total time on screen before the next slide starts (ms). Keep 2-3s. */
       durationMs: number;
     }
   | {
@@ -14,7 +14,7 @@ export type HeroMediaSlide =
     };
 
 /**
- * Video-forward hero: Gujarat aerial clips first, place stills between.
+ * Video-forward hero: Gujarat aerial clips with short place stills between.
  * Videos: Pexels (Vijay Kothare / Vikash Singh), free license.
  */
 export const heroMediaSlides: HeroMediaSlide[] = [
@@ -27,7 +27,7 @@ export const heroMediaSlides: HeroMediaSlide[] = [
   {
     type: "image",
     src: "/place-expressway.jpg",
-    durationMs: 3200,
+    durationMs: 2500,
   },
   {
     type: "video",
@@ -38,7 +38,7 @@ export const heroMediaSlides: HeroMediaSlide[] = [
   {
     type: "image",
     src: "/place-airport.jpg",
-    durationMs: 3200,
+    durationMs: 2500,
   },
   {
     type: "video",
@@ -49,7 +49,7 @@ export const heroMediaSlides: HeroMediaSlide[] = [
   {
     type: "image",
     src: "/place-industry.jpg",
-    durationMs: 3200,
+    durationMs: 2500,
   },
   {
     type: "video",
@@ -60,11 +60,11 @@ export const heroMediaSlides: HeroMediaSlide[] = [
   {
     type: "image",
     src: "/hero-dholera.jpg",
-    durationMs: 4000,
+    durationMs: 2600,
   },
   {
     type: "image",
     src: "/place-port.jpg",
-    durationMs: 3200,
+    durationMs: 2500,
   },
 ];

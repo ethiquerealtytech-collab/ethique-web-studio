@@ -8,7 +8,17 @@ import { heroMediaSlides } from "@/data/heroMedia";
 
 gsap.registerPlugin(useGSAP);
 
-/** Full-bleed hero media: muted Gujarat aerial clips + place stills. */
+const CROSSFADE_S = 0.85;
+
+/** Soft pan/zoom paths for stills. Applied to inner media, not the fade layer. */
+const KEN_BURNS = [
+  { from: { scale: 1.08, xPercent: -2.5, yPercent: 1.5 }, to: { scale: 1.16, xPercent: 2, yPercent: -1.5 } },
+  { from: { scale: 1.12, xPercent: 2, yPercent: -2 }, to: { scale: 1.06, xPercent: -2, yPercent: 1 } },
+  { from: { scale: 1.06, xPercent: 0, yPercent: 2 }, to: { scale: 1.14, xPercent: 2.5, yPercent: -1 } },
+  { from: { scale: 1.14, xPercent: -1.5, yPercent: -1 }, to: { scale: 1.08, xPercent: 1.5, yPercent: 2 } },
+] as const;
+
+/** Full-bleed hero media: muted Gujarat aerial clips + drifting place stills. */
 export function HeroBackdrop() {
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -22,6 +32,10 @@ export function HeroBackdrop() {
       );
       if (!layers.length) return;
 
+      const media = layers.map(
+        (layer) =>
+          layer.querySelector("[data-hero-media]") as HTMLElement | null,
+      );
       const videos = layers.map(
         (layer) => layer.querySelector("video") as HTMLVideoElement | null,
       );
@@ -29,20 +43,23 @@ export function HeroBackdrop() {
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: reduce)", () => {
-        gsap.set(layers, { autoAlpha: 0, scale: 1 });
+        gsap.set(layers, { autoAlpha: 0 });
         gsap.set(layers[0], { autoAlpha: 1 });
+        gsap.set(media, { clearProps: "transform" });
         videos.forEach((v) => {
           v?.pause();
         });
       });
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.set(layers, { autoAlpha: 0, scale: 1.04 });
-        gsap.set(layers[0], { autoAlpha: 1, scale: 1 });
+        gsap.set(layers, { autoAlpha: 0 });
+        gsap.set(layers[0], { autoAlpha: 1 });
+        gsap.set(media, { scale: 1.08, xPercent: 0, yPercent: 0 });
 
         let index = 0;
         let timer: ReturnType<typeof setTimeout> | null = null;
         let cancelled = false;
+        let burnIndex = 0;
 
         const clearTimer = () => {
           if (timer) {
@@ -69,6 +86,21 @@ export function HeroBackdrop() {
           }
         };
 
+        const startKenBurns = (i: number, durationMs: number) => {
+          const el = media[i];
+          if (!el) return;
+          const path = KEN_BURNS[burnIndex % KEN_BURNS.length];
+          burnIndex += 1;
+          gsap.killTweensOf(el);
+          gsap.set(el, { ...path.from, force3D: true });
+          gsap.to(el, {
+            ...path.to,
+            duration: Math.max(durationMs / 1000, CROSSFADE_S + 1.2),
+            ease: "none",
+            force3D: true,
+          });
+        };
+
         const playActiveVideo = (i: number) => {
           const video = videos[i];
           const slide = heroMediaSlides[i];
@@ -80,10 +112,13 @@ export function HeroBackdrop() {
           const safetyMs = Math.max(
             slide.durationMs,
             Number.isFinite(video.duration) && video.duration > 0
-              ? video.duration * 1000 + 800
+              ? video.duration * 1000 + 600
               : slide.durationMs,
           );
           scheduleAdvance(safetyMs);
+
+          // Gentle drift on video layer too, so cuts feel continuous
+          startKenBurns(i, safetyMs);
 
           const start = () => {
             if (cancelled || i !== index) return;
@@ -120,35 +155,28 @@ export function HeroBackdrop() {
           const outgoing = layers[prev];
           const slide = heroMediaSlides[next];
 
+          // Opacity-only crossfade on layers. Motion lives on inner media.
           gsap.killTweensOf([incoming, outgoing]);
-          gsap.set(incoming, { autoAlpha: 0, scale: 1.05 });
-
-          const tl = gsap.timeline({
-            defaults: { ease: "power2.inOut" },
-            onComplete: () => {
-              if (cancelled) return;
-              if (slide.type === "video") {
-                playActiveVideo(next);
-              } else {
-                scheduleAdvance(slide.durationMs);
-              }
-            },
-          });
-
-          tl.to(outgoing, { autoAlpha: 0, scale: 1.08, duration: 1.1 }, 0).to(
-            incoming,
-            { autoAlpha: 1, scale: 1, duration: 1.1 },
-            0,
-          );
+          gsap.set(incoming, { autoAlpha: 0 });
 
           if (slide.type === "image") {
-            gsap.to(incoming, {
-              scale: 1.05,
-              duration: Math.max(slide.durationMs / 1000, 3),
-              ease: "none",
-              overwrite: "auto",
-            });
+            startKenBurns(next, slide.durationMs);
+            // Total on-screen time includes the fade
+            scheduleAdvance(slide.durationMs);
           }
+
+          gsap
+            .timeline({
+              defaults: { ease: "sine.inOut", duration: CROSSFADE_S },
+              onComplete: () => {
+                if (cancelled) return;
+                if (slide.type === "video") {
+                  playActiveVideo(next);
+                }
+              },
+            })
+            .to(outgoing, { autoAlpha: 0 }, 0)
+            .to(incoming, { autoAlpha: 1 }, 0);
         };
 
         const onVideoEnded = (i: number) => () => {
@@ -168,11 +196,7 @@ export function HeroBackdrop() {
         if (first.type === "video") {
           playActiveVideo(0);
         } else {
-          gsap.to(layers[0], {
-            scale: 1.05,
-            duration: Math.max(first.durationMs / 1000, 3),
-            ease: "none",
-          });
+          startKenBurns(0, first.durationMs);
           scheduleAdvance(first.durationMs);
         }
 
@@ -184,6 +208,7 @@ export function HeroBackdrop() {
             if (video && handler) video.removeEventListener("ended", handler);
           });
           videos.forEach((v) => v?.pause());
+          gsap.killTweensOf([...layers, ...media.filter(Boolean)]);
         };
       });
 
@@ -201,26 +226,31 @@ export function HeroBackdrop() {
           className="absolute inset-0 overflow-hidden"
           style={{ opacity: i === 0 ? 1 : 0 }}
         >
-          {slide.type === "image" ? (
-            <Image
-              src={slide.src}
-              alt=""
-              fill
-              priority={i === 0}
-              sizes="100vw"
-              className="object-cover object-center"
-            />
-          ) : (
-            <video
-              className="absolute inset-0 h-full w-full object-cover object-center"
-              src={slide.src}
-              poster={slide.poster}
-              muted
-              playsInline
-              preload="auto"
-              tabIndex={-1}
-            />
-          )}
+          <div
+            data-hero-media
+            className="absolute inset-[-6%] will-change-transform"
+          >
+            {slide.type === "image" ? (
+              <Image
+                src={slide.src}
+                alt=""
+                fill
+                priority={i === 0}
+                sizes="100vw"
+                className="object-cover object-center"
+              />
+            ) : (
+              <video
+                className="absolute inset-0 h-full w-full object-cover object-center"
+                src={slide.src}
+                poster={slide.poster}
+                muted
+                playsInline
+                preload="auto"
+                tabIndex={-1}
+              />
+            )}
+          </div>
         </div>
       ))}
       <div className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(115deg,rgba(11,35,25,0.72)_0%,rgba(15,51,38,0.42)_42%,rgba(15,51,38,0.2)_72%,rgba(107,74,47,0.22)_100%)]" />
