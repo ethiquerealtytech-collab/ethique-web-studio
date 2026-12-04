@@ -9,51 +9,62 @@ export type HeroMediaSlide =
       type: "video";
       src: string;
       poster: string;
+      /** Safety advance if ended never fires */
+      durationMs: number;
     };
 
 /**
- * Full-bleed hero sequence: place stills + Gujarat aerial clips.
- * Videos: Pexels (Vijay Kothare / Vikash Singh) — free license.
+ * Video-forward hero: Gujarat aerial clips first, place stills between.
+ * Videos: Pexels (Vijay Kothare / Vikash Singh), free license.
  */
 export const heroMediaSlides: HeroMediaSlide[] = [
-  {
-    type: "image",
-    src: "/hero-dholera.jpg",
-    durationMs: 5600,
-  },
   {
     type: "video",
     src: "/hero/gujarat-canal.mp4",
     poster: "/hero/gujarat-canal-poster.jpg",
+    durationMs: 14000,
   },
   {
     type: "image",
     src: "/place-expressway.jpg",
-    durationMs: 5200,
+    durationMs: 3200,
+  },
+  {
+    type: "video",
+    src: "/hero/canal-bridge.mp4",
+    poster: "/hero/canal-bridge-poster.jpg",
+    durationMs: 16000,
   },
   {
     type: "image",
     src: "/place-airport.jpg",
-    durationMs: 5200,
+    durationMs: 3200,
+  },
+  {
+    type: "video",
+    src: "/hero/salt-road.mp4",
+    poster: "/hero/salt-road-poster.jpg",
+    durationMs: 26000,
+  },
+  {
+    type: "image",
+    src: "/place-industry.jpg",
+    durationMs: 3200,
   },
   {
     type: "video",
     src: "/hero/kutch-road.mp4",
     poster: "/hero/kutch-road-poster.jpg",
+    durationMs: 20000,
   },
   {
     type: "image",
-    src: "/place-industry.jpg",
-    durationMs: 5200,
+    src: "/hero-dholera.jpg",
+    durationMs: 4000,
   },
   {
     type: "image",
     src: "/place-port.jpg",
-    durationMs: 5200,
-  },
-  {
-    type: "image",
-    src: "/place-civic.jpg",
-    durationMs: 5200,
+    durationMs: 3200,
   },
 ];
