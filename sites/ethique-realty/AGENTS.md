@@ -1,9 +1,9 @@
 <!-- BEGIN:repo-agent-doctrine -->
 # Repo doctrine (read first)
 
-This site sits inside a larger git repo. The **binding** agent/developer rules are in the repo-root `AGENTS.md` (think-twice gate, skills-first, continuous improvement of skills/docs, Gaia commit identity).
+This site sits inside a larger git repo. The **binding** agent/developer rules are in the repo-root `AGENTS.md` (think-twice gate, skills-first, learn from mistakes / open to feedback, continuous improvement of skills/docs, Gaia commit identity).
 
-Follow that file. Do not develop blindly. Suggest and use project skills. Leave prompts/skills/docs better when you change code.
+Follow that file. Do not develop blindly. Suggest and use project skills. Leave prompts/skills/docs better when you change code. Stay open to feedback and revise the path when a better one appears.
 <!-- END:repo-agent-doctrine -->
 
 <!-- BEGIN:nextjs-agent-rules -->

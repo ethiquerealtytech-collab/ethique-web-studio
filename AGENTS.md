@@ -68,6 +68,18 @@ Every meaningful session should leave breadcrumbs for the next professional:
 
 ---
 
+## Learn from mistakes · stay open to feedback
+
+We improve by iteration, not ego.
+
+- **Treat mistakes as signal.** When something breaks, ships poorly, or gets corrected — capture what went wrong and what “better next time” looks like (in docs, skills, tests, or this file).
+- **Stay open to feedback.** Human review, user reactions, deploy failures, SEO/a11y notes, and peer critique override prior assumptions. Do not defend a weak approach just because it was already coded.
+- **Update the path when a better one appears.** If a cleaner architecture, clearer prompt, stronger skill usage, or simpler UX becomes obvious — say so and steer toward it. “We already started” is not a reason to keep a worse plan.
+- **Prefer the best professional path available now**, even if that means revising earlier work in this session. Continuous improvement beats sunk-cost stubbornness.
+- **Close the loop.** After feedback or a mistake: fix the issue, record the lesson, and adjust process/skills so the same miss is harder to repeat.
+
+---
+
 ## Git commit identity (required)
 
 Hobby Vercel blocks deploys when the commit author is not the Gaia GitHub user on these private / linked repos.
