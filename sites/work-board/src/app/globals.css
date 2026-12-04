@@ -1,0 +1,5 @@
+@import "tailwindcss";
+:root { --bg:#0f1216; --panel:#171b22; --line:#2a313c; --text:#e8eaed; --muted:#9aa3b2; --ok:#3d9a6a; --warn:#c4a035; --idle:#6b7280; --hot:#c45c26; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family: ui-sans-serif, system-ui, sans-serif; }
+a { color: inherit; }

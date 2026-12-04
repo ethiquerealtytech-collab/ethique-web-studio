@@ -24,10 +24,15 @@ export const metadata: Metadata = {
   title: "Ethique Realty | Your Ethical Partner",
   description:
     "Ethique Realty — premium land advisory for Dholera Smart City. Verified documentation, guided site visits, and ethical investment support.",
+  metadataBase: new URL("https://ethiquerealty.com"),
+  alternates: {
+    canonical: "https://ethiquerealty.com",
+  },
   openGraph: {
     title: "Ethique Realty",
     description: "Your ethical partner for Dholera Smart City plots.",
     type: "website",
+    url: "https://ethiquerealty.com",
   },
 };
 

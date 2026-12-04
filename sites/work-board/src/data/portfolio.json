@@ -1,0 +1,636 @@
+{
+  "updated": "2026-12-03",
+  "source": "GoDaddy VG (UI 68; 35 link-scraped) + Url Mappings Domains Repo merge",
+  "godaddy_ui_count": 68,
+  "godaddy_scraped_unique": 37,
+  "inventory_total": 60,
+  "godaddy_alert": "2 domains expiring within 30 days with auto-renew off. UI says 68 \u2014 export Exported Lists to close virtualization gap.",
+  "projects": [
+    {
+      "id": "ethique-realty",
+      "name": "Ethique Realty",
+      "status": "live",
+      "url": "https://ethique-realty-seven.vercel.app",
+      "code": "sites/ethique-realty",
+      "happening": "Location section + dholera-facts.md \u00b7 custom domain pending"
+    },
+    {
+      "id": "dholera-sir-gyan",
+      "name": "Dholera SIR Gyan",
+      "status": "live",
+      "url": "https://dholera-sir-gyan.vercel.app",
+      "code": "sites/dholera-sir-gyan",
+      "happening": "Point dholerasirgyan.com + dsirgyan redirect"
+    },
+    {
+      "id": "swan-engine",
+      "name": "Swan Engine",
+      "status": "building",
+      "url": "https://github.com/ethiquerealtytech-collab/swan-engine",
+      "code": "swan-engine",
+      "happening": "Anti-clone rules in studio/instructions"
+    }
+  ],
+  "domains": [
+    {
+      "domain": "7oakdholera.in",
+      "registrar": "godaddy",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "anhadflute.in",
+      "registrar": "godaddy",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "non-Dholera",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "avirahidholera.com",
+      "registrar": "godaddy",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "avirahidholera.in",
+      "registrar": "godaddy",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "bulklanddholera.com",
+      "registrar": "godaddy",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "dholerabazaar.in",
+      "registrar": "godaddy",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "dholeraflat.com",
+      "registrar": "godaddy",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "dholeraflats.com",
+      "registrar": "godaddy",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "dholerafraud.com",
+      "registrar": "godaddy",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "dholeragyan.in",
+      "registrar": "godaddy",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "dholerahac.com",
+      "registrar": "godaddy",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "dholeraindusvalley.com",
+      "registrar": "godaddy",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "dholeraindusvalley.in",
+      "registrar": "godaddy",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "dholerainvestorsguide.com",
+      "registrar": "godaddy",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "dholerameinplots.com",
+      "registrar": "godaddy",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "dholeraplots.me",
+      "registrar": "godaddy",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "dholeraplotsforsale.com",
+      "registrar": "repo",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "Url Mappings Domains Repo \u00b7 confirm registrar",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "dholeraresale.in",
+      "registrar": "repo",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "Url Mappings Domains Repo \u00b7 confirm registrar",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "dholerasale.com",
+      "registrar": "repo",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "Url Mappings Domains Repo \u00b7 confirm registrar",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "dholerasirgyan.com",
+      "registrar": "check",
+      "status": "live",
+      "phase": "content live \u00b7 domain pending",
+      "vercel": "https://dholera-sir-gyan.vercel.app",
+      "notes": "Primary SIR Gyan",
+      "priority": "high",
+      "expires": null
+    },
+    {
+      "domain": "dsirbulkland.com",
+      "registrar": "repo",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "Url Mappings Domains Repo \u00b7 confirm registrar",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "dsirflats.com",
+      "registrar": "repo",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "Url Mappings Domains Repo \u00b7 confirm registrar",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "dsirgyan.com",
+      "registrar": "godaddy",
+      "status": "planned",
+      "phase": "redirect to dholerasirgyan.com",
+      "vercel": "https://dholera-sir-gyan.vercel.app",
+      "notes": "Alias on GoDaddy",
+      "priority": "high",
+      "expires": null
+    },
+    {
+      "domain": "dsirgyan.in",
+      "registrar": "godaddy",
+      "status": "planned",
+      "phase": "redirect to dholerasirgyan.com",
+      "vercel": "https://dholera-sir-gyan.vercel.app",
+      "notes": "Alias on GoDaddy",
+      "priority": "high",
+      "expires": null
+    },
+    {
+      "domain": "dsirplots.com",
+      "registrar": "repo",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "Url Mappings Domains Repo \u00b7 confirm registrar",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "eliquedholera.com",
+      "registrar": "repo",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "Url Mappings Domains Repo \u00b7 confirm registrar",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "ethiquedevelopers.in",
+      "registrar": "repo",
+      "status": "parked",
+      "phase": "Ethique group brand \u00b7 no site yet",
+      "vercel": null,
+      "notes": "Domains Repo Dec 1",
+      "priority": "medium",
+      "expires": null
+    },
+    {
+      "domain": "ethiquegroup.com",
+      "registrar": "repo",
+      "status": "parked",
+      "phase": "Ethique group brand \u00b7 no site yet",
+      "vercel": null,
+      "notes": "Domains Repo Dec 1",
+      "priority": "medium",
+      "expires": null
+    },
+    {
+      "domain": "ethiquegroup.in",
+      "registrar": "repo",
+      "status": "parked",
+      "phase": "Ethique group brand \u00b7 no site yet",
+      "vercel": null,
+      "notes": "Domains Repo Dec 1",
+      "priority": "medium",
+      "expires": null
+    },
+    {
+      "domain": "ethiqueinfra.com",
+      "registrar": "repo",
+      "status": "parked",
+      "phase": "Ethique group brand \u00b7 no site yet",
+      "vercel": null,
+      "notes": "Domains Repo Dec 1",
+      "priority": "medium",
+      "expires": null
+    },
+    {
+      "domain": "ethiqueinfra.in",
+      "registrar": "repo",
+      "status": "parked",
+      "phase": "Ethique group brand \u00b7 no site yet",
+      "vercel": null,
+      "notes": "Domains Repo Dec 1",
+      "priority": "medium",
+      "expires": null
+    },
+    {
+      "domain": "ethiquereality.in",
+      "registrar": "repo",
+      "status": "parked",
+      "phase": "Ethique group brand \u00b7 no site yet",
+      "vercel": null,
+      "notes": "Domains Repo Dec 1",
+      "priority": "medium",
+      "expires": null
+    },
+    {
+      "domain": "ethiquerealty.com",
+      "registrar": "repo",
+      "status": "live",
+      "phase": "Ethique landing live on Gaia",
+      "vercel": "https://ethique-realty-seven.vercel.app",
+      "notes": "Main brand \u00b7 location section updated",
+      "priority": "high",
+      "expires": null
+    },
+    {
+      "domain": "flatsindsir.com",
+      "registrar": "repo",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "Url Mappings Domains Repo \u00b7 confirm registrar",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "forestestatedholera.com",
+      "registrar": "repo",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "Url Mappings Domains Repo \u00b7 confirm registrar",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "gaiamenu.com",
+      "registrar": "godaddy",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "non-Dholera",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "greentechdholera.in",
+      "registrar": "repo",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "Url Mappings Domains Repo \u00b7 confirm registrar",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "indus-valley.in",
+      "registrar": "repo",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "Url Mappings Domains Repo \u00b7 confirm registrar",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "indusvalley-dholera.com",
+      "registrar": "repo",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "Url Mappings Domains Repo \u00b7 confirm registrar",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "indusvalley-dholera.in",
+      "registrar": "repo",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "Url Mappings Domains Repo \u00b7 confirm registrar",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "lilyscafe.in",
+      "registrar": "repo",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "non-Dholera \u00b7 Url Mappings Domains Repo \u00b7 confirm registrar",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "magnanimous.in",
+      "registrar": "repo",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "Url Mappings Domains Repo \u00b7 confirm registrar",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "magnanimousdholera.com",
+      "registrar": "godaddy",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "mayurdholera.com",
+      "registrar": "godaddy",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "mayurdholera.in",
+      "registrar": "godaddy",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "mirrikhdholera.com",
+      "registrar": "godaddy",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "navrajdholera.com",
+      "registrar": "godaddy",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "navrajdholera.in",
+      "registrar": "godaddy",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "nestoriadholera.com",
+      "registrar": "godaddy",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "plotsforsaleindholera.com",
+      "registrar": "godaddy",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "prokarnation.com",
+      "registrar": "godaddy",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "non-Dholera",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "raghvimusic.in",
+      "registrar": "godaddy",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "non-Dholera",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "rajpathdholera.com",
+      "registrar": "godaddy",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "rajpathdholera.in",
+      "registrar": "godaddy",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "retreatdesk.com",
+      "registrar": "godaddy",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "non-Dholera",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "rishikeshstore.com",
+      "registrar": "godaddy",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "non-Dholera \u00b7 Expiring soon \u00b7 auto-renew Off",
+      "priority": "medium",
+      "expires": "2026-12-15"
+    },
+    {
+      "domain": "rscdholera.in",
+      "registrar": "godaddy",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "shribalajiproperties.org",
+      "registrar": "godaddy",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "",
+      "priority": "low",
+      "expires": null
+    },
+    {
+      "domain": "smarthomesdholera.com",
+      "registrar": "godaddy",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "Expiring soon \u00b7 auto-renew Off",
+      "priority": "medium",
+      "expires": "2026-12-14"
+    },
+    {
+      "domain": "tranquilwaters.in",
+      "registrar": "godaddy",
+      "status": "parked",
+      "phase": "domain only \u00b7 no active build",
+      "vercel": null,
+      "notes": "non-Dholera",
+      "priority": "low",
+      "expires": null
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 const items = [
-  { label: "Location", value: "Dholera Smart City" },
+  { label: "Location", value: "DSIR, Gujarat" },
   { label: "Site visits", value: "Personally guided" },
   { label: "Our promise", value: "Verified documentation" },
   { label: "Response time", value: "Within 24 hours" },
