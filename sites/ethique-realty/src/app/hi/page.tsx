@@ -1,7 +1,10 @@
 import Image from "next/image";
 import { EnquireForm } from "@/components/EnquireForm";
+import { HeroBrand } from "@/components/HeroBrand";
+import { HeroPlacesSlider } from "@/components/HeroPlacesSlider";
 import { Reveal } from "@/components/Reveal";
 import { TrustStripHi } from "@/components/TrustStripHi";
+import { placeGridSpans, placeSlides } from "@/data/places";
 
 const whyDholera = [
   "भारत का पहला DMIC-समर्थित स्मार्ट सिटी कॉरिडोर",
@@ -27,53 +30,40 @@ const locationPoints = [
   },
   {
     title: "इन्फ्रा जिस पर नज़र रखें",
-    copy: "एयरपोर्ट कनेक्टिविटी, फ्रेट-कॉरिडोर लॉजिस्टिक्स और मेगा सिटीज़ की ओर स्पाइन लिंक। जो लाइव है और जो अभी रोडमैप पर है - हम दोनों अलग बताते हैं।",
+    copy: "एक्सप्रेसवे, एयरपोर्ट वर्क्स, फ्रेट लिंक और सिविक एंकर्स अलग-अलग गति से बन रहे हैं। जो लाइव है और जो अभी रोडमैप पर है - हम दोनों अलग बताते हैं।",
   },
 ];
 
 const whyEthique = [
-  "टाइटल, कागज़ात और रिस्क पर सीधी बात",
-  "कमिटमेंट से पहले साइट विज़िट",
-  "इन्वेस्टर-फर्स्ट गाइडेंस, ज़ोर-ज़बरदस्ती नहीं",
-  "हर पूछताछ पर साफ़ ओनरशिप - एक क्लियर पॉइंट ऑफ कॉन्टैक्ट",
+  "टाइटल, कागज़ात और रिस्क पर सीधी बात - पार्सल शॉर्टलिस्ट से पहले",
+  "गाइडेड साइट विज़िट ताकि इन्फ्रा दावे ज़मीन से मिलें",
+  "इन्वेस्टर-फर्स्ट सलाह, इन्वेंटरी दबाव नहीं",
+  "WhatsApp से रजिस्ट्रेशन तक एक क्लियर पॉइंट ऑफ कॉन्टैक्ट",
   "NRI और लोकल खरीदारों के लिए WhatsApp-फर्स्ट सपोर्ट",
-  "धोलेरा में लंबी-अवधि रिश्ते के लिए बना सिस्टम",
+  "धोलेरा में लंबी-अवधि रिश्ते - एक बार की ब्रॉशर सेल नहीं",
 ];
 
 const offerings = [
   {
     title: "रेसिडेंशियल प्लॉट",
-    copy: "टाउनशिप के पास के पार्सल - घर बनाने वाले और धैर्य वाले इन्वेस्टर्स के लिए।",
+    copy: "टाउनशिप के पास के पार्सल - घर बनाने वाले और धैर्य वाले होल्डर्स के लिए, सिर्फ़ मैप पर पिन नहीं।",
   },
   {
     title: "इन्वेस्टमेंट पार्सल",
-    copy: "ग्रोथ कॉरिडोर के पास बड़े होल्डिंग्स - पोर्टफोलियो एलोकेशन के लिए।",
+    copy: "ग्रोथ और लॉजिस्टिक्स कॉरिडोर के पास बड़े होल्डिंग्स - साफ़ कागज़ात डिसिप्लिन के साथ।",
   },
   {
     title: "गाइडेड एक्विज़िशन",
-    copy: "पहली पूछताछ से रजिस्ट्रेशन सपोर्ट तक - डॉक्यूमेंट डिसिप्लिन के साथ।",
+    copy: "पहली पूछताछ से वेरिफिकेशन और रजिस्ट्रेशन तक - एक टीम, एक थ्रेड।",
   },
 ];
 
 const steps = [
-  { n: "01", title: "पूछताछ", copy: "बजट, टाइमलाइन और प्लॉट साइज़ बताएँ।" },
-  { n: "02", title: "साइट विज़िट", copy: "ज़मीन पर टीम के साथ घूमें।" },
-  { n: "03", title: "वेरिफाई", copy: "टाइटल पेपर और प्रोजेक्ट डॉक्यूमेंट देखें।" },
+  { n: "01", title: "पूछताछ", copy: "बजट, टाइमलाइन और प्लॉट साइज़ WhatsApp पर बताएँ।" },
+  { n: "02", title: "साइट विज़िट", copy: "ज़मीन और इन्फ्रा कॉन्टेक्स्ट टीम के साथ घूमें।" },
+  { n: "03", title: "वेरिफाई", copy: "कमिटमेंट से पहले टाइटल पेपर और डॉक्यूमेंट देखें।" },
   { n: "04", title: "प्लान", copy: "कैश फ्लो के हिसाब से पेमेंट स्ट्रक्चर लॉक करें।" },
   { n: "05", title: "रजिस्टर", copy: "गाइडेड सपोर्ट के साथ रजिस्ट्रेशन पूरा करें।" },
-];
-
-const places = [
-  { title: "डायमंड सर्कल", image: "/place-civic.jpg", span: "md:col-span-2" },
-  { title: "अहमदाबाद-धोलेरा एक्सप्रेसवे", image: "/place-expressway.jpg", span: "md:col-span-2" },
-  { title: "धोलेरा इंटरनेशनल एयरपोर्ट", image: "/place-airport.jpg", span: "" },
-  { title: "मल्टी-बेड हॉस्पिटल, धोलेरा", image: "/place-civic.jpg", span: "" },
-  { title: "धोलेरा के स्कूल", image: "/place-civic.jpg", span: "" },
-  { title: "DSIR के अंदर इंडस्ट्रीज़", image: "/place-industry.jpg", span: "md:col-span-2" },
-  { title: "धोलेरा मास्टर प्लान", image: "/place-plan.jpg", span: "" },
-  { title: "रिवर फ्रंट", image: "/place-river.jpg", span: "" },
-  { title: "नेशनल मैरीटाइम हेरिटेज कॉम्प्लेक्स, लोथल", image: "/place-river.jpg", span: "md:col-span-2" },
-  { title: "भावनगर पोर्ट", image: "/place-port.jpg", span: "md:col-span-2" },
 ];
 
 export default function HindiHome() {
@@ -117,7 +107,10 @@ export default function HindiHome() {
             </a>
           </nav>
           <div className="flex items-center gap-3 lg:hidden">
-            <a href="/" className="font-mono text-[11px] uppercase tracking-[0.14em] text-gold-soft">
+            <a
+              href="/"
+              className="font-mono text-[11px] uppercase tracking-[0.14em] text-gold-soft"
+            >
               EN
             </a>
             <a
@@ -132,53 +125,16 @@ export default function HindiHome() {
 
       <main id="top" lang="hi">
         <section className="grain relative min-h-[100svh] overflow-hidden bg-forest text-cream">
-          <div aria-hidden className="absolute inset-0">
-            <Image
-              src="/hero-dholera.jpg"
-              alt=""
-              fill
-              priority
-              sizes="100vw"
-              className="hero-kenburns object-cover object-center"
-            />
-          </div>
+          <HeroPlacesSlider locale="hi" />
           <div
             aria-hidden
-            className="hero-veil absolute inset-0 bg-[linear-gradient(105deg,rgba(11,35,25,0.88)_0%,rgba(15,51,38,0.72)_42%,rgba(15,51,38,0.45)_100%)]"
+            className="absolute inset-0 z-[1] bg-[linear-gradient(105deg,rgba(11,35,25,0.9)_0%,rgba(15,51,38,0.78)_40%,rgba(15,51,38,0.52)_100%)]"
           />
-          <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-end px-5 pb-16 pt-28 md:px-8 md:pb-24">
-            <div className="anim-rise max-w-xl">
-              <div className="relative mb-8 h-24 w-64 md:h-28 md:w-80">
-                <Image
-                  src="/logo-dark.png"
-                  alt="Ethique Realty - आपका नैतिक साथी"
-                  fill
-                  className="object-contain object-left"
-                  priority
-                />
-              </div>
-              <p className="anim-rise anim-rise-delay-1 max-w-md font-sans text-base leading-relaxed text-cream/85 md:text-lg">
-                धोलेरा स्मार्ट सिटी के लिए लैंड एडवाइज़री - वेरिफाइड कागज़ात,
-                ईमानदार सलाह, और कमिटमेंट से पहले साइट विज़िट।
-              </p>
-              <div className="anim-rise anim-rise-delay-2 mt-8 flex flex-wrap gap-3">
-                <a
-                  href="#enquire"
-                  className="bg-gold px-6 py-3.5 text-sm font-semibold tracking-[0.08em] text-forest uppercase transition hover:bg-gold-soft"
-                >
-                  अभी पूछें
-                </a>
-                <a
-                  href="https://wa.me/918595111222"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="border border-cream/40 px-6 py-3.5 text-sm font-semibold tracking-[0.08em] text-cream uppercase transition hover:border-gold hover:text-gold"
-                >
-                  WhatsApp
-                </a>
-              </div>
-            </div>
-          </div>
+          <div
+            aria-hidden
+            className="absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_70%_30%,rgba(184,146,74,0.1),transparent_50%)]"
+          />
+          <HeroBrand locale="hi" />
         </section>
 
         <TrustStripHi />
@@ -190,16 +146,16 @@ export default function HindiHome() {
                 हमारे बारे में
               </p>
               <h2 className="mt-4 font-display text-4xl leading-tight text-forest md:text-5xl">
-                Ethique Realty - धोलेरा के साफ़ फैसलों के लिए।
+                साफ़ धोलेरा फ़ैसले - पहले कागज़ात, फिर ज़मीन।
               </h2>
               <p className="mt-6 max-w-xl text-base leading-relaxed text-forest/75">
-                हम धोलेरा SIR के आसपास ज़मीन पर खरीदारों और इन्वेस्टर्स को सलाह
-                देते हैं। नियम सीधा है: पहले कागज़ात, कमिटमेंट से पहले साइट
-                विज़िट, और कोई दबाव वाली सेलिंग नहीं।
+                Ethique Realty धोलेरा SIR के आसपास खरीदारों और इन्वेस्टर्स को
+                सलाह देता है। नियम सीधा है: वेरिफाइड कागज़ात, कमिटमेंट से पहले
+                साइट विज़िट, और कोई दबाव वाली सेलिंग नहीं।
               </p>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-forest/75">
-                कॉरिडोर की कहानी ईमानदारी से समझाते हैं - क्या लाइव है, क्या
-                प्लान पर है, और क्या अभी ग्राउंड पर चेक करना बाकी है।
+                कॉरिडोर जैसी है वैसी समझाते हैं - क्या लाइव है, क्या प्लान पर है,
+                और क्या अभी ग्राउंड पर चेक करना बाकी है।
               </p>
             </Reveal>
             <Reveal delayMs={120}>
@@ -222,12 +178,12 @@ export default function HindiHome() {
                 धोलेरा क्यों
               </p>
               <h2 className="mt-4 font-display text-4xl leading-tight text-forest md:text-5xl">
-                लंबी रनवे वाला ग्रीनफील्ड स्मार्ट सिटी।
+                ग्रीनफील्ड शहर - स्पाइन अभी बन रही है।
               </h2>
               <p className="mt-5 max-w-md text-base leading-relaxed text-forest/70">
-                धोलेरा SIR गुजरात का ग्रीनफील्ड शहर है - इंडस्ट्री और रहने के
-                लिए बड़े स्केल पर। एक्टिवेशन अभी चल रहा है; यह पूरा मेट्रो
-                सबर्ब नहीं है।
+                धोलेरा SIR इंडस्ट्री और रहने के लिए बड़े स्केल पर प्लान हुआ है।
+                एक्टिवेशन चल रहा है - एक्सप्रेसवे, एयरपोर्ट, सिविक वर्क्स, फ्रेट
+                - यह पूरा मेट्रो सबर्ब नहीं है।
               </p>
             </Reveal>
             <ul className="space-y-0 border-t border-forest/15">
@@ -255,12 +211,18 @@ export default function HindiHome() {
               <h2 className="mt-4 max-w-2xl font-display text-4xl leading-tight text-forest md:text-5xl">
                 धोलेरा कहाँ बैठता है - और आपके लिए इसका मतलब।
               </h2>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-forest/70">
+                पहले भूगोल और गवर्नेंस। हर साइट विज़िट पर हम यही फ्रेम इस्तेमाल
+                करते हैं।
+              </p>
             </Reveal>
             <div className="mt-12 grid gap-8 md:grid-cols-2">
               {locationPoints.map((item, i) => (
                 <Reveal key={item.title} delayMs={i * 80}>
                   <div className="border-t border-forest/15 pt-6">
-                    <h3 className="font-display text-2xl text-forest">{item.title}</h3>
+                    <h3 className="font-display text-2xl text-forest">
+                      {item.title}
+                    </h3>
                     <p className="mt-3 text-[15px] leading-relaxed text-forest/70">
                       {item.copy}
                     </p>
@@ -278,30 +240,31 @@ export default function HindiHome() {
                 कॉरिडोर के आसपास
               </p>
               <h2 className="mt-4 max-w-3xl font-display text-4xl leading-tight md:text-5xl">
-                जगहें जो धोलेरा की कहानी बनाती हैं।
+                एंकर्स जो शहर को ऑनलाइन ला रहे हैं।
               </h2>
               <p className="mt-5 max-w-2xl text-cream/70">
-                साइट विज़िट पर जिन एंकर्स की बात होती है - एक्सप्रेसवे, एयरपोर्ट,
-                सिविक इन्फ्रा, इंडस्ट्री, हेरिटेज और पोर्ट।
+                एक्सप्रेसवे, एयरपोर्ट, सिविक वर्क्स, इंडस्ट्री, हेरिटेज और पोर्ट -
+                वही जगहें जिन्हें हम लाइव इन्फ्रा और रोडमैप अलग करते समय घुमाते
+                हैं।
               </p>
             </Reveal>
             <div className="mt-12 grid gap-3 sm:grid-cols-2 md:grid-cols-4">
-              {places.map((place, i) => (
+              {placeSlides.map((place, i) => (
                 <Reveal
-                  key={`${place.title}-${i}`}
-                  delayMs={i * 60}
-                  className={`place-tile group relative min-h-[220px] overflow-hidden ${place.span}`}
+                  key={place.title}
+                  delayMs={i * 50}
+                  className={`place-tile group relative min-h-[220px] overflow-hidden ${placeGridSpans[i]}`}
                 >
                   <Image
                     src={place.image}
-                    alt={place.title}
+                    alt={place.titleHi}
                     fill
                     sizes="(max-width:768px) 100vw, 25vw"
                     className="object-cover transition duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-forest/90 via-forest/25 to-transparent" />
                   <p className="absolute inset-x-0 bottom-0 p-4 font-display text-xl leading-snug md:text-2xl">
-                    {place.title}
+                    {place.titleHi}
                   </p>
                 </Reveal>
               ))}
@@ -309,7 +272,10 @@ export default function HindiHome() {
           </div>
         </section>
 
-        <section id="cargo" className="relative overflow-hidden bg-ink px-5 py-24 text-cream md:px-8 md:py-32">
+        <section
+          id="cargo"
+          className="relative overflow-hidden bg-ink px-5 py-24 text-cream md:px-8 md:py-32"
+        >
           <div aria-hidden className="absolute inset-0">
             <Image
               src="/place-cargo.jpg"
@@ -374,9 +340,13 @@ export default function HindiHome() {
                 DSIR के अंदर कार्गो हब - TP-3C।
               </h2>
               <p className="mt-5 text-base leading-relaxed text-forest/70">
-                TP-3C में इंडस्ट्री वेयरहाउस और लॉजिस्टिक्स कैपेसिटी बन रही है।
-                आसपास की होल्डिंग्स के लिए यह साइड नोट नहीं - लोकेशन और टाइमिंग
-                का हिस्सा है।
+                TP-3C में वेयरहाउस और लॉजिस्टिक्स कैपेसिटी बन रही है। आसपास की
+                होल्डिंग्स के लिए यह साइड नोट नहीं - लोकेशन और टाइमिंग का हिस्सा
+                है।
+              </p>
+              <p className="mt-4 text-base leading-relaxed text-forest/70">
+                साइट विज़िट पर हम मैप करते हैं क्या पहले से एक्टिव है और क्या
+                अभी प्लान पर है।
               </p>
             </Reveal>
           </div>
@@ -439,7 +409,7 @@ export default function HindiHome() {
           <div className="mx-auto max-w-6xl">
             <Reveal>
               <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">
-                कैसे खरीदें
+                कैसे काम करते हैं
               </p>
               <h2 className="mt-4 font-display text-4xl text-forest md:text-5xl">
                 पाँच साफ़ कदम
@@ -473,8 +443,9 @@ export default function HindiHome() {
                 साइट विज़िट के लिए तैयार?
               </h2>
               <p className="mt-5 max-w-md text-cream/70">
-                बताएँ आप क्या ढूँढ रहे हैं। हम WhatsApp पर जवाब देते हैं और अगला
-                कदम प्लान करते हैं।
+                बताएँ आप क्या ढूँढ रहे हैं। हम WhatsApp पर जवाब देते हैं - और
+                शॉर्टलिस्ट पार्सल के पास कौन-सा इन्फ्रा लाइव है, वह भी साफ़ करते
+                हैं।
               </p>
               <div className="mt-10 space-y-3 font-mono text-sm tracking-wide text-cream/85">
                 <p>
@@ -483,14 +454,17 @@ export default function HindiHome() {
                   </a>
                 </p>
                 <p>
-                  <a className="hover:text-gold" href="mailto:info@ethiquerealty.com">
+                  <a
+                    className="hover:text-gold"
+                    href="mailto:info@ethiquerealty.com"
+                  >
                     info@ethiquerealty.com
                   </a>
                 </p>
               </div>
             </Reveal>
             <Reveal delayMs={120}>
-              <EnquireForm />
+              <EnquireForm locale="hi" />
             </Reveal>
           </div>
         </section>

@@ -3,10 +3,13 @@
 import {
   ElementType,
   ReactNode,
-  useEffect,
   useRef,
-  useState,
 } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 type Props = {
   children: ReactNode;
@@ -22,32 +25,42 @@ export function Reveal({
   as: Tag = "div",
 }: Props) {
   const ref = useRef<HTMLElement | null>(null);
-  const [visible, setVisible] = useState(false);
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
+  useGSAP(
+    () => {
+      const el = ref.current;
+      if (!el) return;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15, rootMargin: "0px 0px -8% 0px" },
-    );
+      const mm = gsap.matchMedia();
 
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+      mm.add("(prefers-reduced-motion: reduce)", () => {
+        gsap.set(el, { autoAlpha: 1, y: 0 });
+      });
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.set(el, { autoAlpha: 0, y: 28 });
+        gsap.to(el, {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.85,
+          delay: delayMs / 1000,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 88%",
+            toggleActions: "play none none none",
+            once: true,
+          },
+        });
+      });
+
+      return () => mm.revert();
+    },
+    { dependencies: [delayMs] },
+  );
 
   return (
-    <Tag
-      ref={ref}
-      className={`reveal ${visible ? "is-visible" : ""} ${className}`}
-      style={{ transitionDelay: `${delayMs}ms` }}
-    >
+    <Tag ref={ref} className={className}>
       {children}
     </Tag>
   );

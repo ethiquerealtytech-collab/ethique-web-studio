@@ -1,7 +1,10 @@
 import Image from "next/image";
 import { EnquireForm } from "@/components/EnquireForm";
+import { HeroBrand } from "@/components/HeroBrand";
+import { HeroPlacesSlider } from "@/components/HeroPlacesSlider";
 import { Reveal } from "@/components/Reveal";
 import { TrustStrip } from "@/components/TrustStrip";
+import { placeGridSpans, placeSlides } from "@/data/places";
 
 const whyDholera = [
   "India’s first DMIC-backed smart city corridor",
@@ -27,53 +30,60 @@ const locationPoints = [
   },
   {
     title: "Infra to watch",
-    copy: "Market plans point to airport connectivity, freight-corridor logistics, and spine links toward megacities. We separate what is live from what is still on the roadmap.",
+    copy: "Expressway, airport works, freight links, and civic anchors are unfolding at different speeds. We separate what is live from what is still on the roadmap.",
   },
 ];
 
 const whyEthique = [
-  "Straight talk on title, paperwork, and risk",
-  "Site visits before commitment",
-  "Investor-first guidance, not hard sell",
-  "Single point of contact - clear ownership on every enquiry",
-  "WhatsApp-first support for NRI & local buyers",
-  "Built for long-term Dholera relationships",
+  "Straight talk on title, paperwork, and risk - before any parcel shortlist",
+  "Guided site visits so infrastructure claims meet the ground",
+  "Investor-first counsel, not inventory pressure",
+  "One point of contact owns your thread from WhatsApp to registration",
+  "WhatsApp-first support for NRI and local buyers",
+  "Built for long-term Dholera relationships, not one-off brochure closes",
 ];
 
 const offerings = [
   {
     title: "Residential plots",
-    copy: "Township-adjacent parcels sized for home builders and patient investors.",
+    copy: "Township-adjacent parcels for home builders and patient holders who want living infrastructure - not just a pin on a map.",
   },
   {
     title: "Investment parcels",
-    copy: "Larger holdings near growth corridors for portfolio allocation.",
+    copy: "Larger holdings near growth and logistics corridors, sized for portfolio allocation with clear paperwork discipline.",
   },
   {
     title: "Guided acquisition",
-    copy: "From first enquiry to registration support, with document discipline.",
+    copy: "From first enquiry through verification and registration - one team, one thread, no hand-off fog.",
   },
 ];
 
 const steps = [
-  { n: "01", title: "Enquire", copy: "Share budget, timeline, and preferred plot size." },
-  { n: "02", title: "Site visit", copy: "Walk the land with our team on ground." },
-  { n: "03", title: "Verify", copy: "Review title papers and project documentation." },
-  { n: "04", title: "Plan", copy: "Lock payment structure that fits your cash flow." },
-  { n: "05", title: "Register", copy: "Complete registration with guided support." },
-];
-
-const places = [
-  { title: "Diamond Circle", image: "/place-civic.jpg", span: "md:col-span-2" },
-  { title: "Ahmedabad–Dholera Expressway", image: "/place-expressway.jpg", span: "md:col-span-2" },
-  { title: "Dholera International Airport", image: "/place-airport.jpg", span: "" },
-  { title: "Multi-bed hospital, Dholera", image: "/place-civic.jpg", span: "" },
-  { title: "Schools in Dholera", image: "/place-civic.jpg", span: "" },
-  { title: "Industries inside DSIR", image: "/place-industry.jpg", span: "md:col-span-2" },
-  { title: "Dholera Master Plan", image: "/place-plan.jpg", span: "" },
-  { title: "River Front", image: "/place-river.jpg", span: "" },
-  { title: "National Maritime Heritage Complex, Lothal", image: "/place-river.jpg", span: "md:col-span-2" },
-  { title: "Bhavnagar Port", image: "/place-port.jpg", span: "md:col-span-2" },
+  {
+    n: "01",
+    title: "Enquire",
+    copy: "Share budget, timeline, and preferred plot size on WhatsApp.",
+  },
+  {
+    n: "02",
+    title: "Site visit",
+    copy: "Walk the land and the infra context with our team on ground.",
+  },
+  {
+    n: "03",
+    title: "Verify",
+    copy: "Review title papers and project documentation before you commit.",
+  },
+  {
+    n: "04",
+    title: "Plan",
+    copy: "Lock a payment structure that fits your cash flow.",
+  },
+  {
+    n: "05",
+    title: "Register",
+    copy: "Complete registration with guided support through the finish.",
+  },
 ];
 
 const jsonLd = {
@@ -90,10 +100,7 @@ const jsonLd = {
         "@type": "Place",
         name: "Dholera Special Investment Region, Gujarat, India",
       },
-      sameAs: [
-        "https://ethiqueinfra.com",
-        "https://wa.me/918595111222",
-      ],
+      sameAs: ["https://ethiqueinfra.com", "https://wa.me/918595111222"],
       description:
         "Land advisory for Dholera Smart City - verified documentation, guided site visits, and ethical investment support.",
     },
@@ -182,57 +189,16 @@ export default function Home() {
 
       <main id="top">
         <section className="grain relative min-h-[100svh] overflow-hidden bg-forest text-cream">
-          <div aria-hidden className="absolute inset-0">
-            <Image
-              src="/hero-dholera.jpg"
-              alt=""
-              fill
-              priority
-              sizes="100vw"
-              className="hero-kenburns object-cover object-center"
-            />
-          </div>
+          <HeroPlacesSlider locale="en" />
           <div
             aria-hidden
-            className="hero-veil absolute inset-0 bg-[linear-gradient(105deg,rgba(11,35,25,0.88)_0%,rgba(15,51,38,0.72)_42%,rgba(15,51,38,0.45)_100%)]"
+            className="absolute inset-0 z-[1] bg-[linear-gradient(105deg,rgba(11,35,25,0.9)_0%,rgba(15,51,38,0.78)_40%,rgba(15,51,38,0.52)_100%)]"
           />
           <div
             aria-hidden
-            className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_30%,rgba(184,146,74,0.12),transparent_50%)]"
+            className="absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_70%_30%,rgba(184,146,74,0.1),transparent_50%)]"
           />
-          <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-end px-5 pb-16 pt-28 md:px-8 md:pb-24">
-            <div className="anim-rise max-w-xl">
-              <div className="relative mb-8 h-24 w-64 md:h-28 md:w-80">
-                <Image
-                  src="/logo-dark.png"
-                  alt="Ethique Realty - Your Ethical Partner"
-                  fill
-                  className="object-contain object-left"
-                  priority
-                />
-              </div>
-              <p className="anim-rise anim-rise-delay-1 max-w-md font-sans text-base leading-relaxed text-cream/85 md:text-lg">
-                Land advisory for Dholera Smart City - verified papers, honest
-                counsel, and site visits before you commit.
-              </p>
-              <div className="anim-rise anim-rise-delay-2 mt-8 flex flex-wrap gap-3">
-                <a
-                  href="#enquire"
-                  className="bg-gold px-6 py-3.5 text-sm font-semibold tracking-[0.08em] text-forest uppercase transition hover:bg-gold-soft"
-                >
-                  Enquire now
-                </a>
-                <a
-                  href="https://wa.me/918595111222"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="border border-cream/40 px-6 py-3.5 text-sm font-semibold tracking-[0.08em] text-cream uppercase transition hover:border-gold hover:text-gold"
-                >
-                  WhatsApp
-                </a>
-              </div>
-            </div>
-          </div>
+          <HeroBrand locale="en" />
         </section>
 
         <TrustStrip />
@@ -244,18 +210,18 @@ export default function Home() {
                 About us
               </p>
               <h2 className="mt-4 font-display text-4xl leading-tight text-forest md:text-5xl">
-                Ethique Realty - built for clear Dholera decisions.
+                Clear Dholera decisions - papers first, ground next.
               </h2>
               <p className="mt-6 max-w-xl text-base leading-relaxed text-forest/75">
-                We advise buyers and investors on land around Dholera SIR with a
-                simple standard: papers first, site visit before commitment, and
-                no pressure theatre. Ethique exists so the corridor story is
-                explained honestly - what is live, what is planned, and what
-                still needs verification on ground.
+                Ethique Realty advises buyers and investors around Dholera SIR
+                with a simple standard: verified documentation, a site visit
+                before commitment, and no pressure theatre. We explain the
+                corridor as it is - what is live, what is planned, and what still
+                needs a walk on ground.
               </p>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-forest/75">
-                From first WhatsApp note to registration support, one team owns
-                the thread. That is the Ethique way of working in Dholera.
+                From the first WhatsApp note through registration support, one
+                team owns the thread. That is how we work in Dholera.
               </p>
             </Reveal>
             <Reveal delayMs={120}>
@@ -278,12 +244,12 @@ export default function Home() {
                 Why Dholera
               </p>
               <h2 className="mt-4 font-display text-4xl leading-tight text-forest md:text-5xl">
-                A greenfield smart city with long runway.
+                A greenfield city still building its spine.
               </h2>
               <p className="mt-5 max-w-md text-base leading-relaxed text-forest/70">
-                Dholera SIR is a Gujarat greenfield city planned for industry and
-                living at scale - with activation still unfolding, not a finished
-                metro suburb.
+                Dholera SIR is planned for industry and living at scale.
+                Activation is unfolding - expressway, airport, civic works,
+                freight - not a finished metro suburb.
               </p>
             </Reveal>
             <ul className="space-y-0 border-t border-forest/15">
@@ -312,15 +278,17 @@ export default function Home() {
                 Where Dholera sits - and what that means for you.
               </h2>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-forest/70">
-                Straight geography and governance context before any brochure talk.
-                We use this on every site visit.
+                Geography and governance first. We use this frame on every site
+                visit before any brochure talk.
               </p>
             </Reveal>
             <div className="mt-12 grid gap-8 md:grid-cols-2">
               {locationPoints.map((item, i) => (
                 <Reveal key={item.title} delayMs={i * 80}>
                   <div className="border-t border-forest/15 pt-6">
-                    <h3 className="font-display text-2xl text-forest">{item.title}</h3>
+                    <h3 className="font-display text-2xl text-forest">
+                      {item.title}
+                    </h3>
                     <p className="mt-3 text-[15px] leading-relaxed text-forest/70">
                       {item.copy}
                     </p>
@@ -338,19 +306,20 @@ export default function Home() {
                 Around the corridor
               </p>
               <h2 className="mt-4 max-w-3xl font-display text-4xl leading-tight md:text-5xl">
-                Places that shape the Dholera story.
+                Anchors shaping how the city comes online.
               </h2>
               <p className="mt-5 max-w-2xl text-cream/70">
-                Context imagery for the anchors we discuss on site visits  - 
-                expressway, airport, civic infra, industry, heritage, and ports.
+                Expressway, airport, civic works, industry, heritage, and port -
+                the same places we walk when separating live infrastructure from
+                the roadmap.
               </p>
             </Reveal>
             <div className="mt-12 grid gap-3 sm:grid-cols-2 md:grid-cols-4">
-              {places.map((place, i) => (
+              {placeSlides.map((place, i) => (
                 <Reveal
-                  key={`${place.title}-${i}`}
-                  delayMs={i * 60}
-                  className={`place-tile group relative min-h-[220px] overflow-hidden ${place.span}`}
+                  key={place.title}
+                  delayMs={i * 50}
+                  className={`place-tile group relative min-h-[220px] overflow-hidden ${placeGridSpans[i]}`}
                 >
                   <Image
                     src={place.image}
@@ -369,7 +338,10 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="cargo" className="relative overflow-hidden bg-ink px-5 py-24 text-cream md:px-8 md:py-32">
+        <section
+          id="cargo"
+          className="relative overflow-hidden bg-ink px-5 py-24 text-cream md:px-8 md:py-32"
+        >
           <div aria-hidden className="absolute inset-0">
             <Image
               src="/place-cargo.jpg"
@@ -393,9 +365,9 @@ export default function Home() {
               </h2>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-cream/80">
                 Linked to the Western Freight Corridor - a cargo rail anchor that
-                strengthens connectivity with major cities and ports across
-                Gujarat. This is the scale story behind patient industrial and
-                logistics-land decisions in the Dholera belt.
+                strengthens reach toward Gujarat cities and ports. This is the
+                scale behind patient industrial and logistics-land decisions in
+                the Dholera belt.
               </p>
             </Reveal>
             <div className="mt-12 grid gap-6 border-t border-cream/15 pt-10 md:grid-cols-3">
@@ -435,14 +407,13 @@ export default function Home() {
                 Cargo hub forming inside DSIR - TP-3C.
               </h2>
               <p className="mt-5 text-base leading-relaxed text-forest/70">
-                Industry warehouses and logistics capacity are being developed in
-                TP-3C. For holdings nearby, this is not a side note - it is part
-                of why location and timing matter when you shortlist parcels with
-                Ethique.
+                Warehouses and logistics capacity are coming up in TP-3C. For
+                holdings nearby, that is part of why location and timing matter -
+                not a side note in a brochure.
               </p>
               <p className="mt-4 text-base leading-relaxed text-forest/70">
-                On a site visit we map what is already active versus what is still
-                on the plan, so warehouse and cargo stories stay grounded.
+                On a site visit we map what is already active versus what is
+                still on the plan, so cargo stories stay grounded.
               </p>
             </Reveal>
           </div>
@@ -505,7 +476,7 @@ export default function Home() {
           <div className="mx-auto max-w-6xl">
             <Reveal>
               <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">
-                How to buy
+                How we work
               </p>
               <h2 className="mt-4 font-display text-4xl text-forest md:text-5xl">
                 Five clear steps
@@ -513,7 +484,12 @@ export default function Home() {
             </Reveal>
             <ol className="mt-12 grid gap-8 md:grid-cols-5 md:gap-4">
               {steps.map((step, i) => (
-                <Reveal key={step.n} as="li" delayMs={i * 100} className="relative">
+                <Reveal
+                  key={step.n}
+                  as="li"
+                  delayMs={i * 100}
+                  className="relative"
+                >
                   <p className="font-mono text-[11px] tracking-[0.18em] text-gold">
                     {step.n}
                   </p>
@@ -540,7 +516,8 @@ export default function Home() {
               </h2>
               <p className="mt-5 max-w-md text-cream/70">
                 Tell us what you&apos;re looking for. We reply on WhatsApp and
-                help you plan the next step.
+                help you plan the next step - including which infra is live near
+                the parcels you shortlist.
               </p>
               <div className="mt-10 space-y-3 font-mono text-sm tracking-wide text-cream/85">
                 <p>
@@ -559,7 +536,7 @@ export default function Home() {
               </div>
             </Reveal>
             <Reveal delayMs={120}>
-              <EnquireForm />
+              <EnquireForm locale="en" />
             </Reveal>
           </div>
         </section>
