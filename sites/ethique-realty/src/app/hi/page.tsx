@@ -80,6 +80,7 @@ export default function HindiHome() {
         </section>
 
         <TrustStripHi />
+        <div className="section-rule" aria-hidden />
 
         <section id="about" className="bg-cream px-5 py-20 md:px-8 md:py-28">
           <div className="mx-auto max-w-6xl">
@@ -157,7 +158,8 @@ export default function HindiHome() {
           </StaggerReveal>
         </section>
 
-        <section id="corridor" className="bg-beige px-5 py-20 md:px-8 md:py-28">
+        <div className="section-rule" aria-hidden />
+        <section id="corridor" className="section-mehroon-wash px-5 py-20 md:px-8 md:py-28">
           <div className="mx-auto max-w-6xl">
             <Reveal tone="premium">
               <p className="chapter-mark">ज़मीन</p>
@@ -282,13 +284,14 @@ export default function HindiHome() {
           </div>
         </section>
 
+        <div className="section-rule" aria-hidden />
         <section
           id="ethique"
-          className="bg-forest px-5 py-20 text-cream md:px-8 md:py-28"
+          className="section-mehroon-deep px-5 py-20 text-cream md:px-8 md:py-28"
         >
           <div className="mx-auto max-w-6xl">
             <Reveal tone="premium">
-              <p className="chapter-mark !text-cognac-soft">Ethique क्यों</p>
+              <p className="chapter-mark !text-cream/80">Ethique क्यों</p>
               <h2 className="mt-5 max-w-2xl font-display text-4xl leading-tight md:text-5xl">
                 आपका नैतिक साथी, कोई ब्रॉशर फैक्ट्री नहीं।
               </h2>
@@ -332,6 +335,7 @@ export default function HindiHome() {
           </div>
         </section>
 
+        <div className="section-rule" aria-hidden />
         <section id="path" className="bg-cream px-5 py-20 md:px-8 md:py-28">
           <div className="mx-auto max-w-3xl">
             <Reveal tone="premium">

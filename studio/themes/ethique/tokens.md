@@ -20,13 +20,14 @@
 
 Use **L136 / `#F1E8D8`** as the default light page beige (warm pebble white). Do not drift back to cooler greys.
 
-## Primary accent gradient
+## Mehroon (structure, not buttons)
 
 ```css
 linear-gradient(to right, #b31217, #e52d27)
 ```
 
-Use for CTAs, chapter rules, and strong action signals.
+Use for **section dividers**, soft section washes, and occasional deep section grounds.  
+**Do not** put mehroon on primary CTAs. Buttons stay cognac on cream/forest.
 
 ## Type
 

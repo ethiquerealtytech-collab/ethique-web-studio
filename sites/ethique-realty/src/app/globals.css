@@ -89,19 +89,18 @@ body {
   min-width: var(--btn-min-width);
   padding: 0 var(--btn-pad-x);
   border-radius: var(--btn-radius);
-  background: var(--mehroon-from);
-  background-image: var(--mehroon-gradient);
-  color: #fff;
+  background: var(--cognac);
+  color: var(--cream);
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  transition: filter 0.2s ease, opacity 0.2s ease;
+  transition: background-color 0.2s ease;
 }
 
 .btn-cta:hover {
-  filter: brightness(1.06);
+  background: var(--cognac-soft);
 }
 
 .btn-ghost {
@@ -125,16 +124,34 @@ body {
 }
 
 .btn-ghost:hover {
-  border-color: var(--mehroon-soft);
-  color: var(--mehroon-soft);
+  border-color: var(--cognac-soft);
+  color: var(--cognac-soft);
 }
 
-.accent-mehroon {
-  color: var(--mehroon);
-}
-
-.accent-rule-mehroon {
+/* Mehroon used for structure, not buttons */
+.section-rule {
+  height: 3px;
+  width: 100%;
+  border: 0;
   background: var(--mehroon-gradient);
+}
+
+.section-mehroon-wash {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--mehroon-from) 10%, var(--cream)) 0%,
+      color-mix(in srgb, var(--mehroon-to) 6%, var(--beige)) 100%
+    );
+}
+
+.section-mehroon-deep {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--mehroon-from) 88%, #1a0505) 0%,
+    color-mix(in srgb, var(--mehroon-to) 75%, #2a0a0a) 100%
+  );
+  color: var(--cream);
 }
 
 ::selection {
@@ -181,14 +198,14 @@ body {
   font-style: italic;
   font-size: 1.125rem;
   line-height: 1;
-  color: var(--mehroon);
+  color: var(--cognac);
 }
 
 .chapter-mark::before {
   content: "";
   width: 1.75rem;
-  height: 2px;
-  background: var(--mehroon-gradient);
+  height: 1px;
+  background: var(--cognac);
   align-self: center;
 }
 

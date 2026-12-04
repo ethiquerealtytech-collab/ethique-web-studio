@@ -139,6 +139,7 @@ export default function Home() {
         </section>
 
         <TrustStrip />
+        <div className="section-rule" aria-hidden />
 
         {/* Manifesto: corner-framed ledger */}
         <section id="about" className="bg-cream px-5 py-20 md:px-8 md:py-28">
@@ -223,7 +224,8 @@ export default function Home() {
         </section>
 
         {/* Ground chapter */}
-        <section id="corridor" className="bg-beige px-5 py-20 md:px-8 md:py-28">
+        <div className="section-rule" aria-hidden />
+        <section id="corridor" className="section-mehroon-wash px-5 py-20 md:px-8 md:py-28">
           <div className="mx-auto max-w-6xl">
             <Reveal tone="premium">
               <p className="chapter-mark">The ground</p>
@@ -349,10 +351,14 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="ethique" className="bg-forest px-5 py-20 text-cream md:px-8 md:py-28">
+        <div className="section-rule" aria-hidden />
+        <section
+          id="ethique"
+          className="section-mehroon-deep px-5 py-20 text-cream md:px-8 md:py-28"
+        >
           <div className="mx-auto max-w-6xl">
             <Reveal tone="premium">
-              <p className="chapter-mark !text-cognac-soft">Why Ethique</p>
+              <p className="chapter-mark !text-cream/80">Why Ethique</p>
               <h2 className="mt-5 max-w-2xl font-display text-4xl leading-tight md:text-5xl">
                 Your ethical partner, not another brochure factory.
               </h2>
@@ -396,6 +402,7 @@ export default function Home() {
           </div>
         </section>
 
+        <div className="section-rule" aria-hidden />
         {/* Vertical path */}
         <section id="path" className="bg-cream px-5 py-20 md:px-8 md:py-28">
           <div className="mx-auto max-w-3xl">
