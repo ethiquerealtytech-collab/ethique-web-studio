@@ -1,9 +1,10 @@
 @import "tailwindcss";
 
 :root {
-  --cream: #f3ebe0;
-  --beige: #e6d9c4;
-  --cream-deep: #dcceba;
+  /* Asian Paints L136 Pebble White */
+  --cream: #f1e8d8;
+  --beige: #e5d9c6;
+  --cream-deep: #d9ccb8;
   --ink: #0b2319;
   --forest: #0f3326;
   --forest-mid: #164433;
@@ -17,7 +18,7 @@
   --mehroon: #c71f1f;
   --mehroon-soft: #e52d27;
   --mehroon-gradient: linear-gradient(to right, #b31217, #e52d27);
-  --mist: rgba(243, 235, 224, 0.72);
+  --mist: rgba(241, 232, 216, 0.72);
   --background: var(--cream);
   --foreground: var(--ink);
   --btn-radius: 0;

@@ -8,7 +8,7 @@
 - **Email:** info@ethiquerealty.com
 - **Contact:** Ashish JP
 - **Facts source:** `studio/content/dholera-facts.md`
-- **Palette:** Forest + mehroon gradient CTAs (`#b31217` → `#e52d27`) + warm beige + cognac frames + gold kinship (see `studio/themes/ethique/tokens.md`)
+- **Palette:** Asian Paints **L136 Pebble White** `#F1E8D8` page ground + forest + mehroon gradient CTAs (`#b31217` → `#e52d27`) + cognac frames + gold kinship (see `studio/themes/ethique/tokens.md`)
 - **Open:** Registered office address TBD; logo cut can be refined later
 
 ## Anti-clone divergence

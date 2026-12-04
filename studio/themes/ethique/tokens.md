@@ -2,9 +2,9 @@
 
 | Token | Hex | Use |
 |-------|-----|-----|
-| cream | `#F3EBE0` | Page background (warm parchment) |
-| beige | `#E6D9C4` | Soft bands / panels |
-| cream-deep | `#DCCEBA` | Deeper beige bands |
+| cream | `#F1E8D8` | Page background (**Asian Paints L136 Pebble White**) |
+| beige | `#E5D9C6` | Soft bands / panels |
+| cream-deep | `#D9CCB8` | Deeper beige bands |
 | ink | `#0B2319` | Body text on cream |
 | forest | `#0F3326` | Hero / dark sections |
 | forest-mid | `#164433` | Form fields on dark |
@@ -16,13 +16,17 @@
 | mehroon-to | `#e52d27` | Primary accent end |
 | mehroon | `#c71f1f` | Solid mehroon text / marks |
 
+## Page ground
+
+Use **L136 / `#F1E8D8`** as the default light page beige (warm pebble white). Do not drift back to cooler greys.
+
 ## Primary accent gradient
 
 ```css
 linear-gradient(to right, #b31217, #e52d27)
 ```
 
-Use for CTAs, chapter rules, and strong action signals. This is the mehroon signal Ethique should lead with.
+Use for CTAs, chapter rules, and strong action signals.
 
 ## Type
 
@@ -32,4 +36,4 @@ Use for CTAs, chapter rules, and strong action signals. This is the mehroon sign
 
 ## Mood
 
-Forest grounds + mehroon action. Cognac stays for warm frames and secondary metal. Gold stays logo kinship. Simple Indian English. No em dashes.
+L136 warm ground + forest darks + mehroon action. Cognac for frames. Gold for logo kinship. Simple Indian English. No em dashes.
