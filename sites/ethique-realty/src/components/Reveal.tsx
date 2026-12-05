@@ -28,23 +28,24 @@ type Props = {
   tone?: Tone;
 };
 
-const CLEAR = "filter,transform,x,y,scale";
+const CLEAR = "filter,transform,x,y,scale,opacity,visibility";
 
 function fromState(variant: RevealVariant): gsap.TweenVars {
   switch (variant) {
     case "fade":
       return { autoAlpha: 0 };
     case "slide-start":
-      return { autoAlpha: 0, x: -28 };
+      return { autoAlpha: 0, x: -24 };
     case "slide-end":
-      return { autoAlpha: 0, x: 28 };
+      return { autoAlpha: 0, x: 24 };
     case "soft-scale":
-      return { autoAlpha: 0, y: 16, scale: 0.98 };
+      return { autoAlpha: 0, y: 14, scale: 0.985 };
     case "soft-blur":
-      return { autoAlpha: 0, y: 24, filter: "blur(6px)" };
+      // Soft rise only. Blur filters bloom and cost paint on scroll.
+      return { autoAlpha: 0, y: 20 };
     case "rise":
     default:
-      return { autoAlpha: 0, y: 24 };
+      return { autoAlpha: 0, y: 20 };
   }
 }
 
@@ -54,23 +55,22 @@ function toState(variant: RevealVariant): gsap.TweenVars {
     x: 0,
     y: 0,
     scale: 1,
-    filter: "blur(0px)",
     ease: "power2.out" as const,
   };
 
   switch (variant) {
     case "fade":
-      return { ...base, duration: 0.7 };
+      return { ...base, duration: 0.65 };
     case "slide-start":
     case "slide-end":
-      return { ...base, duration: 0.85 };
+      return { ...base, duration: 0.8 };
     case "soft-scale":
-      return { ...base, duration: 0.9 };
+      return { ...base, duration: 0.85 };
     case "soft-blur":
-      return { ...base, duration: 1 };
+      return { ...base, duration: 0.9 };
     case "rise":
     default:
-      return { ...base, duration: 0.8 };
+      return { ...base, duration: 0.75 };
   }
 }
 
@@ -106,17 +106,17 @@ export function Reveal({
           x: 0,
           y: 0,
           scale: 1,
-          filter: "none",
           clearProps: CLEAR,
         });
       });
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        // Keep content visible in the DOM for crawlers until the tween starts.
-        gsap.fromTo(el, fromState(motion), {
+        // Hide immediately so we never flash visible → hidden → animate.
+        // Copy remains in the HTML source for crawlers.
+        gsap.set(el, fromState(motion));
+        gsap.to(el, {
           ...toState(motion),
           delay: delayMs / 1000,
-          immediateRender: false,
           scrollTrigger: {
             trigger: el,
             start: "top 88%",

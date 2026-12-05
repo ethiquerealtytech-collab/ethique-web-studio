@@ -26,28 +26,21 @@ export function TrustStrip({ locale = "en" }: Props) {
 
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: reduce)", () => {
-        gsap.set(parts, { autoAlpha: 1, x: 0, scaleX: 1 });
+        gsap.set(parts, { autoAlpha: 1, y: 0, clearProps: "transform,opacity,visibility" });
       });
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.fromTo(
-          parts,
-          {
-            autoAlpha: 0,
-            scaleX: 0.2,
-            transformOrigin: "left center",
-          },
-          {
-            autoAlpha: 1,
-            scaleX: 1,
-            duration: 0.75,
-            ease: "power4.out",
-            stagger: { each: 0.1, from: "start" },
-            immediateRender: false,
-            scrollTrigger: { trigger: root, start: "top 90%", once: true },
-            onComplete: () =>
-              gsap.set(parts, { clearProps: "transform,scaleX" }),
-          },
-        );
+        // Simple rise. scaleX from the left made the seal text look broken.
+        gsap.set(parts, { autoAlpha: 0, y: 12 });
+        gsap.to(parts, {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.7,
+          ease: "power3.out",
+          stagger: { each: 0.08, from: "start" },
+          scrollTrigger: { trigger: root, start: "top 90%", once: true },
+          onComplete: () =>
+            gsap.set(parts, { clearProps: "transform,opacity,visibility" }),
+        });
       });
       return () => mm.revert();
     },

@@ -59,6 +59,7 @@ export function HeroBackdrop() {
         let index = 0;
         let timer: ReturnType<typeof setTimeout> | null = null;
         let cancelled = false;
+        let transitioning = false;
         let burnIndex = 0;
 
         const clearTimer = () => {
@@ -84,6 +85,11 @@ export function HeroBackdrop() {
           } catch {
             /* ignore seek before metadata */
           }
+        };
+
+        const killMediaMotion = (i: number) => {
+          const el = media[i];
+          if (el) gsap.killTweensOf(el);
         };
 
         const startKenBurns = (i: number, durationMs: number) => {
@@ -112,16 +118,14 @@ export function HeroBackdrop() {
           const safetyMs = Math.max(
             slide.durationMs,
             Number.isFinite(video.duration) && video.duration > 0
-              ? video.duration * 1000 + 600
+              ? video.duration * 1000 + 800
               : slide.durationMs,
           );
           scheduleAdvance(safetyMs);
-
-          // Gentle drift on video layer too, so cuts feel continuous
           startKenBurns(i, safetyMs);
 
           const start = () => {
-            if (cancelled || i !== index) return;
+            if (cancelled || i !== index || transitioning) return;
             const play = video.play();
             if (play && typeof play.catch === "function") {
               play.catch(() => {
@@ -143,12 +147,14 @@ export function HeroBackdrop() {
         };
 
         const goTo = (next: number) => {
-          if (cancelled) return;
+          if (cancelled || transitioning) return;
           const prev = index;
           if (next === prev) return;
 
+          transitioning = true;
           clearTimer();
           stopVideo(prev);
+          killMediaMotion(prev);
           index = next;
 
           const incoming = layers[next];
@@ -161,14 +167,15 @@ export function HeroBackdrop() {
 
           if (slide.type === "image") {
             startKenBurns(next, slide.durationMs);
-            // Total on-screen time includes the fade
-            scheduleAdvance(slide.durationMs);
+            // Dwell after the crossfade so stills read for ~2-3s
+            scheduleAdvance(slide.durationMs + CROSSFADE_S * 1000);
           }
 
           gsap
             .timeline({
               defaults: { ease: "sine.inOut", duration: CROSSFADE_S },
               onComplete: () => {
+                transitioning = false;
                 if (cancelled) return;
                 if (slide.type === "video") {
                   playActiveVideo(next);
@@ -180,7 +187,7 @@ export function HeroBackdrop() {
         };
 
         const onVideoEnded = (i: number) => () => {
-          if (cancelled || i !== index) return;
+          if (cancelled || transitioning || i !== index) return;
           clearTimer();
           goTo((index + 1) % layers.length);
         };
@@ -202,6 +209,7 @@ export function HeroBackdrop() {
 
         return () => {
           cancelled = true;
+          transitioning = false;
           clearTimer();
           endedHandlers.forEach((handler, i) => {
             const video = videos[i];
@@ -246,7 +254,7 @@ export function HeroBackdrop() {
                 poster={slide.poster}
                 muted
                 playsInline
-                preload="auto"
+                preload={i === 0 ? "auto" : "metadata"}
                 tabIndex={-1}
               />
             )}

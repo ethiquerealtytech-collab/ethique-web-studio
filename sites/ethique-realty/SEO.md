@@ -30,7 +30,7 @@ Canonical host: `https://ethiquerealty.com` (see `DOMAIN.md`).
 - Language switcher: EN + HI in header; GU + MR only in footer (still crawlable via links + hreflang)
 - Footer NAP + internal links
 - Descriptive image alt text
-- Reveal/stagger keep copy visible for crawlers until motion starts
+- Reveal/stagger hide in the browser until scroll play; copy stays in HTML for crawlers
 - Web app manifest + icons (forest/gold signet seal with E + diamond cue)
 - Security headers (nosniff, referrer, permissions)
 

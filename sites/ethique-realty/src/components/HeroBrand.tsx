@@ -29,52 +29,46 @@ export function HeroBrand({ locale = "en" }: Props) {
         },
         (context) => {
           const { reduceMotion } = context.conditions!;
+          const items = gsap.utils.toArray<HTMLElement>(".hero-enter");
 
           if (reduceMotion) {
-            gsap.set(".hero-enter", {
-              autoAlpha: 1,
-              y: 0,
-              filter: "none",
-            });
+            gsap.set(items, { autoAlpha: 1, y: 0, clearProps: "transform" });
             return;
           }
 
-          gsap.set(".hero-enter", {
-            autoAlpha: 0,
-            y: 28,
-            filter: "blur(10px)",
+          // Opacity + y only. Filter blur painted a giant soft logo bloom across the hero.
+          gsap.set(items, { autoAlpha: 0, y: 22 });
+
+          const tl = gsap.timeline({
+            defaults: { ease: "power3.out" },
+            onComplete: () => {
+              gsap.set(items, { clearProps: "transform" });
+            },
           });
 
-          const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
           tl.to(".hero-enter-logo", {
             autoAlpha: 1,
             y: 0,
-            filter: "blur(0px)",
-            duration: 1.1,
+            duration: 0.95,
           })
             .to(
               ".hero-enter-line",
               {
                 autoAlpha: 1,
                 y: 0,
-                filter: "blur(0px)",
-                duration: 0.95,
+                duration: 0.8,
               },
-              "-=0.55",
+              "-=0.5",
             )
             .to(
               ".hero-enter-cta",
               {
                 autoAlpha: 1,
                 y: 0,
-                filter: "blur(0px)",
-                duration: 0.8,
+                duration: 0.7,
               },
-              "-=0.5",
-            )
-            .add(() => {
-              gsap.set(".hero-enter", { clearProps: "filter" });
-            });
+              "-=0.45",
+            );
         },
       );
 
@@ -95,6 +89,7 @@ export function HeroBrand({ locale = "en" }: Props) {
             src="/logo-dark.png"
             alt={t.logoAlt}
             fill
+            sizes="320px"
             className="object-contain object-left"
             priority
           />

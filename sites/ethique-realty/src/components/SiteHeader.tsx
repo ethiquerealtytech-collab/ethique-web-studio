@@ -54,6 +54,7 @@ export function SiteHeader({ locale = "en" }: Props) {
             src={solid ? "/logo-light-clean.png" : "/logo-dark.png"}
             alt={t.logoAlt}
             fill
+            sizes="176px"
             className="object-contain object-left"
             priority
           />
