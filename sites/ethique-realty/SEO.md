@@ -27,7 +27,7 @@ Canonical host: `https://ethiquerealty.com` (see `DOMAIN.md`).
 - JSON-LD home: RealEstateAgent, WebSite, WebPage, Service, FAQPage, BreadcrumbList
 - JSON-LD stories: WebPage + Article + BreadcrumbList (linked to org/website ids)
 - FAQ answers in EN, HI, GU, MR
-- Language switcher: EN + HI primary; GU + MR quieter but crawlable
+- Language switcher: EN + HI in header; GU + MR only in footer (still crawlable via links + hreflang)
 - Footer NAP + internal links
 - Descriptive image alt text
 - Reveal/stagger keep copy visible for crawlers until motion starts

@@ -24,7 +24,7 @@ export function SiteFooter({ locale = "en" }: Props) {
             {t.footerBlurb}
           </p>
           <div className="mt-5">
-            <LocaleSwitcher locale={locale} tone="footer" />
+            <LocaleSwitcher locale={locale} tone="footer" includeSecondary />
           </div>
         </div>
 
