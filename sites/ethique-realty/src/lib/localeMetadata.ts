@@ -3,6 +3,19 @@ import type { Locale } from "@/lib/locale";
 import { getLocaleMeta, hreflangAlternates, locales } from "@/lib/locale";
 import { siteConfig, siteDescription, siteTitle } from "@/lib/site";
 
+function ogAlt(locale: Locale) {
+  switch (locale) {
+    case "gu":
+      return "ધોલેરા કોરિડોર: Ethique Realty લેન્ડ એડવાઇઝરી";
+    case "mr":
+      return "धोलेरा कॉरिडॉर: Ethique Realty लँड अॅडव्हायझरी";
+    case "hi":
+      return "धोलेरा कॉरिडोर: Ethique Realty लैंड एडवाइज़री";
+    default:
+      return "Dholera corridor view for Ethique Realty land advisory";
+  }
+}
+
 export function buildLocaleMetadata(locale: Locale): Metadata {
   const meta = getLocaleMeta(locale);
   const title = siteTitle(locale);
@@ -23,6 +36,8 @@ export function buildLocaleMetadata(locale: Locale): Metadata {
       languages: hreflangAlternates,
     },
     openGraph: {
+      type: "website",
+      siteName: siteConfig.name,
       locale: meta.bcp47,
       alternateLocale: alternateLocales,
       url,
@@ -33,14 +48,7 @@ export function buildLocaleMetadata(locale: Locale): Metadata {
           url: siteConfig.ogImage,
           width: 1200,
           height: 630,
-          alt:
-            locale === "gu"
-              ? "ધોલેરા કોરિડોર: Ethique Realty લેન્ડ એડવાઇઝરી"
-              : locale === "mr"
-                ? "धोलेरा कॉरिडॉर: Ethique Realty लँड अॅडव्हायझरी"
-                : locale === "hi"
-                  ? "धोलेरा कॉरिडोर: Ethique Realty लैंड एडवाइज़री"
-                  : "Dholera corridor view for Ethique Realty land advisory",
+          alt: ogAlt(locale),
         },
       ],
     },
@@ -49,6 +57,10 @@ export function buildLocaleMetadata(locale: Locale): Metadata {
       title,
       description,
       images: [siteConfig.ogImage],
+    },
+    robots: {
+      index: true,
+      follow: true,
     },
   };
 }

@@ -1,17 +1,11 @@
 import type { MetadataRoute } from "next";
 import { stories } from "@/data/stories";
-import { locales } from "@/lib/locale";
+import { absoluteHreflangAlternates, locales } from "@/lib/locale";
 import { siteConfig } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
-
-  const languageMap = Object.fromEntries(
-    locales.map((l) => [
-      l.bcp47,
-      l.path === "/" ? siteConfig.url : `${siteConfig.url}${l.path}`,
-    ]),
-  ) as Record<string, string>;
+  const languageMap = absoluteHreflangAlternates(siteConfig.url);
 
   const core: MetadataRoute.Sitemap = locales.map((locale) => {
     const url =
@@ -20,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url,
       lastModified,
       changeFrequency: "weekly" as const,
+      // EN + HI primary; GU + MR still indexed, slightly lower priority
       priority: locale.primary ? (locale.code === "en" ? 1 : 0.95) : 0.85,
       alternates: {
         languages: languageMap,
@@ -27,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   });
 
+  // Stories are English-only. Do not invent hreflang for missing locales.
   const storyEntries: MetadataRoute.Sitemap = stories.map((story) => ({
     url: `${siteConfig.url}/stories/${story.slug}`,
     lastModified,

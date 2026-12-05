@@ -4,6 +4,8 @@ export type LocaleMeta = {
   code: Locale;
   /** BCP 47 for html lang + hreflang */
   bcp47: string;
+  /** Bare language code (catch-all hreflang) */
+  language: string;
   path: string;
   /** Short label in native script */
   shortLabel: string;
@@ -19,6 +21,7 @@ export const locales: LocaleMeta[] = [
   {
     code: "en",
     bcp47: "en-IN",
+    language: "en",
     path: "/",
     shortLabel: "EN",
     nativeLabel: "English",
@@ -28,6 +31,7 @@ export const locales: LocaleMeta[] = [
   {
     code: "hi",
     bcp47: "hi-IN",
+    language: "hi",
     path: "/hi",
     shortLabel: "हिं",
     nativeLabel: "हिन्दी",
@@ -37,6 +41,7 @@ export const locales: LocaleMeta[] = [
   {
     code: "gu",
     bcp47: "gu-IN",
+    language: "gu",
     path: "/gu",
     shortLabel: "ગુ",
     nativeLabel: "ગુજરાતી",
@@ -46,6 +51,7 @@ export const locales: LocaleMeta[] = [
   {
     code: "mr",
     bcp47: "mr-IN",
+    language: "mr",
     path: "/mr",
     shortLabel: "मरा",
     nativeLabel: "मराठी",
@@ -71,10 +77,26 @@ export function localeHref(code: Locale): string {
   return path === "/" ? "/" : path;
 }
 
-export const hreflangAlternates: Record<string, string> = {
-  "en-IN": "/",
-  "hi-IN": "/hi",
-  "gu-IN": "/gu",
-  "mr-IN": "/mr",
-  "x-default": "/",
-};
+/**
+ * Relative hreflang map for Next `metadata.alternates.languages`.
+ * metadataBase turns these into absolute URLs in the HTML head.
+ * Includes region tags, bare language catch-alls, and x-default.
+ */
+export const hreflangAlternates: Record<string, string> = Object.fromEntries([
+  ...locales.flatMap((l) => [
+    [l.bcp47, l.path],
+    [l.language, l.path],
+  ]),
+  ["x-default", "/"],
+]);
+
+/** Absolute hreflang map for sitemap XML (relative values are ignored there). */
+export function absoluteHreflangAlternates(origin: string): Record<string, string> {
+  const base = origin.replace(/\/$/, "");
+  return Object.fromEntries(
+    Object.entries(hreflangAlternates).map(([code, path]) => [
+      code,
+      path === "/" ? base : `${base}${path}`,
+    ]),
+  );
+}

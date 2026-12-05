@@ -1,4 +1,5 @@
 import { getFaq } from "@/data/faq";
+import type { Story } from "@/data/stories";
 import type { Locale } from "@/lib/locale";
 import { getLocaleMeta, locales } from "@/lib/locale";
 import { siteConfig, siteDescription, siteTagline, siteTitle } from "@/lib/site";
@@ -22,6 +23,19 @@ function faqEntities(items: ReturnType<typeof getFaq>) {
 function pageUrlFor(locale: Locale) {
   const path = getLocaleMeta(locale).path;
   return path === "/" ? siteConfig.url : `${siteConfig.url}${path}`;
+}
+
+function serviceName(locale: Locale) {
+  switch (locale) {
+    case "gu":
+      return "ધોલેરા લેન્ડ એડવાઇઝરી";
+    case "mr":
+      return "धोलेरा लँड अॅडव्हायझरी";
+    case "hi":
+      return "धोलेरा लैंड एडवाइज़री";
+    default:
+      return "Dholera land advisory";
+  }
 }
 
 /** JSON-LD graph for homepage. Keep claims factual. */
@@ -97,6 +111,7 @@ export function buildHomeJsonLd(locale: Locale) {
           "Investment parcels",
           "Land documentation guidance",
         ],
+        knowsLanguage: locales.map((l) => l.englishLabel),
       },
       {
         "@type": "WebSite",
@@ -120,7 +135,12 @@ export function buildHomeJsonLd(locale: Locale) {
         isPartOf: { "@id": `${siteConfig.url}/#website` },
         about: { "@id": `${siteConfig.url}/#org` },
         inLanguage: meta.bcp47,
-        primaryImageOfPage: absolute(siteConfig.ogImage),
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: absolute(siteConfig.ogImage),
+        },
+        breadcrumb: { "@id": `${pageUrl}/#breadcrumb` },
+        mainEntity: { "@id": `${pageUrl}/#faq` },
         speakable: {
           "@type": "SpeakableSpecification",
           cssSelector: ["h1", "h2"],
@@ -128,15 +148,9 @@ export function buildHomeJsonLd(locale: Locale) {
       },
       {
         "@type": "Service",
-        "@id": `${siteConfig.url}/#land-advisory`,
-        name:
-          locale === "gu"
-            ? "ધોલેરા લેન્ડ એડવાઇઝરી"
-            : locale === "mr"
-              ? "धोलेरा लँड अॅडव्हायझरी"
-              : locale === "hi"
-                ? "धोलेरा लैंड एडवाइज़री"
-                : "Dholera land advisory",
+        // Page-scoped id so localized name/description stay one entity per URL
+        "@id": `${pageUrl}/#land-advisory`,
+        name: serviceName(locale),
         serviceType: "Real estate advisory",
         provider: { "@id": `${siteConfig.url}/#org` },
         areaServed: siteConfig.areaServed,
@@ -166,6 +180,75 @@ export function buildHomeJsonLd(locale: Locale) {
             item: siteConfig.url,
           },
           ...breadcrumbExtra,
+        ],
+      },
+    ],
+  };
+}
+
+/** JSON-LD for English corridor story notes (EN-only pages). */
+export function buildStoryJsonLd(story: Story) {
+  const pageUrl = `${siteConfig.url}/stories/${story.slug}`;
+  const imageUrl = absolute(story.image);
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: `${story.title} | Ethique Realty`,
+        description: story.excerpt,
+        isPartOf: { "@id": `${siteConfig.url}/#website` },
+        about: { "@id": `${siteConfig.url}/#org` },
+        inLanguage: "en-IN",
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: imageUrl,
+        },
+        breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+        mainEntity: { "@id": `${pageUrl}#article` },
+      },
+      {
+        "@type": "Article",
+        "@id": `${pageUrl}#article`,
+        headline: story.title,
+        description: story.excerpt,
+        image: imageUrl,
+        url: pageUrl,
+        mainEntityOfPage: { "@id": `${pageUrl}#webpage` },
+        author: { "@id": `${siteConfig.url}/#org` },
+        publisher: { "@id": `${siteConfig.url}/#org` },
+        isPartOf: { "@id": `${siteConfig.url}/#website` },
+        about: {
+          "@type": "Place",
+          name: siteConfig.areaServed,
+        },
+        inLanguage: "en-IN",
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: siteConfig.name,
+            item: siteConfig.url,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Corridor notes",
+            item: `${siteConfig.url}/#places`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: story.title,
+            item: pageUrl,
+          },
         ],
       },
     ],

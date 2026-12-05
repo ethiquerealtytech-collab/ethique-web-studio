@@ -12,6 +12,30 @@ const nextConfig: NextConfig = {
     },
   },
   poweredByHeader: false,
+  async redirects() {
+    // Canonical host is ethiquerealty.com (see DOMAIN.md). .in and www redirect.
+    const toCom = "https://ethiquerealty.com/:path*";
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.ethiquerealty.com" }],
+        destination: toCom,
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "ethiquerealty.in" }],
+        destination: toCom,
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.ethiquerealty.in" }],
+        destination: toCom,
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

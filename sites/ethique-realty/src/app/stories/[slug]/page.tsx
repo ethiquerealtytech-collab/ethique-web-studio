@@ -7,6 +7,7 @@ import { SkipToContent } from "@/components/SkipToContent";
 import { getStory, stories } from "@/data/stories";
 import { placeSlides } from "@/data/places";
 import { siteConfig } from "@/lib/site";
+import { buildStoryJsonLd } from "@/lib/structuredData";
 
 export function generateStaticParams() {
   return stories.map((s) => ({ slug: s.slug }));
@@ -35,6 +36,8 @@ export async function generateMetadata({
     },
     openGraph: {
       type: "article",
+      siteName: siteConfig.name,
+      locale: siteConfig.localeDefault,
       url,
       title,
       description,
@@ -43,7 +46,7 @@ export async function generateMetadata({
           url: story.image,
           width: 1200,
           height: 630,
-          alt: story.title,
+          alt: `${story.title} in the Dholera corridor`,
         },
       ],
     },
@@ -52,6 +55,10 @@ export async function generateMetadata({
       title,
       description,
       images: [story.image],
+    },
+    robots: {
+      index: true,
+      follow: true,
     },
   };
 }
@@ -73,65 +80,9 @@ export default async function StoryPage({
     })
     .slice(0, 6);
 
-  const pageUrl = `${siteConfig.url}/stories/${story.slug}`;
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "@id": `${pageUrl}#article`,
-        headline: story.title,
-        description: story.excerpt,
-        image: `${siteConfig.url}${story.image}`,
-        mainEntityOfPage: pageUrl,
-        author: {
-          "@type": "Organization",
-          name: siteConfig.name,
-          url: siteConfig.url,
-        },
-        publisher: {
-          "@type": "Organization",
-          name: siteConfig.name,
-          logo: {
-            "@type": "ImageObject",
-            url: `${siteConfig.url}${siteConfig.logo}`,
-          },
-        },
-        about: {
-          "@type": "Place",
-          name: siteConfig.areaServed,
-        },
-        inLanguage: "en-IN",
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: siteConfig.name,
-            item: siteConfig.url,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Corridor notes",
-            item: `${siteConfig.url}/#places`,
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: story.title,
-            item: pageUrl,
-          },
-        ],
-      },
-    ],
-  };
-
   return (
     <>
-      <JsonLd data={jsonLd} />
+      <JsonLd data={buildStoryJsonLd(story)} />
       <SkipToContent />
       <header className="border-b border-cream/10 bg-forest">
         <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-5 md:h-20 md:px-8">

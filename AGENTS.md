@@ -165,9 +165,11 @@ Good: `Know the region. Then decide with clarity.`
 
 ## Ethique Realty SEO (go-live)
 
-For `sites/ethique-realty`, follow `sites/ethique-realty/SEO.md`.
+For `sites/ethique-realty`, follow `sites/ethique-realty/SEO.md` and `sites/ethique-realty/DOMAIN.md`.
 
 - Prefer genuine metadata, hreflang, sitemap/robots, and factual JSON-LD.
+- Locales: EN + HI primary homes; GU + MR secondary but real pages with reciprocal hreflang. Do not invent hreflang for missing story translations.
+- Canonical host is `ethiquerealty.com`. `.in` and `www` redirect. Do not index a second host.
 - Do not add keyword stuffing, fake reviews, or thin doorway pages.
 - Keep `/experiment` noindex and out of the sitemap.
 - After deploy: Search Console + sitemap submit, Rich Results test, social preview check.
