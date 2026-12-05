@@ -33,8 +33,10 @@ export default async function StoryPage({
 
   const paragraphs = story.body.split("\n\n").filter(Boolean);
   const related = placeSlides
-    .map((p) => getStory(p.slug))
-    .filter((s): s is NonNullable<typeof s> => Boolean(s) && s.slug !== story.slug)
+    .flatMap((p) => {
+      const next = getStory(p.slug);
+      return next && next.slug !== story.slug ? [next] : [];
+    })
     .slice(0, 6);
 
   return (
