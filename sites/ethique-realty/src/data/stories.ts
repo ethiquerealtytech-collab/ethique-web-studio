@@ -10,7 +10,7 @@ export const stories: Story[] = [
   {
     slug: "diamond-circle",
     title: "Diamond Circle",
-    image: "/place-civic.jpg",
+    image: "/place-diamond-circle.jpg",
     excerpt: 'A civic and commercial reference point people use when they talk about orientation in and around the Dholera corridor.',
     body: `Diamond Circle is one of the places people ask about when they try to understand Dholera without marketing noise. This note keeps the language simple. It explains what the place is, why it shows up in site visits, and how Ethique Realty talks about it when a buyer wants clarity before commitment.
 

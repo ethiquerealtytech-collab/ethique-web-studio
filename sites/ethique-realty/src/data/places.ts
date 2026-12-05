@@ -14,9 +14,9 @@ export const placeSlides: PlaceSlide[] = [
     slug: "diamond-circle",
     title: "Diamond Circle",
     titleHi: "डायमंड सर्कल",
-    image: "/place-civic.jpg",
-    cue: "Civic spine taking form",
-    cueHi: "सिविक स्पाइन आकार ले रही है",
+    image: "/place-diamond-circle.jpg",
+    cue: "Pipli junction on the expressway",
+    cueHi: "एक्सप्रेसवे पर पिप्ली जंक्शन",
   },
   {
     slug: "ahmedabad-dholera-expressway",
