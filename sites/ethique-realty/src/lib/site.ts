@@ -14,6 +14,7 @@ export const siteConfig = {
   localeHi: "hi-IN",
   ogImage: "/og-default.jpg",
   logo: "/logo-light-clean.png",
+  icon: "/icon-512.png",
   areaServed: "Dholera Special Investment Region, Gujarat, India",
   /** Approximate centre of DSIR for geo schema (public planning context). */
   geo: {

@@ -13,7 +13,7 @@ Genuine SEO only: clear pages, real schema, hreflang, sitemap. No keyword stuffi
 - Footer NAP + internal links
 - Descriptive image alt text
 - Reveal/stagger keep copy visible for crawlers until motion starts
-- Web app manifest + icons
+- Web app manifest + icons (forest/gold E monogram across favicon, Apple, Android, maskable)
 - Security headers (nosniff, referrer, permissions)
 - Corridor story pages (`/stories/[slug]`) with Article schema + sitemap entries
 
