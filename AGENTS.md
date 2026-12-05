@@ -41,10 +41,11 @@ This rule sits above feature work. Stale local trees cause overwrite fights and 
 
 ## Domains inventory + GoDaddy MCP (required)
 
-This repo’s root `DOMAINS.md` tracks **Ethique brand domains only** (ethique*, eliquedholera, and Ethique aliases). Dholera / DSIR domains live in `swan-engine/DOMAINS.md`. Other brands live in `entique-realty-work-base/DOMAINS.md`.
+This repo’s root `DOMAINS.md` tracks **Ethique brand domains only** (ethique*, eliquedholera, and Ethique aliases). Dholera / DSIR domains live in `swan-engine/DOMAINS.md`. Funnel host mapping for `ethiquegroup.com` also lives in `dholera-funnels/DOMAINS.md`. Other brands live in `entique-realty-work-base/DOMAINS.md`.
 
 - **Read `DOMAINS.md` before** Ethique domain, DNS, deploy-host, SEO canonical, or “is this name free?” work.
 - **Every app under `sites/` must have a `DOMAIN.md`** stating primary domain and any redirects (for example `.in` → `.com`). Create or update that file when the site’s host mapping changes.
+- **`ethiquegroup.com` is live for `dholera-funnels`.** Keep this inventory and `dholera-funnels/DOMAINS.md` aligned when that host mapping changes.
 - **Update `DOMAINS.md` in the same change** when you buy, park, point, redirect, drop, or reassign an Ethique domain.
 - **Use GoDaddy MCP** at `https://mcp.godaddy.com` (Cursor MCP server name `godaddy`) to check availability, suggest names, list owned domains, and read domain details. Public discovery works anonymously. Sign in when a tool needs account data or write permission.
 - **Never invent ownership.** If MCP and `DOMAINS.md` disagree, trust MCP + the human, then fix the file.
@@ -76,8 +77,30 @@ Before implementing, answer these out loud (or in the PR / session notes):
 3. **What could go wrong?** Regressions, SEO, a11y, performance, brand, deploy author, secrets.
 4. **What will we leave better?** Code quality, tests, docs, skill notes, AGENTS.md, checklists.
 5. **Is this the smallest professional change?** Prefer focused diffs over drive-by rewrites.
+6. **What is the conversion job?** Name it in five words. Does the first screen advance it? (See `CONVERSION.md`.)
 
 If you skip this gate, you are out of process.
+
+---
+
+---
+
+## Conversion optimisation (required)
+
+Visitor-facing and user-facing UI must be built to **convert** (or, for internal tools, to complete the next useful action), not only to look premium.
+
+**Read and follow `CONVERSION.md` in this repo** before shipping page, section, funnel, or CTA work.
+
+Hard rules:
+
+- Name the **one conversion job** in five words before designing or writing.
+- First screen: brand/offer + value (facts / possibilities) + primary CTA that does the real job.
+- Order: value → balanced curiosity → ask. No fake scarcity or return promises.
+- Relevant images only. No chapter chrome (`01 · Opening`). No designer slang as marketing copy.
+- Mobile: headline + value + primary CTA must work without hunting.
+- If aesthetics and conversion conflict, **conversion and ethics win**.
+
+When rewriting a weak page, run the critique checklist in `CONVERSION.md` and fix block-level issues first.
 
 ---
 
@@ -150,13 +173,18 @@ Verify with `git log -1 --format='%an <%ae>'` before pushing.
 
 ## Language & copy (required)
 
-Target readers are mostly in India. **Simple English wins.**
+Target readers are mostly in India. **Write like a clear human on WhatsApp or a site visit, not like a brochure robot.**
 
+- **Speak test:** Before shipping a headline or lead, ask: “Would a normal buyer say or understand this in one read?” If it sounds like UI jargon or brand poetry, rewrite.
 - **Never use the em dash (`—`).** It looks AI-written. Use a comma, period, colon, or parentheses instead. Also avoid en dashes (`–`) in marketing copy unless needed in a number range (like 2024-2026).
 - **Keep words short and plain.** No heavy or fancy words. Prefer everyday words an Indian reader understands quickly (including first-time land / SIR researchers).
 - **Short sentences.** One idea per sentence when you can. Cut filler.
 - **No fake-smart tone.** Avoid buzzwords and ornate phrasing that sounds generated.
+- **Do not invent UI theatre language.** Ban lines like “Scroll the filmstrip”, “Corridor in view”, “comes online”, “anchors shaping…”, “spine”, or other designer slang in customer-facing copy. Tell people what the places are and what to do in plain words (“Tap a place…”, “Places that matter around Dholera”).
 - Apply this to **UI copy, README, marketing pages, session scripts, and agent-written docs** in this repo.
+
+Bad: `Scroll the filmstrip: expressway, airport…`  
+Good: `Expressway, airport, civic works, and the port. Tap a place for a short note.`
 
 Bad: `Know the region — then decide with clarity.`  
 Good: `Know the region. Then decide with clarity.`

@@ -1,6 +1,6 @@
 # Ethique Realty  - brief
 
-- **Domain:** ethiquerealty.com (primary); ethiquerealty.in → redirect to .com (see `sites/ethique-realty/DOMAIN.md`)
+- **Domain:** ethiquerealty.com (primary); ethiquerealty.in, ethiquereality.com, ethiquereality.in → redirect to .com (see `sites/ethique-realty/DOMAIN.md`)
 - **Type:** Single-page landing
 - **Live:** https://ethique-realty-seven.vercel.app (Gaia)
 - **App path:** `sites/ethique-realty`
