@@ -1,15 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
 import { EnquireForm } from "@/components/EnquireForm";
+import { FaqSection } from "@/components/FaqSection";
 import { HeroBrand } from "@/components/HeroBrand";
 import { HeroBackdrop } from "@/components/HeroBackdrop";
+import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SkipToContent } from "@/components/SkipToContent";
 import { StaggerReveal } from "@/components/StaggerReveal";
 import { TrustStripHi } from "@/components/TrustStripHi";
 import { HandBullet } from "@/components/HandBullet";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
 import { placeSlides } from "@/data/places";
+import { buildHomeJsonLd } from "@/lib/structuredData";
 
 const whyDholera = [
   "भारत का पहला DMIC-समर्थित स्मार्ट सिटी कॉरिडोर",
@@ -74,9 +79,11 @@ const steps = [
 export default function HindiHome() {
   return (
     <>
+      <JsonLd data={buildHomeJsonLd("hi")} />
+      <SkipToContent label="मुख्य सामग्री पर जाएँ" />
       <SiteHeader locale="hi" />
 
-      <main id="top" lang="hi">
+      <main id="main" lang="hi">
         <section className="grain relative min-h-[100svh] overflow-hidden bg-forest text-cream">
           <HeroBackdrop />
           <HeroBrand locale="hi" />
@@ -143,7 +150,7 @@ export default function HindiHome() {
               >
                 <Image
                   src={place.image}
-                  alt={place.titleHi}
+                  alt={place.altHi}
                   fill
                   sizes="320px"
                   className="object-cover transition duration-700 group-hover:scale-105"
@@ -223,7 +230,7 @@ export default function HindiHome() {
           <div aria-hidden className="absolute inset-0">
             <Image
               src="/place-cargo.jpg"
-              alt=""
+              alt="भीमनाथ रेलवे कार्गो जंक्शन: धोलेरा के पास वेस्टर्न फ्रेट कॉरिडोर लिंक"
               fill
               sizes="100vw"
               className="hero-kenburns object-cover object-center opacity-35"
@@ -377,6 +384,8 @@ export default function HindiHome() {
           </div>
         </section>
 
+        <FaqSection locale="hi" />
+
         <section id="enquire" className="bg-forest px-5 py-20 text-cream md:px-8 md:py-28">
           <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-2 md:gap-16">
             <Reveal variant="rise">
@@ -414,26 +423,7 @@ export default function HindiHome() {
         </section>
       </main>
 
-      <footer className="border-t border-cognac/20 bg-ink px-5 py-10 text-cream/60 md:px-8">
-        <div className="mx-auto flex max-w-6xl flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="font-display text-2xl tracking-wide text-cream">
-              Ethique Realty
-            </p>
-            <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-cognac-soft">
-              आपका नैतिक साथी
-            </p>
-          </div>
-          <p className="text-sm">
-            <a href="/" className="hover:text-cognac-soft">
-              English
-            </a>
-            {" / "}
-            ethiquerealty.com / © 2026
-          </p>
-        </div>
-      </footer>
-
+      <SiteFooter locale="hi" />
       <WhatsAppFab label="WhatsApp" />
     </>
   );

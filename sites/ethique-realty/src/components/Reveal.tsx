@@ -112,10 +112,11 @@ export function Reveal({
       });
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.set(el, fromState(motion));
-        gsap.to(el, {
+        // Keep content visible in the DOM for crawlers until the tween starts.
+        gsap.fromTo(el, fromState(motion), {
           ...toState(motion),
           delay: delayMs / 1000,
+          immediateRender: false,
           scrollTrigger: {
             trigger: el,
             start: "top 88%",

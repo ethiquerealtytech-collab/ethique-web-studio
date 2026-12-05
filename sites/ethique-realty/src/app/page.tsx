@@ -1,15 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
 import { EnquireForm } from "@/components/EnquireForm";
+import { FaqSection } from "@/components/FaqSection";
 import { HeroBrand } from "@/components/HeroBrand";
 import { HeroBackdrop } from "@/components/HeroBackdrop";
+import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SkipToContent } from "@/components/SkipToContent";
 import { StaggerReveal } from "@/components/StaggerReveal";
 import { TrustStrip } from "@/components/TrustStrip";
 import { HandBullet } from "@/components/HandBullet";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
 import { placeSlides } from "@/data/places";
+import { buildHomeJsonLd } from "@/lib/structuredData";
 
 const whyDholera = [
   "India’s first DMIC-backed smart city corridor",
@@ -86,56 +91,14 @@ const steps = [
   },
 ];
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "RealEstateAgent",
-      "@id": "https://ethiquerealty.com/#org",
-      name: "Ethique Realty",
-      url: "https://ethiquerealty.com",
-      email: "info@ethiquerealty.com",
-      telephone: "+918595111222",
-      areaServed: {
-        "@type": "Place",
-        name: "Dholera Special Investment Region, Gujarat, India",
-      },
-      sameAs: ["https://ethiqueinfra.com", "https://wa.me/918595111222"],
-      description:
-        "Land advisory for Dholera Smart City - verified documentation, guided site visits, and ethical investment support.",
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://ethiquerealty.com/#website",
-      url: "https://ethiquerealty.com",
-      name: "Ethique Realty",
-      publisher: { "@id": "https://ethiquerealty.com/#org" },
-      inLanguage: "en-IN",
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://ethiquerealty.com/#webpage",
-      url: "https://ethiquerealty.com",
-      name: "Ethique Realty | Your Ethical Partner",
-      isPartOf: { "@id": "https://ethiquerealty.com/#website" },
-      about: { "@id": "https://ethiquerealty.com/#org" },
-      description:
-        "Premium land advisory for Dholera Smart City with clear paperwork guidance and site visits before you commit.",
-    },
-  ],
-};
-
 export default function Home() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-
+      <JsonLd data={buildHomeJsonLd("en")} />
+      <SkipToContent />
       <SiteHeader locale="en" />
 
-      <main id="top">
+      <main id="main">
         <section className="grain relative min-h-[100svh] overflow-hidden bg-forest text-cream">
           <HeroBackdrop />
           <HeroBrand locale="en" />
@@ -208,7 +171,7 @@ export default function Home() {
               >
                 <Image
                   src={place.image}
-                  alt={place.title}
+                  alt={place.alt}
                   fill
                   sizes="320px"
                   className="object-cover transition duration-700 group-hover:scale-105"
@@ -289,7 +252,7 @@ export default function Home() {
           <div aria-hidden className="absolute inset-0">
             <Image
               src="/place-cargo.jpg"
-              alt=""
+              alt="Bheemnath railway cargo junction linked to the Western Freight Corridor near Dholera"
               fill
               sizes="100vw"
               className="hero-kenburns object-cover object-center opacity-35"
@@ -445,6 +408,8 @@ export default function Home() {
           </div>
         </section>
 
+        <FaqSection locale="en" />
+
         <section id="enquire" className="bg-forest px-5 py-20 text-cream md:px-8 md:py-28">
           <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-2 md:gap-16">
             <Reveal variant="rise">
@@ -482,22 +447,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="border-t border-cognac/20 bg-ink px-5 py-10 text-cream/60 md:px-8">
-        <div className="mx-auto flex max-w-6xl flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="font-display text-2xl tracking-wide text-cream">
-              Ethique Realty
-            </p>
-            <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-cognac-soft">
-              Your ethical partner
-            </p>
-          </div>
-          <p className="text-sm">
-            ethiquerealty.com / ethiqueinfra.com / © 2026
-          </p>
-        </div>
-      </footer>
-
+      <SiteFooter locale="en" />
       <WhatsAppFab />
     </>
   );

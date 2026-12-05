@@ -114,6 +114,17 @@ Good: `Know the region. Then decide with clarity.`
 
 ---
 
+## Ethique Realty SEO (go-live)
+
+For `sites/ethique-realty`, follow `sites/ethique-realty/SEO.md`.
+
+- Prefer genuine metadata, hreflang, sitemap/robots, and factual JSON-LD.
+- Do not add keyword stuffing, fake reviews, or thin doorway pages.
+- Keep `/experiment` noindex and out of the sitemap.
+- After deploy: Search Console + sitemap submit, Rich Results test, social preview check.
+
+---
+
 ## Professional bar
 
 - Prefer clarity over cleverness.

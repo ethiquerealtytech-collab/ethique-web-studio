@@ -1,45 +1,108 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Manrope, IBM_Plex_Mono } from "next/font/google";
+import { hreflangAlternates, siteConfig } from "@/lib/site";
 import "./globals.css";
 
 const display = Cormorant_Garamond({
   variable: "--font-display",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 const sans = Manrope({
   variable: "--font-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 const mono = IBM_Plex_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
   weight: ["400", "500"],
+  display: "swap",
 });
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f1e8d8" },
+    { media: "(prefers-color-scheme: dark)", color: "#0B2319" },
+  ],
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
-  title: "Ethique Realty | Your Ethical Partner",
-  description:
-    "Ethique Realty: premium land advisory for Dholera Smart City. Verified documentation, guided site visits, and ethical investment support.",
-  metadataBase: new URL("https://ethiquerealty.com"),
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    default: siteConfig.title.en,
+    template: `%s | ${siteConfig.name}`,
+  },
+  description: siteConfig.description.en,
+  applicationName: siteConfig.name,
+  authors: [{ name: siteConfig.name, url: siteConfig.url }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
+  category: "real estate",
+  keywords: [...siteConfig.keywords],
   alternates: {
-    canonical: "https://ethiquerealty.com",
+    canonical: "/",
+    languages: hreflangAlternates,
   },
   openGraph: {
-    title: "Ethique Realty",
-    description: "Your ethical partner for Dholera Smart City plots.",
     type: "website",
-    url: "https://ethiquerealty.com",
+    locale: siteConfig.localeDefault,
+    alternateLocale: [siteConfig.localeHi],
+    url: siteConfig.url,
+    siteName: siteConfig.name,
+    title: siteConfig.title.en,
+    description: siteConfig.description.en,
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1200,
+        height: 630,
+        alt: "Dholera corridor view for Ethique Realty land advisory",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.title.en,
+    description: siteConfig.description.en,
+    images: [siteConfig.ogImage],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  icons: {
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+  },
+  formatDetection: {
+    telephone: true,
+    email: true,
+    address: false,
   },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="en-IN"
       className={`${display.variable} ${sans.variable} ${mono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-cream text-ink">{children}</body>

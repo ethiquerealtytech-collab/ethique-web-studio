@@ -59,61 +59,78 @@ export function StaggerReveal({
           once: true,
         };
 
+        // immediateRender: false keeps copy readable for crawlers until scroll.
         if (variant === "fade") {
-          gsap.set(items, { autoAlpha: 0 });
-          gsap.to(items, {
-            autoAlpha: 1,
-            duration: 0.7,
-            ease: "power2.out",
-            stagger: { each: 0.08, from },
-            scrollTrigger: trigger,
-            onComplete: () => gsap.set(items, { clearProps: CLEAR }),
-          });
+          gsap.fromTo(
+            items,
+            { autoAlpha: 0 },
+            {
+              autoAlpha: 1,
+              duration: 0.7,
+              ease: "power2.out",
+              stagger: { each: 0.08, from },
+              immediateRender: false,
+              scrollTrigger: trigger,
+              onComplete: () => gsap.set(items, { clearProps: CLEAR }),
+            },
+          );
           return;
         }
 
         if (variant === "slide") {
-          gsap.set(items, {
-            autoAlpha: 0,
-            x: (i: number) => (i % 2 === 0 ? -20 : 20),
-          });
-          gsap.to(items, {
-            autoAlpha: 1,
-            x: 0,
-            duration: 0.8,
-            ease: "power2.out",
-            stagger: { each: 0.09, from },
-            scrollTrigger: trigger,
-            onComplete: () => gsap.set(items, { clearProps: CLEAR }),
-          });
+          gsap.fromTo(
+            items,
+            {
+              autoAlpha: 0,
+              x: (i: number) => (i % 2 === 0 ? -20 : 20),
+            },
+            {
+              autoAlpha: 1,
+              x: 0,
+              duration: 0.8,
+              ease: "power2.out",
+              stagger: { each: 0.09, from },
+              immediateRender: false,
+              scrollTrigger: trigger,
+              onComplete: () => gsap.set(items, { clearProps: CLEAR }),
+            },
+          );
           return;
         }
 
         if (variant === "soft-scale") {
-          gsap.set(items, { autoAlpha: 0, y: 18, scale: 0.98 });
-          gsap.to(items, {
-            autoAlpha: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.85,
-            ease: "power2.out",
-            stagger: { each: 0.1, from },
-            scrollTrigger: trigger,
-            onComplete: () => gsap.set(items, { clearProps: CLEAR }),
-          });
+          gsap.fromTo(
+            items,
+            { autoAlpha: 0, y: 18, scale: 0.98 },
+            {
+              autoAlpha: 1,
+              y: 0,
+              scale: 1,
+              duration: 0.85,
+              ease: "power2.out",
+              stagger: { each: 0.1, from },
+              immediateRender: false,
+              scrollTrigger: trigger,
+              onComplete: () => gsap.set(items, { clearProps: CLEAR }),
+            },
+          );
           return;
         }
 
-        gsap.set(items, { autoAlpha: 0, y: 22 });
-        gsap.to(items, {
-          autoAlpha: 1,
-          y: 0,
-          duration: 0.8,
-          ease: "power2.out",
-          stagger: { each: 0.07, from },
-          scrollTrigger: trigger,
-          onComplete: () => gsap.set(items, { clearProps: CLEAR }),
-        });
+        gsap.fromTo(
+          items,
+          { autoAlpha: 0, y: 22 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.8,
+            ease: "power2.out",
+            stagger: { each: 0.07, from },
+            immediateRender: false,
+            scrollTrigger: trigger,
+            onComplete: () => gsap.set(items, { clearProps: CLEAR }),
+          },
+        );
       });
 
       return () => mm.revert();

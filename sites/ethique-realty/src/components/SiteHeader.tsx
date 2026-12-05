@@ -13,12 +13,13 @@ const copy = {
       { href: "#about", label: "About" },
       { href: "#corridor", label: "Corridor" },
       { href: "#places", label: "Places" },
-      { href: "#cargo", label: "Cargo" },
+      { href: "#faq", label: "FAQ" },
       { href: "#path", label: "Path" },
     ],
     enquire: "Enquire",
     langHref: "/hi",
     langLabel: "हिं",
+    homeHref: "#main",
     call: "Call",
   },
   hi: {
@@ -26,12 +27,13 @@ const copy = {
       { href: "#about", label: "परिचय" },
       { href: "#corridor", label: "कॉरिडोर" },
       { href: "#places", label: "जगहें" },
-      { href: "#cargo", label: "कार्गो" },
+      { href: "#faq", label: "सवाल" },
       { href: "#path", label: "रास्ता" },
     ],
     enquire: "पूछें",
     langHref: "/",
     langLabel: "EN",
+    homeHref: "#main",
     call: "कॉल",
   },
 };
@@ -74,10 +76,10 @@ export function SiteHeader({ locale = "en" }: Props) {
       }${hidden ? " site-header--hidden" : ""}`}
     >
       <div className="site-gutter mx-auto flex h-16 max-w-6xl items-center justify-between md:h-20">
-        <a href="#top" className="relative h-10 w-36 md:h-12 md:w-44">
+        <a href={t.homeHref} className="relative h-10 w-36 md:h-12 md:w-44">
           <Image
             src={solid ? "/logo-light-clean.png" : "/logo-dark.png"}
-            alt="Ethique Realty"
+            alt="Ethique Realty - Dholera land advisory"
             fill
             className="object-contain object-left"
             priority

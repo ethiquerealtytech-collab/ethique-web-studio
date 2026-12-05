@@ -1,15 +1,36 @@
 import type { Metadata } from "next";
+import { HtmlLang } from "@/components/HtmlLang";
+import { hreflangAlternates, siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Ethique Realty | आपका नैतिक साथी",
-  description:
-    "धोलेरा स्मार्ट सिटी के लिए Ethique Realty - वेरिफाइड कागज़ात, साइट विज़िट और नैतिक लैंड एडवाइज़री।",
+  title: {
+    absolute: siteConfig.title.hi,
+  },
+  description: siteConfig.description.hi,
   alternates: {
-    canonical: "https://ethiquerealty.com/hi",
-    languages: {
-      "en-IN": "https://ethiquerealty.com",
-      "hi-IN": "https://ethiquerealty.com/hi",
-    },
+    canonical: "/hi",
+    languages: hreflangAlternates,
+  },
+  openGraph: {
+    locale: siteConfig.localeHi,
+    alternateLocale: [siteConfig.localeDefault],
+    url: `${siteConfig.url}/hi`,
+    title: siteConfig.title.hi,
+    description: siteConfig.description.hi,
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1200,
+        height: 630,
+        alt: "धोलेरा कॉरिडोर: Ethique Realty लैंड एडवाइज़री",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.title.hi,
+    description: siteConfig.description.hi,
+    images: [siteConfig.ogImage],
   },
 };
 
@@ -18,5 +39,10 @@ export default function HindiLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return (
+    <>
+      <HtmlLang lang="hi-IN" />
+      {children}
+    </>
+  );
 }
