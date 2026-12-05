@@ -36,8 +36,10 @@
   --color-gold-soft: var(--gold-soft);
   --color-cognac: var(--cognac);
   --color-cognac-soft: var(--cognac-soft);
-  --font-display: var(--font-display);
-  --font-sans: var(--font-sans);
+  --font-display: var(--font-display), var(--font-gujarati), var(--font-devanagari),
+    Georgia, serif;
+  --font-sans: var(--font-sans), var(--font-gujarati), var(--font-devanagari),
+    system-ui, sans-serif;
   --font-mono: var(--font-mono);
 }
 
@@ -52,7 +54,13 @@ html {
 body {
   background: var(--cream);
   color: var(--ink);
-  font-family: var(--font-sans), system-ui, sans-serif;
+  /* Latin first; Noto covers Gujarati + Devanagari (HI/MR) glyphs */
+  font-family:
+    var(--font-sans),
+    var(--font-gujarati),
+    var(--font-devanagari),
+    system-ui,
+    sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -223,7 +231,12 @@ body {
 
 /* Chapter mark: italic label only, no dash prefix */
 .chapter-mark {
-  font-family: var(--font-display), Georgia, serif;
+  font-family:
+    var(--font-display),
+    var(--font-gujarati),
+    var(--font-devanagari),
+    Georgia,
+    serif;
   font-style: italic;
   font-size: 1.125rem;
   line-height: 1;

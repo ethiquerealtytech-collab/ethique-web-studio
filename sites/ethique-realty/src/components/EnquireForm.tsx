@@ -1,39 +1,16 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { getHomeCopy } from "@/data/homeCopy";
+import type { Locale } from "@/lib/locale";
 
 type Props = {
-  locale?: "en" | "hi";
-};
-
-const labels = {
-  en: {
-    name: "Full name",
-    namePh: "Your name",
-    phone: "Phone",
-    phonePh: "WhatsApp number",
-    message: "Message",
-    messagePh: "Plot size, budget, or site-visit preference",
-    send: "Send enquiry",
-    opening: "Opening WhatsApp…",
-    greeting: "Hello Ethique Realty,",
-  },
-  hi: {
-    name: "पूरा नाम",
-    namePh: "आपका नाम",
-    phone: "फ़ोन",
-    phonePh: "WhatsApp नंबर",
-    message: "संदेश",
-    messagePh: "प्लॉट साइज़, बजट, या साइट-विज़िट प्राथमिकता",
-    send: "पूछताछ भेजें",
-    opening: "WhatsApp खुल रहा है…",
-    greeting: "नमस्ते Ethique Realty,",
-  },
+  locale?: Locale;
 };
 
 export function EnquireForm({ locale = "en" }: Props) {
   const [sent, setSent] = useState(false);
-  const t = labels[locale];
+  const t = getHomeCopy(locale).form;
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();

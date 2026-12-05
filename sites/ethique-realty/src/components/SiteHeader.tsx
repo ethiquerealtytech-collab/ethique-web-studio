@@ -2,47 +2,20 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { LocaleSwitcher } from "@/components/LocaleSwitcher";
+import { getHomeCopy } from "@/data/homeCopy";
+import type { Locale } from "@/lib/locale";
 
 type Props = {
-  locale?: "en" | "hi";
-};
-
-const copy = {
-  en: {
-    links: [
-      { href: "#about", label: "About" },
-      { href: "#corridor", label: "Corridor" },
-      { href: "#places", label: "Places" },
-      { href: "#faq", label: "FAQ" },
-      { href: "#path", label: "Path" },
-    ],
-    enquire: "Enquire",
-    langHref: "/hi",
-    langLabel: "हिं",
-    homeHref: "#main",
-    call: "Call",
-  },
-  hi: {
-    links: [
-      { href: "#about", label: "परिचय" },
-      { href: "#corridor", label: "कॉरिडोर" },
-      { href: "#places", label: "जगहें" },
-      { href: "#faq", label: "सवाल" },
-      { href: "#path", label: "रास्ता" },
-    ],
-    enquire: "पूछें",
-    langHref: "/",
-    langLabel: "EN",
-    homeHref: "#main",
-    call: "कॉल",
-  },
+  locale?: Locale;
 };
 
 export function SiteHeader({ locale = "en" }: Props) {
   const [solid, setSolid] = useState(false);
   const [hidden, setHidden] = useState(false);
   const lastY = useRef(0);
-  const t = copy[locale];
+  const t = getHomeCopy(locale);
+  const tone = solid ? "solid" : "hero";
 
   useEffect(() => {
     lastY.current = window.scrollY;
@@ -76,21 +49,21 @@ export function SiteHeader({ locale = "en" }: Props) {
       }${hidden ? " site-header--hidden" : ""}`}
     >
       <div className="site-gutter mx-auto flex h-16 max-w-6xl items-center justify-between md:h-20">
-        <a href={t.homeHref} className="relative h-10 w-36 md:h-12 md:w-44">
+        <a href="#main" className="relative h-10 w-36 md:h-12 md:w-44">
           <Image
             src={solid ? "/logo-light-clean.png" : "/logo-dark.png"}
-            alt="Ethique Realty - Dholera land advisory"
+            alt={t.logoAlt}
             fill
             className="object-contain object-left"
             priority
           />
         </a>
         <nav
-          className={`hidden items-center gap-7 font-mono text-[11px] uppercase tracking-[0.18em] lg:flex ${
+          className={`hidden items-center gap-6 font-mono text-[11px] uppercase tracking-[0.18em] xl:flex ${
             solid ? "text-forest/75" : "text-cream/80"
           }`}
         >
-          {t.links.map((link) => (
+          {t.nav.map((link) => (
             <a
               key={link.href}
               href={link.href}
@@ -99,29 +72,13 @@ export function SiteHeader({ locale = "en" }: Props) {
               {link.label}
             </a>
           ))}
-          <a
-            href={t.langHref}
-            className={
-              solid
-                ? "text-cognac hover:text-cognac-soft"
-                : "text-gold-soft hover:text-gold"
-            }
-          >
-            {t.langLabel}
-          </a>
+          <LocaleSwitcher locale={locale} tone={tone} compact />
           <a href="#enquire" className="btn-cta">
             {t.enquire}
           </a>
         </nav>
-        <div className="flex items-center gap-3 lg:hidden">
-          <a
-            href={t.langHref}
-            className={`font-mono text-[11px] uppercase tracking-[0.14em] ${
-              solid ? "text-cognac" : "text-gold-soft"
-            }`}
-          >
-            {t.langLabel}
-          </a>
+        <div className="flex items-center gap-3 xl:hidden">
+          <LocaleSwitcher locale={locale} tone={tone} compact />
           <a
             href="tel:+918595111222"
             className={`font-mono text-[11px] uppercase tracking-[0.14em] ${

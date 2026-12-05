@@ -1,14 +1,14 @@
-import { faqEn, faqHi, type FaqItem } from "@/data/faq";
-import { siteConfig } from "@/lib/site";
-
-type Locale = "en" | "hi";
+import { getFaq } from "@/data/faq";
+import type { Locale } from "@/lib/locale";
+import { getLocaleMeta, locales } from "@/lib/locale";
+import { siteConfig, siteDescription, siteTagline, siteTitle } from "@/lib/site";
 
 function absolute(path: string) {
   if (path.startsWith("http")) return path;
   return `${siteConfig.url}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
-function faqEntities(items: FaqItem[]) {
+function faqEntities(items: ReturnType<typeof getFaq>) {
   return items.map((item) => ({
     "@type": "Question",
     name: item.question,
@@ -19,15 +19,29 @@ function faqEntities(items: FaqItem[]) {
   }));
 }
 
-/** JSON-LD graph for homepage (EN or HI). Keep claims factual. */
+function pageUrlFor(locale: Locale) {
+  const path = getLocaleMeta(locale).path;
+  return path === "/" ? siteConfig.url : `${siteConfig.url}${path}`;
+}
+
+/** JSON-LD graph for homepage. Keep claims factual. */
 export function buildHomeJsonLd(locale: Locale) {
-  const isHi = locale === "hi";
-  const pageUrl = isHi ? `${siteConfig.url}/hi` : siteConfig.url;
-  const description = isHi
-    ? siteConfig.description.hi
-    : siteConfig.description.en;
-  const pageName = isHi ? siteConfig.title.hi : siteConfig.title.en;
-  const faqs = isHi ? faqHi : faqEn;
+  const pageUrl = pageUrlFor(locale);
+  const description = siteDescription(locale);
+  const pageName = siteTitle(locale);
+  const faqs = getFaq(locale);
+  const meta = getLocaleMeta(locale);
+  const breadcrumbExtra =
+    locale === "en"
+      ? []
+      : [
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: meta.nativeLabel,
+            item: pageUrl,
+          },
+        ];
 
   return {
     "@context": "https://schema.org",
@@ -42,7 +56,7 @@ export function buildHomeJsonLd(locale: Locale) {
         image: absolute(siteConfig.ogImage),
         email: siteConfig.email,
         telephone: siteConfig.phoneE164,
-        slogan: isHi ? siteConfig.taglineHi : siteConfig.tagline,
+        slogan: siteTagline(locale),
         description,
         areaServed: {
           "@type": "Place",
@@ -65,14 +79,14 @@ export function buildHomeJsonLd(locale: Locale) {
             contactType: "sales",
             telephone: siteConfig.phoneE164,
             email: siteConfig.email,
-            availableLanguage: ["English", "Hindi"],
+            availableLanguage: ["English", "Hindi", "Gujarati", "Marathi"],
             areaServed: "IN",
           },
           {
             "@type": "ContactPoint",
             contactType: "customer support",
             url: siteConfig.whatsappUrl,
-            availableLanguage: ["English", "Hindi"],
+            availableLanguage: ["English", "Hindi", "Gujarati", "Marathi"],
           },
         ],
         sameAs: [siteConfig.sisterSite, siteConfig.whatsappUrl],
@@ -90,10 +104,10 @@ export function buildHomeJsonLd(locale: Locale) {
         url: siteConfig.url,
         name: siteConfig.name,
         publisher: { "@id": `${siteConfig.url}/#org` },
-        inLanguage: [siteConfig.localeDefault, siteConfig.localeHi],
+        inLanguage: locales.map((l) => l.bcp47),
         potentialAction: {
           "@type": "CommunicateAction",
-          name: isHi ? "Enquire on WhatsApp" : "Enquire on WhatsApp",
+          name: "Enquire on WhatsApp",
           target: siteConfig.whatsappUrl,
         },
       },
@@ -105,7 +119,7 @@ export function buildHomeJsonLd(locale: Locale) {
         description,
         isPartOf: { "@id": `${siteConfig.url}/#website` },
         about: { "@id": `${siteConfig.url}/#org` },
-        inLanguage: isHi ? siteConfig.localeHi : siteConfig.localeDefault,
+        inLanguage: meta.bcp47,
         primaryImageOfPage: absolute(siteConfig.ogImage),
         speakable: {
           "@type": "SpeakableSpecification",
@@ -115,9 +129,14 @@ export function buildHomeJsonLd(locale: Locale) {
       {
         "@type": "Service",
         "@id": `${siteConfig.url}/#land-advisory`,
-        name: isHi
-          ? "धोलेरा लैंड एडवाइज़री"
-          : "Dholera land advisory",
+        name:
+          locale === "gu"
+            ? "ધોલેરા લેન્ડ એડવાઇઝરી"
+            : locale === "mr"
+              ? "धोलेरा लँड अॅडव्हायझरी"
+              : locale === "hi"
+                ? "धोलेरा लैंड एडवाइज़री"
+                : "Dholera land advisory",
         serviceType: "Real estate advisory",
         provider: { "@id": `${siteConfig.url}/#org` },
         areaServed: siteConfig.areaServed,
@@ -133,7 +152,7 @@ export function buildHomeJsonLd(locale: Locale) {
         "@id": `${pageUrl}/#faq`,
         url: `${pageUrl}#faq`,
         isPartOf: { "@id": `${pageUrl}/#webpage` },
-        inLanguage: isHi ? siteConfig.localeHi : siteConfig.localeDefault,
+        inLanguage: meta.bcp47,
         mainEntity: faqEntities(faqs),
       },
       {
@@ -146,16 +165,7 @@ export function buildHomeJsonLd(locale: Locale) {
             name: siteConfig.name,
             item: siteConfig.url,
           },
-          ...(isHi
-            ? [
-                {
-                  "@type": "ListItem",
-                  position: 2,
-                  name: "हिन्दी",
-                  item: `${siteConfig.url}/hi`,
-                },
-              ]
-            : []),
+          ...breadcrumbExtra,
         ],
       },
     ],

@@ -4,19 +4,19 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { getHomeCopy } from "@/data/homeCopy";
+import type { Locale } from "@/lib/locale";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const items = [
-  { label: "Location", value: "DSIR, Gujarat" },
-  { label: "Site visits", value: "Personally guided" },
-  { label: "Promise", value: "Verified papers" },
-  { label: "Reply", value: "Within 24 hours" },
-];
+type Props = {
+  locale?: Locale;
+};
 
 /** Promise strip: not a 4-cell trust grid */
-export function TrustStrip() {
+export function TrustStrip({ locale = "en" }: Props) {
   const ref = useRef<HTMLElement>(null);
+  const t = getHomeCopy(locale);
 
   useGSAP(
     () => {
@@ -29,43 +29,46 @@ export function TrustStrip() {
         gsap.set(parts, { autoAlpha: 1, x: 0, scaleX: 1 });
       });
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        // Horizontal ribbon draw: scaleX from center, unlike any section rise
-        gsap.set(parts, {
-          autoAlpha: 0,
-          scaleX: 0.2,
-          transformOrigin: "left center",
-        });
-        gsap.to(parts, {
-          autoAlpha: 1,
-          scaleX: 1,
-          duration: 0.75,
-          ease: "power4.out",
-          stagger: { each: 0.1, from: "start" },
-          scrollTrigger: { trigger: root, start: "top 90%", once: true },
-          onComplete: () =>
-            gsap.set(parts, { clearProps: "transform,scaleX" }),
-        });
+        gsap.fromTo(
+          parts,
+          {
+            autoAlpha: 0,
+            scaleX: 0.2,
+            transformOrigin: "left center",
+          },
+          {
+            autoAlpha: 1,
+            scaleX: 1,
+            duration: 0.75,
+            ease: "power4.out",
+            stagger: { each: 0.1, from: "start" },
+            immediateRender: false,
+            scrollTrigger: { trigger: root, start: "top 90%", once: true },
+            onComplete: () =>
+              gsap.set(parts, { clearProps: "transform,scaleX" }),
+          },
+        );
       });
       return () => mm.revert();
     },
-    { scope: ref },
+    { scope: ref, dependencies: [locale] },
   );
 
   return (
     <section
       ref={ref}
       className="border-y border-cognac/15 bg-beige"
-      aria-label="Our promise"
+      aria-label={t.trustLabel}
     >
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-5 px-5 py-6 md:px-8 md:py-7">
         <p
           data-seal
           className="font-display text-sm italic tracking-wide text-cognac md:text-base"
         >
-          Our promise
+          {t.trustLabel}
         </p>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 md:gap-x-10">
-          {items.map((item, i) => (
+          {t.trust.map((item, i) => (
             <div
               key={item.label}
               data-seal

@@ -1,5 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Manrope, IBM_Plex_Mono } from "next/font/google";
+import {
+  Cormorant_Garamond,
+  Manrope,
+  IBM_Plex_Mono,
+  Noto_Sans_Devanagari,
+  Noto_Sans_Gujarati,
+} from "next/font/google";
 import { hreflangAlternates, siteConfig } from "@/lib/site";
 import "./globals.css";
 
@@ -21,6 +27,20 @@ const mono = IBM_Plex_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
   weight: ["400", "500"],
+  display: "swap",
+});
+
+const gujarati = Noto_Sans_Gujarati({
+  variable: "--font-gujarati",
+  subsets: ["gujarati"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const devanagari = Noto_Sans_Devanagari({
+  variable: "--font-devanagari",
+  subsets: ["devanagari"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -53,7 +73,11 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: siteConfig.localeDefault,
-    alternateLocale: [siteConfig.localeHi],
+    alternateLocale: [
+      siteConfig.localeHi,
+      siteConfig.localeGu,
+      siteConfig.localeMr,
+    ],
     url: siteConfig.url,
     siteName: siteConfig.name,
     title: siteConfig.title.en,
@@ -118,7 +142,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en-IN"
-      className={`${display.variable} ${sans.variable} ${mono.variable} h-full antialiased`}
+      className={`${display.variable} ${sans.variable} ${mono.variable} ${gujarati.variable} ${devanagari.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-cream text-ink">{children}</body>
     </html>

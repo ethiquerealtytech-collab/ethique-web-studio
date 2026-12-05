@@ -1,28 +1,26 @@
-import { faqEn, faqHi } from "@/data/faq";
 import { Reveal } from "@/components/Reveal";
+import { getFaq } from "@/data/faq";
+import { getHomeCopy } from "@/data/homeCopy";
+import type { Locale } from "@/lib/locale";
 
 type Props = {
-  locale?: "en" | "hi";
+  locale?: Locale;
 };
 
 export function FaqSection({ locale = "en" }: Props) {
-  const isHi = locale === "hi";
-  const items = isHi ? faqHi : faqEn;
+  const t = getHomeCopy(locale);
+  const items = getFaq(locale);
 
   return (
     <section id="faq" className="bg-beige px-5 py-20 md:px-8 md:py-28">
       <div className="mx-auto max-w-3xl">
         <Reveal variant="rise">
-          <p className="chapter-mark">{isHi ? "सवाल" : "FAQ"}</p>
+          <p className="chapter-mark">{t.faqMark}</p>
           <h2 className="mt-5 font-display text-4xl text-forest md:text-5xl">
-            {isHi
-              ? "खरीद से पहले साफ़ जवाब"
-              : "Clear answers before you buy"}
+            {t.faqTitle}
           </h2>
           <p className="mt-4 text-base leading-relaxed text-forest/70">
-            {isHi
-              ? "सीधे सवाल। कोई हाइप नहीं। जो ज़मीन पर लागू होता है, वही।"
-              : "Straight questions. No hype. Only what applies on the ground."}
+            {t.faqLead}
           </p>
         </Reveal>
 

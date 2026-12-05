@@ -5,31 +5,18 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { getHomeCopy } from "@/data/homeCopy";
+import type { Locale } from "@/lib/locale";
 
 gsap.registerPlugin(useGSAP);
 
 type Props = {
-  locale?: "en" | "hi";
-};
-
-const copy = {
-  en: {
-    logoAlt: "Ethique Realty - Your Ethical Partner",
-    line: "Expressway, airport, civic works, and industry taking shape across DSIR. We walk what is live before you commit.",
-    enquire: "Enquire now",
-    whatsapp: "WhatsApp",
-  },
-  hi: {
-    logoAlt: "Ethique Realty - आपका नैतिक साथी",
-    line: "एक्सप्रेसवे, एयरपोर्ट, सिविक वर्क्स और इंडस्ट्री DSIR में आकार ले रही है। कमिटमेंट से पहले हम वही दिखाते हैं जो ज़मीन पर लाइव है।",
-    enquire: "अभी पूछें",
-    whatsapp: "WhatsApp",
-  },
+  locale?: Locale;
 };
 
 export function HeroBrand({ locale = "en" }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const t = copy[locale];
+  const t = getHomeCopy(locale);
 
   useGSAP(
     () => {
@@ -102,11 +89,7 @@ export function HeroBrand({ locale = "en" }: Props) {
       className="site-gutter relative z-10 mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-end pb-20 pt-28 md:pb-24"
     >
       <div className="max-w-xl">
-        <h1 className="sr-only">
-          {locale === "hi"
-            ? "Ethique Realty: धोलेरा स्मार्ट सिटी लैंड एडवाइज़री"
-            : "Ethique Realty: land advisory for Dholera Smart City"}
-        </h1>
+        <h1 className="sr-only">{t.h1}</h1>
         <div className="hero-enter hero-enter-logo relative mb-8 h-24 w-64 md:h-28 md:w-80">
           <Image
             src="/logo-dark.png"
@@ -117,7 +100,7 @@ export function HeroBrand({ locale = "en" }: Props) {
           />
         </div>
         <p className="hero-enter hero-enter-line max-w-md font-sans text-base leading-relaxed text-cream/90 md:text-lg">
-          {t.line}
+          {t.heroLine}
         </p>
         <div className="hero-enter hero-enter-cta mt-8 flex flex-wrap gap-3">
           <a href="#enquire" className="btn-cta cursor-pointer">
