@@ -1,8 +1,12 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/JsonLd";
+import { SkipToContent } from "@/components/SkipToContent";
 import { getStory, stories } from "@/data/stories";
 import { placeSlides } from "@/data/places";
+import { siteConfig } from "@/lib/site";
 
 export function generateStaticParams() {
   return stories.map((s) => ({ slug: s.slug }));
@@ -12,13 +16,43 @@ export async function generateMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>;
-}) {
+}): Promise<Metadata> {
   const { slug } = await params;
   const story = getStory(slug);
   if (!story) return {};
+
+  const url = `${siteConfig.url}/stories/${story.slug}`;
+  const title = `${story.title} | Dholera corridor note`;
+  const description = story.excerpt;
+
   return {
-    title: `${story.title} | Ethique Realty`,
-    description: story.excerpt,
+    title: {
+      absolute: `${story.title} | Ethique Realty`,
+    },
+    description,
+    alternates: {
+      canonical: `/stories/${story.slug}`,
+    },
+    openGraph: {
+      type: "article",
+      url,
+      title,
+      description,
+      images: [
+        {
+          url: story.image,
+          width: 1200,
+          height: 630,
+          alt: story.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [story.image],
+    },
   };
 }
 
@@ -39,14 +73,72 @@ export default async function StoryPage({
     })
     .slice(0, 6);
 
+  const pageUrl = `${siteConfig.url}/stories/${story.slug}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": `${pageUrl}#article`,
+        headline: story.title,
+        description: story.excerpt,
+        image: `${siteConfig.url}${story.image}`,
+        mainEntityOfPage: pageUrl,
+        author: {
+          "@type": "Organization",
+          name: siteConfig.name,
+          url: siteConfig.url,
+        },
+        publisher: {
+          "@type": "Organization",
+          name: siteConfig.name,
+          logo: {
+            "@type": "ImageObject",
+            url: `${siteConfig.url}${siteConfig.logo}`,
+          },
+        },
+        about: {
+          "@type": "Place",
+          name: siteConfig.areaServed,
+        },
+        inLanguage: "en-IN",
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: siteConfig.name,
+            item: siteConfig.url,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Corridor notes",
+            item: `${siteConfig.url}/#places`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: story.title,
+            item: pageUrl,
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <>
+      <JsonLd data={jsonLd} />
+      <SkipToContent />
       <header className="border-b border-cream/10 bg-forest">
         <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-5 md:h-20 md:px-8">
           <Link href="/" className="relative h-9 w-32 md:h-10 md:w-40">
             <Image
               src="/logo-dark.png"
-              alt="Ethique Realty"
+              alt="Ethique Realty - Dholera land advisory"
               fill
               className="object-contain object-left"
               priority
@@ -61,11 +153,11 @@ export default async function StoryPage({
         </div>
       </header>
 
-      <article className="bg-cream text-ink">
+      <article id="main" className="bg-cream text-ink">
         <div className="relative h-[42vh] min-h-[260px] w-full overflow-hidden bg-forest md:h-[48vh]">
           <Image
             src={story.image}
-            alt={story.title}
+            alt={`${story.title} in the Dholera corridor`}
             fill
             priority
             sizes="100vw"

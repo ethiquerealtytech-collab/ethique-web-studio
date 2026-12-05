@@ -15,6 +15,7 @@ Genuine SEO only: clear pages, real schema, hreflang, sitemap. No keyword stuffi
 - Reveal/stagger keep copy visible for crawlers until motion starts
 - Web app manifest + icons
 - Security headers (nosniff, referrer, permissions)
+- Corridor story pages (`/stories/[slug]`) with Article schema + sitemap entries
 
 ## After domain points to this deploy
 

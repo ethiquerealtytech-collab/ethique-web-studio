@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
+import { stories } from "@/data/stories";
 import { siteConfig } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
 
-  return [
+  const core: MetadataRoute.Sitemap = [
     {
       url: siteConfig.url,
       lastModified,
@@ -30,4 +31,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     },
   ];
+
+  const storyEntries: MetadataRoute.Sitemap = stories.map((story) => ({
+    url: `${siteConfig.url}/stories/${story.slug}`,
+    lastModified,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
+  return [...core, ...storyEntries];
 }
