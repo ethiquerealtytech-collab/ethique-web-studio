@@ -39,6 +39,33 @@ This rule sits above feature work. Stale local trees cause overwrite fights and 
 
 ---
 
+## Domains inventory + GoDaddy MCP (required)
+
+Every project in this workspace **must** keep a root `DOMAINS.md` listing domains that belong to, redirect for, or are planned for that project.
+
+- **Read `DOMAINS.md` before** domain, DNS, deploy-host, SEO canonical, or “is this name free?” work.
+- **Update `DOMAINS.md` in the same change** when you buy, park, point, redirect, drop, or reassign a domain.
+- **Use GoDaddy MCP** at `https://mcp.godaddy.com` (Cursor MCP server name `godaddy`) to check availability, suggest names, list owned domains, and read domain details. Public discovery works anonymously. Sign in when a tool needs account data or write permission.
+- **Never invent ownership.** If MCP and `DOMAINS.md` disagree, trust MCP + the human, then fix the file.
+- **Confirm before purchase, mailbox provisioning, or other write actions.** Cart / checkout can charge money.
+- DNS edits and deep domain management may still need the GoDaddy agent skill / console (`gddy`); MCP covers discovery and account domain tools as documented by GoDaddy.
+
+Setup (once per machine):
+
+```bash
+npx add-mcp https://mcp.godaddy.com --name godaddy
+```
+
+Or in `~/.cursor/mcp.json`:
+
+```json
+"godaddy": { "url": "https://mcp.godaddy.com" }
+```
+
+Then reconnect / authenticate the GoDaddy MCP in Cursor when protected tools are needed.
+
+---
+
 ## Think twice gate (required before coding)
 
 Before implementing, answer these out loud (or in the PR / session notes):

@@ -39,6 +39,34 @@ This rule sits above feature work. Stale local trees cause overwrite fights and 
 
 ---
 
+## Domains inventory + GoDaddy MCP (required)
+
+This repo’s root `DOMAINS.md` tracks **Ethique brand domains only** (ethique*, eliquedholera, and Ethique aliases). Dholera / DSIR domains live in `swan-engine/DOMAINS.md`. Other brands live in `entique-realty-work-base/DOMAINS.md`.
+
+- **Read `DOMAINS.md` before** Ethique domain, DNS, deploy-host, SEO canonical, or “is this name free?” work.
+- **Every app under `sites/` must have a `DOMAIN.md`** stating primary domain and any redirects (for example `.in` → `.com`). Create or update that file when the site’s host mapping changes.
+- **Update `DOMAINS.md` in the same change** when you buy, park, point, redirect, drop, or reassign an Ethique domain.
+- **Use GoDaddy MCP** at `https://mcp.godaddy.com` (Cursor MCP server name `godaddy`) to check availability, suggest names, list owned domains, and read domain details. Public discovery works anonymously. Sign in when a tool needs account data or write permission.
+- **Never invent ownership.** If MCP and `DOMAINS.md` disagree, trust MCP + the human, then fix the file.
+- **Confirm before purchase, mailbox provisioning, or other write actions.** Cart / checkout can charge money.
+- DNS edits and deep domain management may still need the GoDaddy agent skill / console (`gddy`); MCP covers discovery and account domain tools as documented by GoDaddy.
+
+Setup (once per machine):
+
+```bash
+npx add-mcp https://mcp.godaddy.com --name godaddy
+```
+
+Or in `~/.cursor/mcp.json`:
+
+```json
+"godaddy": { "url": "https://mcp.godaddy.com" }
+```
+
+Then reconnect / authenticate the GoDaddy MCP in Cursor when protected tools are needed.
+
+---
+
 ## Think twice gate (required before coding)
 
 Before implementing, answer these out loud (or in the PR / session notes):
