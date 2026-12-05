@@ -18,6 +18,27 @@ If you cannot explain how your change improves at least one of those layers (and
 
 ---
 
+## Sync with remote before you resume (primary · mandatory)
+
+If you are starting work after a break of about **1 hour or more** (including a new day, a new session, or returning after lunch / another task), you **must** sync with remote **before** editing, committing, or asking an agent to code.
+
+**Do this first, every time you resume:**
+
+```bash
+git fetch --all --prune
+git status
+git pull --ff-only
+```
+
+- If `--ff-only` fails, stop. Resolve divergence with the human before writing code. Do not force-push.
+- If the repo has a second remote (for example `gaia` + `origin`), fetch/pull the branch you will work on from the remote that is source of truth for that branch.
+- Agents: if the session is clearly a resume after idle time, or the user is starting fresh after hours away, run the sync yourself (or insist the human does) before any file edits.
+- Skipping pull “because I only have a small change” is out of process.
+
+This rule sits above feature work. Stale local trees cause overwrite fights and bad deploys.
+
+---
+
 ## Think twice gate (required before coding)
 
 Before implementing, answer these out loud (or in the PR / session notes):
