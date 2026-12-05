@@ -1,4 +1,5 @@
 export type PlaceSlide = {
+  slug: string;
   title: string;
   titleHi: string;
   image: string;
@@ -10,6 +11,7 @@ export type PlaceSlide = {
 /** Corridor places with a dedicated photo each. No reused stock for multiple labels. */
 export const placeSlides: PlaceSlide[] = [
   {
+    slug: "diamond-circle",
     title: "Diamond Circle",
     titleHi: "डायमंड सर्कल",
     image: "/place-civic.jpg",
@@ -17,6 +19,7 @@ export const placeSlides: PlaceSlide[] = [
     cueHi: "सिविक स्पाइन आकार ले रही है",
   },
   {
+    slug: "ahmedabad-dholera-expressway",
     title: "Ahmedabad-Dholera Expressway",
     titleHi: "अहमदाबाद-धोलेरा एक्सप्रेसवे",
     image: "/place-expressway.jpg",
@@ -24,6 +27,7 @@ export const placeSlides: PlaceSlide[] = [
     cueHi: "कॉरिडोर की सड़क पहुँच मजबूत हो रही है",
   },
   {
+    slug: "dholera-international-airport",
     title: "Dholera International Airport",
     titleHi: "धोलेरा इंटरनेशनल एयरपोर्ट",
     image: "/place-airport.jpg",
@@ -31,6 +35,7 @@ export const placeSlides: PlaceSlide[] = [
     cueHi: "हवाई कनेक्टिविटी नक्शे पर",
   },
   {
+    slug: "industries-inside-dsir",
     title: "Industries inside DSIR",
     titleHi: "DSIR के अंदर इंडस्ट्रीज़",
     image: "/place-industry.jpg",
@@ -38,6 +43,7 @@ export const placeSlides: PlaceSlide[] = [
     cueHi: "मैन्युफैक्चरिंग ज़मीन पर सक्रिय",
   },
   {
+    slug: "dholera-master-plan",
     title: "Dholera Master Plan",
     titleHi: "धोलेरा मास्टर प्लान",
     image: "/place-plan.jpg",
@@ -45,6 +51,7 @@ export const placeSlides: PlaceSlide[] = [
     cueHi: "विकास का लंबा ढाँचा",
   },
   {
+    slug: "river-front",
     title: "River Front",
     titleHi: "रिवर फ्रंट",
     image: "/place-river.jpg",
@@ -52,6 +59,7 @@ export const placeSlides: PlaceSlide[] = [
     cueHi: "लैंडस्केप और सिविक एज",
   },
   {
+    slug: "bhavnagar-port",
     title: "Bhavnagar Port",
     titleHi: "भावनगर पोर्ट",
     image: "/place-port.jpg",

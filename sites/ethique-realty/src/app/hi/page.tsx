@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { EnquireForm } from "@/components/EnquireForm";
 import { HeroBrand } from "@/components/HeroBrand";
 import { HeroBackdrop } from "@/components/HeroBackdrop";
@@ -127,15 +128,16 @@ export default function HindiHome() {
               </h2>
               <p className="mt-5 max-w-2xl text-cream/70">
                 फिल्मस्ट्रिप स्क्रॉल करें: एक्सप्रेसवे, एयरपोर्ट, सिविक वर्क्स,
-                इंडस्ट्री, हेरिटेज, पोर्ट। वही जगहें जिन्हें हम लाइव इन्फ्रा और
-                रोडमैप अलग करते समय घुमाते हैं।
+                इंडस्ट्री, हेरिटेज, पोर्ट। किसी भी जगह पर टैप करें - सादा अंग्रेज़ी
+                नोट खुलेगा कि ज़मीन पर क्या लाइव है।
               </p>
             </Reveal>
           </div>
           <StaggerReveal className="filmstrip mx-auto mt-12 max-w-6xl" from="start" variant="soft-scale">
             {placeSlides.map((place) => (
-              <div
-                key={place.title}
+              <Link
+                key={place.slug}
+                href={`/stories/${place.slug}`}
                 data-stagger-item
                 className="filmstrip-card group relative min-h-[280px] overflow-hidden md:min-h-[320px]"
               >
@@ -154,8 +156,11 @@ export default function HindiHome() {
                   <p className="mt-1 font-display text-2xl leading-snug">
                     {place.titleHi}
                   </p>
+                  <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.16em] text-cream/0 transition group-hover:text-cognac-soft">
+                    नोट पढ़ें
+                  </p>
                 </div>
-              </div>
+              </Link>
             ))}
           </StaggerReveal>
         </section>

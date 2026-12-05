@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { EnquireForm } from "@/components/EnquireForm";
 import { HeroBrand } from "@/components/HeroBrand";
 import { HeroBackdrop } from "@/components/HeroBackdrop";
@@ -192,15 +193,16 @@ export default function Home() {
               </h2>
               <p className="mt-5 max-w-2xl text-cream/70">
                 Scroll the filmstrip: expressway, airport, civic works,
-                industry, heritage, port. The same places we walk when
-                separating live infrastructure from the roadmap.
+                industry, heritage, port. Open any place for a plain-English
+                note on what we walk when separating live infra from the roadmap.
               </p>
             </Reveal>
           </div>
           <StaggerReveal className="filmstrip mx-auto mt-12 max-w-6xl" from="start" variant="soft-scale">
             {placeSlides.map((place) => (
-              <div
-                key={place.title}
+              <Link
+                key={place.slug}
+                href={`/stories/${place.slug}`}
                 data-stagger-item
                 className="filmstrip-card group relative min-h-[280px] overflow-hidden md:min-h-[320px]"
               >
@@ -219,8 +221,11 @@ export default function Home() {
                   <p className="mt-1 font-display text-2xl leading-snug">
                     {place.title}
                   </p>
+                  <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.16em] text-cream/0 transition group-hover:text-cognac-soft">
+                    Read note
+                  </p>
                 </div>
-              </div>
+              </Link>
             ))}
           </StaggerReveal>
         </section>
