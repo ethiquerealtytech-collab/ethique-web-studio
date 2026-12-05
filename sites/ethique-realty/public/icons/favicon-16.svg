@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Ethique Realty">
+  <!-- Simplified seal for 16px clarity: one ring, bold E, gold stem -->
+  <defs>
+    <linearGradient id="gold" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#e4c98a"/>
+      <stop offset="50%" stop-color="#c9a45a"/>
+      <stop offset="100%" stop-color="#8a6545"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="#0f3326"/>
+  <circle cx="256" cy="256" r="178" fill="none" stroke="url(#gold)" stroke-width="28"/>
+  <g fill="#f3e9d8">
+    <rect x="150" y="148" width="64" height="216" rx="4"/>
+    <rect x="150" y="148" width="212" height="56" rx="4"/>
+    <rect x="150" y="240" width="168" height="48" rx="4"/>
+    <rect x="150" y="308" width="212" height="56" rx="4"/>
+  </g>
+  <rect x="222" y="160" width="22" height="192" rx="3" fill="url(#gold)"/>
+</svg>

@@ -31,7 +31,7 @@ Canonical host: `https://ethiquerealty.com` (see `DOMAIN.md`).
 - Footer NAP + internal links
 - Descriptive image alt text
 - Reveal/stagger keep copy visible for crawlers until motion starts
-- Web app manifest + icons (forest/gold E monogram)
+- Web app manifest + icons (forest/gold signet seal with E + diamond cue)
 - Security headers (nosniff, referrer, permissions)
 
 ## After domain points to this deploy

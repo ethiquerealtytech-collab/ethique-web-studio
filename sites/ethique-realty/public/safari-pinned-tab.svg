@@ -1,11 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Monochrome seal silhouette for Safari pinned tab -->
   <g fill="#000">
-    <rect x="148" y="118" width="58" height="276" rx="6"/>
-    <rect x="148" y="118" width="236" height="52" rx="6"/>
-    <rect x="148" y="247" width="188" height="44" rx="6"/>
-    <rect x="148" y="342" width="236" height="52" rx="6"/>
-    <rect x="136" y="118" width="28" height="18" rx="3"/>
-    <rect x="136" y="376" width="28" height="18" rx="3"/>
-    <rect x="214" y="128" width="22" height="256" rx="4"/>
+    <path
+      fill-rule="evenodd"
+      d="M256 48c114.9 0 208 93.1 208 208S370.9 464 256 464 48 370.9 48 256 141.1 48 256 48zm0 28c-99.4 0-180 80.6-180 180s80.6 180 180 180 180-80.6 180-180S355.4 76 256 76zm0 22c87.3 0 158 70.7 158 158s-70.7 158-158 158-158-70.7-158-158S168.7 98 256 98zm0 18c-77.3 0-140 62.7-140 140s62.7 140 140 140 140-62.7 140-140S333.3 116 256 116z"
+    />
+    <path d="M256 92 L276 118 L256 144 L236 118 Z"/>
+    <rect x="168" y="168" width="48" height="196" rx="5"/>
+    <rect x="168" y="168" width="176" height="42" rx="5"/>
+    <rect x="168" y="255" width="142" height="34" rx="5"/>
+    <rect x="168" y="322" width="176" height="42" rx="5"/>
+    <rect x="156" y="168" width="24" height="14" rx="2"/>
+    <rect x="156" y="350" width="24" height="14" rx="2"/>
+    <rect x="224" y="178" width="16" height="176" rx="3"/>
   </g>
 </svg>
