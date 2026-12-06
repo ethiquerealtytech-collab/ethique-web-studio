@@ -59,11 +59,6 @@ export const heroMediaSlides: HeroMediaSlide[] = [
   },
   {
     type: "image",
-    src: "/hero-dholera.jpg",
-    durationMs: 2600,
-  },
-  {
-    type: "image",
     src: "/place-port.jpg",
     durationMs: 2500,
   },

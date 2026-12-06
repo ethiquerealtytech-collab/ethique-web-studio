@@ -153,7 +153,6 @@ export function HeroBackdrop() {
 
           transitioning = true;
           clearTimer();
-          stopVideo(prev);
           killMediaMotion(prev);
           index = next;
 
@@ -177,6 +176,8 @@ export function HeroBackdrop() {
               onComplete: () => {
                 transitioning = false;
                 if (cancelled) return;
+                // Reset the outgoing clip only once it is hidden, so it does not jump to frame 0 mid-fade.
+                stopVideo(prev);
                 if (slide.type === "video") {
                   playActiveVideo(next);
                 }
