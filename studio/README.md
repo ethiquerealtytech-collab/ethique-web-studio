@@ -16,3 +16,13 @@ New brand → add:
 - Theme: `themes/ethique/`
 - Design: `designs/ethique-realty/`
 - App: `../sites/ethique-realty/`
+
+## Dholera Atlas (prototype, working name)
+- Theme: `themes/dholera-platform/`
+- Design: `designs/dholera-platform/` (divergence note: diagram hero, route-line places, three status tags)
+- App: `../sites/dholera-platform/` (branch `feature/dholera-platform`, not deployed)
+
+## Dholera Atlas (prototype, working name)
+- Theme: `themes/dholera-platform/`
+- Design: `designs/dholera-platform/` (divergence note: diagram hero, route-line places, three status tags)
+- App: `../sites/dholera-platform/` (branch `feature/dholera-platform`, not deployed)
