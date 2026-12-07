@@ -57,6 +57,9 @@ export function Home({ locale }: { locale: Locale }) {
           <a href="#places" className="link">
             {t.nav.places}
           </a>
+          <Link href={locale === "hi" ? "/hi/game" : "/game"} className="link">
+            {t.nav.game}
+          </Link>
           <Link href={t.switchTo.href} className="link" lang={locale === "hi" ? "en" : "hi"}>
             {t.switchTo.label}
           </Link>

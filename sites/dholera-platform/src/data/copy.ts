@@ -20,7 +20,7 @@ export const copy = {
     brand: "Dholera Atlas",
     workingName: "Working name",
     switchTo: { label: "हिंदी", href: "/hi" },
-    nav: { places: "Places", visit: "Book a visit" },
+    nav: { places: "Places", visit: "Book a visit", game: "Dholera Walk" },
     hero: {
       title: "Dholera: a planned city in Gujarat. See the land before you decide.",
       lead:
@@ -82,7 +82,7 @@ export const copy = {
     brand: "धोलेरा एटलस",
     workingName: "कामचलाऊ नाम",
     switchTo: { label: "English", href: "/" },
-    nav: { places: "जगहें", visit: "विज़िट बुक करें" },
+    nav: { places: "जगहें", visit: "विज़िट बुक करें", game: "धोलेरा वॉक" },
     hero: {
       title: "धोलेरा: गुजरात में एक योजनाबद्ध शहर। फ़ैसले से पहले ज़मीन देखें।",
       lead:
