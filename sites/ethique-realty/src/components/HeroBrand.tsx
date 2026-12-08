@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { getHomeCopy } from "@/data/homeCopy";
 import type { Locale } from "@/lib/locale";
 
@@ -59,15 +58,6 @@ export function HeroBrand({ locale = "en" }: Props) {
                 duration: 0.8,
               },
               "-=0.5",
-            )
-            .to(
-              ".hero-enter-cta",
-              {
-                autoAlpha: 1,
-                y: 0,
-                duration: 0.7,
-              },
-              "-=0.45",
             );
         },
       );
@@ -97,20 +87,6 @@ export function HeroBrand({ locale = "en" }: Props) {
         <p className="hero-enter hero-enter-line max-w-md font-sans text-base leading-relaxed text-cream/90 md:text-lg">
           {t.heroLine}
         </p>
-        <div className="hero-enter hero-enter-cta mt-8 flex flex-col items-start gap-3">
-          <a href="#enquire" className="btn-cta cursor-pointer">
-            {t.enquire}
-          </a>
-          <a
-            href="https://wa.me/918595111222"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-ghost cursor-pointer gap-2"
-          >
-            <WhatsAppIcon className="h-4 w-4" />
-            {t.whatsapp}
-          </a>
-        </div>
       </div>
     </div>
   );
