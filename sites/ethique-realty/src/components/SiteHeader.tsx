@@ -10,9 +10,83 @@ type Props = {
   locale?: Locale;
 };
 
+type NavItem = {
+  href: string;
+  label: string;
+  children?: { href: string; label: string }[];
+};
+
+function NavItems({
+  items,
+  solid,
+  onNavigate,
+  stacked = false,
+}: {
+  items: NavItem[];
+  solid: boolean;
+  onNavigate?: () => void;
+  stacked?: boolean;
+}) {
+  return items.map((link) =>
+    link.children ? (
+      <div key={link.href} className={stacked ? "" : "group relative"}>
+        <a
+          href={link.href}
+          onClick={onNavigate}
+          className={solid ? "hover:text-cognac" : "hover:text-cognac-soft"}
+        >
+          {link.label}
+        </a>
+        <div
+          className={
+            stacked
+              ? "mt-2 flex flex-col gap-2 pl-3"
+              : `invisible absolute left-0 top-full z-50 min-w-44 pt-3 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100`
+          }
+        >
+          <div
+            className={
+              stacked
+                ? "flex flex-col gap-2"
+                : `flex flex-col gap-2 border px-4 py-3 ${
+                    solid
+                      ? "border-forest/10 bg-cream text-forest/80"
+                      : "border-cream/15 bg-forest text-cream/85"
+                  }`
+            }
+          >
+            {link.children.map((child) => (
+              <a
+                key={child.href}
+                href={child.href}
+                onClick={onNavigate}
+                className={
+                  solid ? "hover:text-cognac" : "hover:text-cognac-soft"
+                }
+              >
+                {child.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    ) : (
+      <a
+        key={link.href}
+        href={link.href}
+        onClick={onNavigate}
+        className={solid ? "hover:text-cognac" : "hover:text-cognac-soft"}
+      >
+        {link.label}
+      </a>
+    ),
+  );
+}
+
 export function SiteHeader({ locale = "en" }: Props) {
   const [solid, setSolid] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [open, setOpen] = useState(false);
   const lastY = useRef(0);
   const t = getHomeCopy(locale);
   const tone = solid ? "solid" : "hero";
@@ -31,6 +105,7 @@ export function SiteHeader({ locale = "en" }: Props) {
         setHidden(false);
       } else if (delta > 6) {
         setHidden(true);
+        setOpen(false);
       } else if (delta < -6) {
         setHidden(false);
       }
@@ -64,32 +139,39 @@ export function SiteHeader({ locale = "en" }: Props) {
             solid ? "text-forest/75" : "text-cream/80"
           }`}
         >
-          {t.nav.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className={solid ? "hover:text-cognac" : "hover:text-cognac-soft"}
-            >
-              {link.label}
-            </a>
-          ))}
+          <NavItems items={t.nav} solid={solid} />
           <LocaleSwitcher locale={locale} tone={tone} compact />
-          <a href="#enquire" className="btn-cta">
-            {t.enquire}
-          </a>
         </nav>
         <div className="flex items-center gap-3 xl:hidden">
           <LocaleSwitcher locale={locale} tone={tone} compact />
-          <a
-            href="tel:+918595111222"
+          <button
+            type="button"
+            aria-expanded={open}
+            onClick={() => setOpen((value) => !value)}
             className={`font-mono text-[11px] uppercase tracking-[0.14em] ${
               solid ? "text-forest" : "text-cognac-soft"
             }`}
           >
-            {t.call}
-          </a>
+            {t.menu}
+          </button>
         </div>
       </div>
+      {open ? (
+        <nav
+          className={`site-gutter flex flex-col gap-4 border-t px-5 py-5 font-mono text-[11px] uppercase tracking-[0.16em] xl:hidden ${
+            solid
+              ? "border-forest/10 bg-cream text-forest/80"
+              : "border-cream/15 bg-forest text-cream/85"
+          }`}
+        >
+          <NavItems
+            items={t.nav}
+            solid={solid}
+            stacked
+            onNavigate={() => setOpen(false)}
+          />
+        </nav>
+      ) : null}
     </header>
   );
 }

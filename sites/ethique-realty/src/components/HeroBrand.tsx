@@ -97,7 +97,7 @@ export function HeroBrand({ locale = "en" }: Props) {
         <p className="hero-enter hero-enter-line max-w-md font-sans text-base leading-relaxed text-cream/90 md:text-lg">
           {t.heroLine}
         </p>
-        <div className="hero-enter hero-enter-cta mt-8 flex flex-wrap gap-3">
+        <div className="hero-enter hero-enter-cta mt-8 flex flex-col items-start gap-3">
           <a href="#enquire" className="btn-cta cursor-pointer">
             {t.enquire}
           </a>

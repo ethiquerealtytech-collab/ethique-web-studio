@@ -60,7 +60,7 @@ export function HomePage({ locale }: Props) {
                 </p>
               </Reveal>
               <Reveal delayMs={140} variant="slide-end">
-                <aside className="corner-frame bg-beige">
+                <aside id="policies" className="corner-frame bg-beige">
                   <p className="font-display text-3xl leading-snug text-cognac md:text-4xl">
                     {t.aboutAside}
                   </p>
@@ -125,7 +125,7 @@ export function HomePage({ locale }: Props) {
         </section>
 
         <div className="section-rule" aria-hidden />
-        <section id="corridor" className="section-warm px-5 py-20 md:px-8 md:py-28">
+        <section id="sir" className="section-warm px-5 py-20 md:px-8 md:py-28">
           <div className="mx-auto max-w-6xl">
             <Reveal variant="rise">
               <p className="chapter-mark">{t.groundMark}</p>
@@ -159,7 +159,7 @@ export function HomePage({ locale }: Props) {
               <div className="grid gap-6 sm:grid-cols-2">
                 {t.locationPoints.map((item, i) => (
                   <Reveal key={item.title} variant="soft-scale" delayMs={i * 70}>
-                    <div className="h-full bg-cream px-5 py-6">
+                    <div id={item.id} className="h-full bg-cream px-5 py-6">
                       <h3 className="font-display text-2xl text-cognac">
                         {item.title}
                       </h3>
@@ -239,7 +239,7 @@ export function HomePage({ locale }: Props) {
 
         <div className="section-rule" aria-hidden />
         <section
-          id="ethique"
+          id="services"
           className="bg-forest px-5 py-20 text-cream md:px-8 md:py-28"
         >
           <div className="mx-auto max-w-6xl">
@@ -267,7 +267,7 @@ export function HomePage({ locale }: Props) {
           </div>
         </section>
 
-        <section className="bg-beige px-5 py-20 md:px-8 md:py-28">
+        <section id="projects" className="bg-beige px-5 py-20 md:px-8 md:py-28">
           <div className="mx-auto max-w-6xl">
             <Reveal variant="soft-blur">
               <p className="chapter-mark">{t.acquireMark}</p>
@@ -368,7 +368,7 @@ export function HomePage({ locale }: Props) {
       </main>
 
       <SiteFooter locale={locale} />
-      <WhatsAppFab label={t.whatsapp} />
+      <WhatsAppFab label={t.whatsapp} enquireLabel={t.enquire} />
     </>
   );
 }
