@@ -6,7 +6,7 @@ export type PlaceSlide = {
   titleHi: string;
   titleGu: string;
   titleMr: string;
-  image: string;
+  image: string | null;
   /** Quiet infra cue: not a hard sell */
   cue: string;
   cueHi: string;
@@ -27,10 +27,10 @@ export const placeSlides: PlaceSlide[] = [
     titleGu: "ડાયમંડ સર્કલ",
     titleMr: "डायमंड सर्कल",
     image: "/place-diamond-circle.jpg",
-    cue: "Pipli junction on the expressway",
-    cueHi: "एक्सप्रेसवे पर पिप्ली जंक्शन",
-    cueGu: "એક્સપ્રેસવે પર પિપ્લી જંક્શન",
-    cueMr: "एक्सप्रेसवेवरील पिप्ली जंक्शन",
+    cue: "Connects the major junctions",
+    cueHi: "बड़े जंक्शन जोड़ता है",
+    cueGu: "મોટા જંક્શન જોડે છે",
+    cueMr: "मोठे जंक्शन जोडतो",
     alt: "Diamond Circle at Pipli junction on the Ahmedabad-Dholera expressway",
     altHi: "अहमदाबाद-धोलेरा एक्सप्रेसवे पर पिप्ली जंक्शन, डायमंड सर्कल",
     altGu: "અમદાવાદ-ધોલેરા એક્સપ્રેસવે પર પિપ્લી જંક્શન, ડાયમંડ સર્કલ",
@@ -91,10 +91,10 @@ export const placeSlides: PlaceSlide[] = [
     titleGu: "ધોલેરા માસ્ટર પ્લાન",
     titleMr: "धोलेरा मास्टर प्लॅन",
     image: "/place-plan.jpg",
-    cue: "The long framework for growth",
-    cueHi: "विकास का लंबा ढाँचा",
-    cueGu: "વિકાસનું લાંબું માળખું",
-    cueMr: "विकासाचा दीर्घ आराखडा",
+    cue: "How the city is being laid out",
+    cueHi: "शहर कैसे बिछाया जा रहा है",
+    cueGu: "શહેર કેવી રીતે ગોઠવાઈ રહ્યું છે",
+    cueMr: "शहर कसे मांडले जात आहे",
     alt: "Dholera master plan map showing town planning framework",
     altHi: "धोलेरा मास्टर प्लान मैप: टाउन प्लानिंग ढाँचा",
     altGu: "ધોલેરા માસ્ટર પ્લાન મેપ: ટાઉન પ્લાનિંગ માળખું",
@@ -132,6 +132,22 @@ export const placeSlides: PlaceSlide[] = [
     altGu: "ગુજરાત લોજિસ્ટિક્સ બેલ્ટ માટે ભાવનગર પોર્ટ દરિયાઈ પહોંચ",
     altMr: "गुजरात लॉजिस्टिक्स बेल्टसाठी भावनगर पोर्ट समुद्री पोहोच",
   },
+  {
+    slug: "national-maritime-heritage-complex-lothal",
+    title: "Lothal",
+    titleHi: "लोथल",
+    titleGu: "લોથલ",
+    titleMr: "लोथल",
+    image: null,
+    cue: "Heritage beside the industrial belt",
+    cueHi: "इंडस्ट्रियल बेल्ट के बगल में विरासत",
+    cueGu: "ઇન્ડસ્ટ્રિયલ બેલ્ટની બાજુમાં વારસો",
+    cueMr: "इंडस्ट्रियल बेल्टच्या शेजारी वारसा",
+    alt: "Lothal, the maritime heritage site near Dholera",
+    altHi: "लोथल, धोलेरा के पास समुद्री विरासत",
+    altGu: "લોથલ, ધોલેરા પાસે દરિયાઈ વારસો",
+    altMr: "लोथल, धोलेराजवळ सागरी वारसा",
+  },
 ];
 
 export function placeCopy(place: PlaceSlide, locale: Locale) {
@@ -155,4 +171,5 @@ export const placeGridSpans = [
   "",
   "",
   "md:col-span-2",
+  "",
 ] as const;

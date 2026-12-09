@@ -291,6 +291,16 @@ body {
   border-radius: 999px;
 }
 
+.filmstrip-auto {
+  scroll-snap-type: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filmstrip-auto {
+    scroll-snap-type: x mandatory;
+  }
+}
+
 .filmstrip-card {
   scroll-snap-align: start;
   flex: 0 0 min(78vw, 22rem);

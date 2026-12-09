@@ -5,7 +5,9 @@ import { FaqSection } from "@/components/FaqSection";
 import { HeroBrand } from "@/components/HeroBrand";
 import { HeroBackdrop } from "@/components/HeroBackdrop";
 import { JsonLd } from "@/components/JsonLd";
+import { PlaceFilmstrip } from "@/components/PlaceFilmstrip";
 import { Reveal } from "@/components/Reveal";
+import { WorkSteps } from "@/components/WorkSteps";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SkipToContent } from "@/components/SkipToContent";
@@ -70,6 +72,35 @@ export function HomePage({ locale }: Props) {
                 </aside>
               </Reveal>
             </div>
+            <WorkSteps items={t.works} />
+          </div>
+        </section>
+
+        <section id="industries" className="section-warm px-5 py-20 md:px-8 md:py-28">
+          <div className="mx-auto max-w-6xl">
+            <Reveal variant="rise">
+              <p className="chapter-mark">{t.industriesMark}</p>
+              <h2 className="mt-5 max-w-3xl font-display text-4xl leading-tight text-forest md:text-5xl">
+                {t.industriesTitle}
+              </h2>
+              <p className="mt-5 max-w-2xl text-forest/70">{t.industriesLead}</p>
+            </Reveal>
+            <div className="mt-10 grid gap-4 sm:grid-cols-2">
+              {t.industryHighlights.map((item) => (
+                <div key={item.value} className="corner-frame bg-beige">
+                  <p className="font-display text-3xl text-cognac md:text-4xl">{item.value}</p>
+                  <p className="mt-3 text-sm text-forest/70">{item.label}</p>
+                </div>
+              ))}
+            </div>
+            <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {t.industries.map((item) => (
+                <li key={item.title} className="border-t border-forest/15 pt-4">
+                  <p className="font-display text-2xl text-forest">{item.title}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-forest/70">{item.copy}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -85,27 +116,24 @@ export function HomePage({ locale }: Props) {
               <p className="mt-5 max-w-2xl text-cream/70">{t.placesLead}</p>
             </Reveal>
           </div>
-          <StaggerReveal
-            className="filmstrip mx-auto mt-12 max-w-6xl"
-            from="start"
-            variant="soft-scale"
-          >
+          <PlaceFilmstrip>
             {placeSlides.map((place) => {
               const p = placeCopy(place, locale);
               return (
                 <Link
                   key={place.slug}
                   href={`/stories/${place.slug}`}
-                  data-stagger-item
                   className="filmstrip-card group relative min-h-[280px] overflow-hidden md:min-h-[320px]"
                 >
-                  <Image
-                    src={place.image}
-                    alt={p.alt}
-                    fill
-                    sizes="320px"
-                    className="object-cover transition duration-700 group-hover:scale-105"
-                  />
+                  {place.image ? (
+                    <Image
+                      src={place.image}
+                      alt={p.alt}
+                      fill
+                      sizes="320px"
+                      className="object-cover transition duration-700 group-hover:scale-105"
+                    />
+                  ) : null}
                   <div className="absolute inset-0 bg-gradient-to-t from-forest/95 via-forest/30 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-5">
                     <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-cognac-soft">
@@ -121,7 +149,7 @@ export function HomePage({ locale }: Props) {
                 </Link>
               );
             })}
-          </StaggerReveal>
+          </PlaceFilmstrip>
         </section>
 
         <div className="section-rule" aria-hidden />

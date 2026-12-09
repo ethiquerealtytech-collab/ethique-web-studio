@@ -22,6 +22,12 @@ export type HomeCopy = {
   aboutP2: string;
   aboutAside: string;
   aboutAsideSub: string;
+  works: { title: string; copy: string }[];
+  industriesMark: string;
+  industriesTitle: string;
+  industriesLead: string;
+  industries: { title: string; copy: string }[];
+  industryHighlights: { value: string; label: string }[];
   placesMark: string;
   placesTitle: string;
   placesLead: string;
@@ -115,10 +121,64 @@ const en: HomeCopy = {
     "From the first WhatsApp note through registration support, one team owns the thread. That is how we work in Dholera.",
   aboutAside: "Papers first. Investment next.",
   aboutAsideSub: "Dholera Smart City, Gujarat",
+  works: [
+    {
+      title: "Consulting",
+      copy: "We read the papers and walk the land before you decide.",
+    },
+    {
+      title: "Development",
+      copy: "Survey, token, NA conversion, registry, and plan pass stay with one team.",
+    },
+    {
+      title: "Marketing",
+      copy: "Print marketing and digital marketing when the plot is ready to go out.",
+    },
+  ],
+  industriesMark: "Industries",
+  industriesTitle: "What is coming up around Dholera.",
+  industriesLead:
+    "These are the industries buyers ask about on a visit. Two figures keep coming up in the briefings.",
+  industries: [
+    {
+      title: "Semiconductor",
+      copy: "The Tata semiconductor plant is the one people name first.",
+    },
+    {
+      title: "Wind",
+      copy: "Wind power is part of the Gujarat coast story around this belt.",
+    },
+    {
+      title: "Solar",
+      copy: "Solar is planned into the green-city idea, not a side poster.",
+    },
+    {
+      title: "Green energy",
+      copy: "Clean power sits next to manufacturing in the same plan.",
+    },
+    {
+      title: "Hydropower",
+      copy: "Water-based power is part of the wider Gujarat grid people ask about.",
+    },
+    {
+      title: "Data centre",
+      copy: "Data centres are being talked about as a coming use inside the region.",
+    },
+  ],
+  industryHighlights: [
+    {
+      value: "₹20 lakh crore",
+      label: "Investment scale named for the Dholera region",
+    },
+    {
+      value: "₹1 lakh crore",
+      label: "Tata semiconductor",
+    },
+  ],
   placesMark: "Key places",
   placesTitle: "Places that matter around Dholera.",
   placesLead:
-    "Expressway, airport, civic works, industry, heritage, and the port. Tap a place for a short note on what is already live versus still planned.",
+    "Dholera's development is meant to outpace older manufacturing cities such as Shanghai and Dubai. Diamond Circle ties the major junctions. Tap a place to see what is live and what is still on the plan.",
   readNote: "Read note",
   groundMark: "The ground",
   groundTitle: "A greenfield city still building its spine.",
@@ -305,10 +365,40 @@ const hi: HomeCopy = {
     "कॉरिडोर जैसी है वैसी समझाते हैं: क्या लाइव है, क्या प्लान पर है, और क्या अभी ग्राउंड पर चेक करना बाकी है।",
   aboutAside: "पहले कागज़ात. फिर निवेश।",
   aboutAsideSub: "धोलेरा स्मार्ट सिटी, गुजरात",
+  works: [
+    {
+      title: "Consulting",
+      copy: "फैसला करने से पहले कागज़ और ज़मीन दोनों देखते हैं।",
+    },
+    {
+      title: "Development",
+      copy: "सर्वे, टोकन, NA कन्वर्जन, रजिस्ट्री और प्लान पास एक टीम के साथ।",
+    },
+    {
+      title: "Marketing",
+      copy: "प्लॉट बाहर लाना हो तो प्रिंट मार्केटिंग और डिजिटल मार्केटिंग।",
+    },
+  ],
+  industriesMark: "इंडस्ट्री",
+  industriesTitle: "धोलेरा के आसपास क्या आ रहा है।",
+  industriesLead:
+    "विज़िट पर खरीदार इन्हीं इंडस्ट्रीज़ के बारे में पूछते हैं। ब्रीफिंग में दो आँकड़े बार-बार आते हैं।",
+  industries: [
+    { title: "सेमीकंडक्टर", copy: "लोग सबसे पहले Tata के सेमीकंडक्टर प्लांट का नाम लेते हैं।" },
+    { title: "विंड", copy: "इस बेल्ट की हवा से बिजली गुजरात कोस्ट की कहानी का हिस्सा है।" },
+    { title: "सोलर", copy: "सोलर ग्रीन-सिटी प्लान का हिस्सा है, अलग पोस्टर नहीं।" },
+    { title: "ग्रीन एनर्जी", copy: "साफ बिजली और मैन्युफैक्चरिंग एक ही प्लान में साथ बैठते हैं।" },
+    { title: "हाइड्रोपावर", copy: "पानी से बिजली, जिसके बारे में लोग गुजरात ग्रिड पर पूछते हैं।" },
+    { title: "डेटा सेंटर", copy: "डेटा सेंटर को इस इलाके के आने वाले इस्तेमाल के रूप में बात की जा रही है।" },
+  ],
+  industryHighlights: [
+    { value: "₹20 लाख करोड़", label: "धोलेरा इलाके के लिए बताया गया निवेश" },
+    { value: "₹1 लाख करोड़", label: "Tata सेमीकंडक्टर" },
+  ],
   placesMark: "महत्वपूर्ण जगहें",
   placesTitle: "धोलेरा के आसपास ये जगहें मायने रखती हैं।",
   placesLead:
-    "एक्सप्रेसवे, एयरपोर्ट, सिविक वर्क्स, इंडस्ट्री, हेरिटेज और पोर्ट। किसी जगह पर टैप करें - छोटा नोट खुलेगा कि क्या पहले से लाइव है और क्या अभी प्लान पर है।",
+    "धोलेरा का विकास शंघाई और दुबई जैसे पुराने मैन्युफैक्चरिंग शहरों से आगे निकलने के लिए है। डायमंड सर्कल बड़े जंक्शन जोड़ता है। जगह पर टैप करें, देखें क्या लाइव है और क्या अभी प्लान पर है।",
   readNote: "नोट पढ़ें",
   groundMark: "ज़मीन",
   groundTitle: "ग्रीनफील्ड शहर. स्पाइन अभी बन रही है।",
@@ -477,10 +567,37 @@ const gu: HomeCopy = {
     "કોરિડોર જેવો છે તેવો સમજાવીએ છીએ: શું લાઇવ છે, શું પ્લાન પર છે, અને શું હજુ જમીન પર ચેક કરવાનું બાકી છે.",
   aboutAside: "પહેલાં કાગળો. પછી રોકાણ.",
   aboutAsideSub: "ધોલેરા સ્માર્ટ સિટી, ગુજરાત",
+  works: [
+    { title: "Consulting", copy: "નિર્ણય પહેલાં કાગળ અને જમીન બંને જોઈએ છીએ." },
+    {
+      title: "Development",
+      copy: "સર્વે, ટોકન, NA કન્વર્ઝન, રજિસ્ટ્રી અને પ્લાન પાસ એક ટીમ સાથે.",
+    },
+    {
+      title: "Marketing",
+      copy: "પ્લોટ બહાર લાવવો હોય તો પ્રિન્ટ અને ડિજિટલ માર્કેટિંગ.",
+    },
+  ],
+  industriesMark: "ઇન્ડસ્ટ્રી",
+  industriesTitle: "ધોલેરા આસપાસ શું આવી રહ્યું છે.",
+  industriesLead:
+    "વિઝિટ પર ખરીદદારો આ જ ઇન્ડસ્ટ્રીઝ વિશે પૂછે છે. બ્રીફિંગમાં બે આંકડા વારંવાર આવે છે.",
+  industries: [
+    { title: "સેમિકન્ડક્ટર", copy: "લોકો સૌથી પહેલાં Tata સેમિકન્ડક્ટર પ્લાન્ટનું નામ લે છે." },
+    { title: "વિન્ડ", copy: "પવન ઊર્જા આ બેલ્ટની ગુજરાત કોસ્ટ વાતનો ભાગ છે." },
+    { title: "સોલર", copy: "સોલર ગ્રીન-સિટી પ્લાનનો ભાગ છે, અલગ પોસ્ટર નહીં." },
+    { title: "ગ્રીન એનર્જી", copy: "સ્વચ્છ વીજળી અને મેન્યુફેક્ચરિંગ એક જ પ્લાનમાં સાથે છે." },
+    { title: "હાઇડ્રોપાવર", copy: "પાણીથી વીજળી, જેના વિશે લોકો ગુજરાત ગ્રિડ પર પૂછે છે." },
+    { title: "ડેટા સેન્ટર", copy: "ડેટા સેન્ટરને આ વિસ્તારના આગામી ઉપયોગ તરીકે વાત થઈ રહી છે." },
+  ],
+  industryHighlights: [
+    { value: "₹20 લાખ કરોડ", label: "ધોલેરા વિસ્તાર માટે કહેવાયેલું રોકાણ" },
+    { value: "₹1 લાખ કરોડ", label: "Tata સેમિકન્ડક્ટર" },
+  ],
   placesMark: "મહત્વની જગ્યાઓ",
   placesTitle: "ધોલેરા આસપાસ આ જગ્યાઓ મહત્વની છે.",
   placesLead:
-    "એક્સપ્રેસવે, એરપોર્ટ, સિવિક વર્ક્સ, ઇન્ડસ્ટ્રી, હેરિટેજ અને પોર્ટ. કોઈ જગ્યા પર ટૅપ કરો - ટૂંકી નોંધ ખુલશે કે શું પહેલેથી લાઇવ છે અને શું હજુ પ્લાન પર છે.",
+    "ધોલેરાનો વિકાસ શાંઘાઈ અને દુબઈ જેવા જૂના મેન્યુફેક્ચરિંગ શહેરોથી આગળ નીકળવા માટે છે. ડાયમંડ સર્કલ મોટા જંક્શન જોડે છે. જગ્યા પર ટૅપ કરો, જુઓ શું લાઇવ છે અને શું હજુ પ્લાન પર છે.",
   readNote: "નોંધ વાંચો",
   groundMark: "જમીન",
   groundTitle: "ગ્રીનફીલ્ડ શહેર. સ્પાઇન હજુ બની રહી છે.",
@@ -667,10 +784,37 @@ const mr: HomeCopy = {
     "कॉरिडॉर जसा आहे तसा समजावतो: काय लाइव्ह आहे, काय प्लॅनवर आहे, आणि काय अजून जमिनीवर तपासायचे आहे.",
   aboutAside: "आधी कागदपत्रे. नंतर गुंतवणूक.",
   aboutAsideSub: "धोलेरा स्मार्ट सिटी, गुजरात",
+  works: [
+    { title: "Consulting", copy: "निर्णयापूर्वी कागदपत्रे आणि जमीन दोन्ही पाहतो." },
+    {
+      title: "Development",
+      copy: "सर्व्हे, टोकन, NA कन्व्हर्जन, रजिस्ट्री आणि प्लॅन पास एका टीमसोबत.",
+    },
+    {
+      title: "Marketing",
+      copy: "प्लॉट बाहेर आणायचा असेल तर प्रिंट आणि डिजिटल मार्केटिंग.",
+    },
+  ],
+  industriesMark: "इंडस्ट्री",
+  industriesTitle: "धोलेराभोवती काय येत आहे.",
+  industriesLead:
+    "व्हिजिटवर खरेदीदार याच इंडस्ट्रींबद्दल विचारतात. ब्रीफिंगमध्ये दोन आकडे वारंवार येतात.",
+  industries: [
+    { title: "सेमिकंडक्टर", copy: "लोक सगळ्यात आधी Tata सेमिकंडक्टर प्लांटचे नाव घेतात." },
+    { title: "विंड", copy: "वारा वीज या बेल्टच्या गुजरात कोस्ट कथेचा भाग आहे." },
+    { title: "सोलर", copy: "सोलर ग्रीन-सिटी प्लॅनचा भाग आहे, वेगळे पोस्टर नाही." },
+    { title: "ग्रीन एनर्जी", copy: "स्वच्छ वीज आणि मॅन्युफॅक्चरिंग एकाच प्लॅनमध्ये सोबत आहेत." },
+    { title: "हायड्रोपॉवर", copy: "पाण्यापासून वीज, ज्याबद्दल लोक गुजरात ग्रिडवर विचारतात." },
+    { title: "डेटा सेंटर", copy: "डेटा सेंटर या भागातील येणाऱ्या वापराबद्दल बोलले जात आहे." },
+  ],
+  industryHighlights: [
+    { value: "₹20 लाख कोटी", label: "धोलेरा भागासाठी सांगितलेली गुंतवणूक" },
+    { value: "₹1 लाख कोटी", label: "Tata सेमिकंडक्टर" },
+  ],
   placesMark: "महत्त्वाच्या जागा",
   placesTitle: "धोलेराभोवती या जागा महत्त्वाच्या आहेत.",
   placesLead:
-    "एक्सप्रेसवे, एअरपोर्ट, सिविक वर्क्स, इंडस्ट्री, हेरिटेज आणि पोर्ट. कुठल्याही जागेवर टॅप करा - छोटी नोंद उघडेल की काय आधीच लाइव्ह आहे आणि काय अजून प्लॅनवर आहे.",
+    "धोलेराचा विकास शांघाय आणि दुबईसारख्या जुन्या मॅन्युफॅक्चरिंग शहरांपेक्षा पुढे जाण्यासाठी आहे. डायमंड सर्कल मोठे जंक्शन जोडतो. जागेवर टॅप करा, पाहा काय लाइव्ह आहे आणि काय अजून प्लॅनवर आहे.",
   readNote: "नोंद वाचा",
   groundMark: "जमीन",
   groundTitle: "ग्रीनफिल्ड शहर. स्पाइन अजून तयार होत आहे.",
