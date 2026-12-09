@@ -74,12 +74,12 @@ export function HeroBrand({ locale = "en" }: Props) {
     >
       <div className="max-w-xl">
         <h1 className="sr-only">{t.h1}</h1>
-        <div className="hero-enter hero-enter-logo relative mb-8 h-24 w-64 md:h-28 md:w-80">
+        <div className="hero-enter hero-enter-logo relative mb-8 h-28 w-72 md:h-36 md:w-[28rem]">
           <Image
-            src="/logo-dark.png"
+            src="/logo-hero.png"
             alt={t.logoAlt}
             fill
-            sizes="320px"
+            sizes="448px"
             className="object-contain object-left"
             priority
           />
