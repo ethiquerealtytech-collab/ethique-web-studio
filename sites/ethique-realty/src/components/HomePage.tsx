@@ -72,11 +72,12 @@ export function HomePage({ locale }: Props) {
                 </aside>
               </Reveal>
             </div>
-            <WorkSteps
-              items={[{ title: "Ethique Realty", copy: t.aboutAside }, ...t.works]}
-            />
           </div>
         </section>
+
+        <WorkSteps
+          items={[{ title: "Ethique Realty", copy: t.aboutAside, logo: true }, ...t.works]}
+        />
 
         <section id="industries" className="section-warm px-5 py-20 md:px-8 md:py-28">
           <div className="mx-auto max-w-6xl">

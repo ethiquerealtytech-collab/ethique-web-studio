@@ -1,12 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(useGSAP);
 
-type Item = { title: string; copy: string };
+type Item = { title: string; copy: string; logo?: boolean };
 
 /** Ethique Realty, then Consulting, Development, Marketing. One step on screen, then the next. */
 export function WorkSteps({ items }: { items: Item[] }) {
@@ -26,13 +27,18 @@ export function WorkSteps({ items }: { items: Item[] }) {
         (context) => {
           const steps = gsap.utils.toArray<HTMLElement>("[data-work]");
           if (context.conditions?.reduce) {
-            gsap.set(steps, { autoAlpha: 1, y: 0, clearProps: "position,top,left,right" });
+            gsap.set(steps, {
+              autoAlpha: 1,
+              scale: 1,
+              clearProps: "position,top,left,right,transform",
+            });
             return;
           }
 
           gsap.set(steps, {
             autoAlpha: 0,
-            y: 16,
+            scale: 0.82,
+            transformOrigin: "50% 50%",
             position: "absolute",
             left: 0,
             right: 0,
@@ -41,10 +47,15 @@ export function WorkSteps({ items }: { items: Item[] }) {
 
           const tl = gsap.timeline({ repeat: -1 });
           steps.forEach((step) => {
-            tl.to(step, { autoAlpha: 1, y: 0, duration: 0.7, ease: "power2.out" }).to(
+            tl.to(step, {
+              autoAlpha: 1,
+              scale: 1,
+              duration: 0.85,
+              ease: "power2.out",
+            }).to(
               step,
-              { autoAlpha: 0, y: -10, duration: 0.45, ease: "power2.in" },
-              "+=2.5",
+              { autoAlpha: 0, scale: 1.04, duration: 0.4, ease: "power2.in" },
+              "+=2.4",
             );
           });
 
@@ -68,16 +79,32 @@ export function WorkSteps({ items }: { items: Item[] }) {
   );
 
   return (
-    <div ref={rootRef} className="relative mt-14 min-h-64 max-w-xl">
-      {items.map((item, index) => (
-        <article key={item.title} data-work className="border-t border-forest/15 pt-5">
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-cognac">
-            {String(index + 1).padStart(2, "0")}
-          </p>
-          <p className="mt-3 font-display text-4xl text-forest md:text-5xl">{item.title}</p>
-          <p className="mt-3 max-w-md text-base leading-relaxed text-forest/75">{item.copy}</p>
-        </article>
-      ))}
-    </div>
+    <section className="bg-forest px-5 py-16 text-cream md:px-8 md:py-24">
+      <div ref={rootRef} className="relative mx-auto min-h-64 max-w-2xl text-center">
+        {items.map((item, index) => (
+          <article key={item.title} data-work className="px-2">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-cognac-soft">
+              {String(index + 1).padStart(2, "0")}
+            </p>
+            {item.logo ? (
+              <div className="relative mx-auto mt-5 h-16 w-56 md:h-20 md:w-72">
+                <Image
+                  src="/logo-dark.png"
+                  alt={item.title}
+                  fill
+                  sizes="288px"
+                  className="object-contain"
+                />
+              </div>
+            ) : (
+              <p className="mt-4 font-display text-4xl text-cream md:text-5xl">{item.title}</p>
+            )}
+            <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-cream/75">
+              {item.copy}
+            </p>
+          </article>
+        ))}
+      </div>
+    </section>
   );
 }
