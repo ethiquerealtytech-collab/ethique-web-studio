@@ -127,6 +127,38 @@ body {
   background: var(--cognac-soft);
 }
 
+.hero-cta {
+  gap: 0.65rem;
+  width: fit-content;
+  transition: background-color 0.35s ease;
+}
+
+.hero-cta-arrow {
+  display: inline-flex;
+  color: var(--gold-soft);
+}
+
+.hero-cta-ready {
+  transition:
+    background-color 0.35s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-cta-ready:hover {
+  transform: translateY(-2px);
+}
+
+.hero-cta-ready:hover .hero-cta-arrow {
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-cta-ready,
+  .hero-cta-arrow {
+    transition: none;
+  }
+}
+
 .btn-ghost {
   display: inline-flex;
   align-items: center;

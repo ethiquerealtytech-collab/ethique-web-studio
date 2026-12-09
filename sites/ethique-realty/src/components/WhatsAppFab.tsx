@@ -5,13 +5,9 @@ import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
 type Props = {
   label?: string;
-  enquireLabel?: string;
 };
 
-export function WhatsAppFab({
-  label = "WhatsApp",
-  enquireLabel = "Enquire now",
-}: Props) {
+export function WhatsAppFab({ label = "WhatsApp" }: Props) {
   const [hidden, setHidden] = useState(false);
   const lastY = useRef(0);
 
@@ -43,14 +39,6 @@ export function WhatsAppFab({
         hidden ? " pointer-events-none translate-y-4 opacity-0" : ""
       }`}
     >
-      <a
-        href="#enquire"
-        aria-hidden={hidden}
-        tabIndex={hidden ? -1 : undefined}
-        className="btn-cta shadow-lg"
-      >
-        {enquireLabel}
-      </a>
       <a
         href="https://wa.me/918595111222"
         target="_blank"

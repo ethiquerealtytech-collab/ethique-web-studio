@@ -396,7 +396,7 @@ export function HomePage({ locale }: Props) {
       </main>
 
       <SiteFooter locale={locale} />
-      <WhatsAppFab label={t.whatsapp} enquireLabel={t.enquire} />
+      <WhatsAppFab label={t.whatsapp} />
     </>
   );
 }

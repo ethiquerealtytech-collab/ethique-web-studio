@@ -32,32 +32,50 @@ export function HeroBrand({ locale = "en" }: Props) {
 
           if (reduceMotion) {
             gsap.set(items, { autoAlpha: 1, y: 0, clearProps: "transform" });
+            rootRef.current
+              ?.querySelector(".hero-enter-cta")
+              ?.classList.add("hero-cta-ready");
             return;
           }
 
           // Opacity + y only. Filter blur painted a giant soft logo bloom across the hero.
-          gsap.set(items, { autoAlpha: 0, y: 22 });
+          // The button is one tween. A second tween on the arrow fought the CSS hover and stepped.
+          gsap.set(".hero-enter-logo, .hero-enter-line", { autoAlpha: 0, y: 18 });
+          gsap.set(".hero-enter-cta", { autoAlpha: 0, y: 10 });
 
           const tl = gsap.timeline({
-            defaults: { ease: "power3.out" },
+            defaults: { ease: "power2.out" },
             onComplete: () => {
               gsap.set(items, { clearProps: "transform" });
+              rootRef.current
+                ?.querySelector(".hero-enter-cta")
+                ?.classList.add("hero-cta-ready");
             },
           });
 
           tl.to(".hero-enter-logo", {
             autoAlpha: 1,
             y: 0,
-            duration: 0.95,
+            duration: 1.05,
           })
             .to(
               ".hero-enter-line",
               {
                 autoAlpha: 1,
                 y: 0,
-                duration: 0.8,
+                duration: 0.95,
               },
-              "-=0.5",
+              "-=0.62",
+            )
+            .to(
+              ".hero-enter-cta",
+              {
+                autoAlpha: 1,
+                y: 0,
+                duration: 1.05,
+                ease: "power2.out",
+              },
+              "-=0.55",
             );
         },
       );
@@ -87,6 +105,20 @@ export function HeroBrand({ locale = "en" }: Props) {
         <p className="hero-enter hero-enter-line max-w-md font-sans text-base leading-relaxed text-cream/90 md:text-lg">
           {t.heroLine}
         </p>
+        <a href="#enquire" className="hero-enter hero-enter-cta btn-cta hero-cta mt-7">
+          <span>{t.enquire}</span>
+          <span className="hero-cta-arrow" aria-hidden>
+            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none">
+              <path
+                d="M3 8h10M9 4l4 4-4 4"
+                stroke="currentColor"
+                strokeWidth="1.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </span>
+        </a>
       </div>
     </div>
   );
