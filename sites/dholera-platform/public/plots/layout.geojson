@@ -1,0 +1,468 @@
+{
+  "type": "FeatureCollection",
+  "sample": true,
+  "title": "SAMPLE layout",
+  "warning": "SAMPLE layout. Not a real project. Not for sale. These polygons are invented for the demo.",
+  "howToReplace": "See public/plots/README.md. Set sample to false only for a real surveyed layout.",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "SAMPLE-01",
+      "properties": {
+        "id": "SAMPLE-01",
+        "project": "SAMPLE layout",
+        "status": "available",
+        "sizeSqYd": 258,
+        "sample": true,
+        "priceInr": 980000
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.1565,
+              22.1865
+            ],
+            [
+              72.156616,
+              22.1865
+            ],
+            [
+              72.156616,
+              22.186662
+            ],
+            [
+              72.1565,
+              22.186662
+            ],
+            [
+              72.1565,
+              22.1865
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SAMPLE-02",
+      "properties": {
+        "id": "SAMPLE-02",
+        "project": "SAMPLE layout",
+        "status": "available",
+        "sizeSqYd": 258,
+        "sample": true,
+        "priceInr": 1125000
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.156684,
+              22.1865
+            ],
+            [
+              72.156801,
+              22.1865
+            ],
+            [
+              72.156801,
+              22.186662
+            ],
+            [
+              72.156684,
+              22.186662
+            ],
+            [
+              72.156684,
+              22.1865
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SAMPLE-03",
+      "properties": {
+        "id": "SAMPLE-03",
+        "project": "SAMPLE layout",
+        "status": "booked",
+        "sizeSqYd": 258,
+        "sample": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.156869,
+              22.1865
+            ],
+            [
+              72.156985,
+              22.1865
+            ],
+            [
+              72.156985,
+              22.186662
+            ],
+            [
+              72.156869,
+              22.186662
+            ],
+            [
+              72.156869,
+              22.1865
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SAMPLE-04",
+      "properties": {
+        "id": "SAMPLE-04",
+        "project": "SAMPLE layout",
+        "status": "sold",
+        "sizeSqYd": 258,
+        "sample": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.157053,
+              22.1865
+            ],
+            [
+              72.157169,
+              22.1865
+            ],
+            [
+              72.157169,
+              22.186662
+            ],
+            [
+              72.157053,
+              22.186662
+            ],
+            [
+              72.157053,
+              22.1865
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SAMPLE-05",
+      "properties": {
+        "id": "SAMPLE-05",
+        "project": "SAMPLE layout",
+        "status": "available",
+        "sizeSqYd": 258,
+        "sample": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.1565,
+              22.186725
+            ],
+            [
+              72.156616,
+              22.186725
+            ],
+            [
+              72.156616,
+              22.186886
+            ],
+            [
+              72.1565,
+              22.186886
+            ],
+            [
+              72.1565,
+              22.186725
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SAMPLE-06",
+      "properties": {
+        "id": "SAMPLE-06",
+        "project": "SAMPLE layout",
+        "status": "available",
+        "sizeSqYd": 258,
+        "sample": true,
+        "priceInr": 1400000
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.156684,
+              22.186725
+            ],
+            [
+              72.156801,
+              22.186725
+            ],
+            [
+              72.156801,
+              22.186886
+            ],
+            [
+              72.156684,
+              22.186886
+            ],
+            [
+              72.156684,
+              22.186725
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SAMPLE-07",
+      "properties": {
+        "id": "SAMPLE-07",
+        "project": "SAMPLE layout",
+        "status": "booked",
+        "sizeSqYd": 258,
+        "sample": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.156869,
+              22.186725
+            ],
+            [
+              72.156985,
+              22.186725
+            ],
+            [
+              72.156985,
+              22.186886
+            ],
+            [
+              72.156869,
+              22.186886
+            ],
+            [
+              72.156869,
+              22.186725
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SAMPLE-08",
+      "properties": {
+        "id": "SAMPLE-08",
+        "project": "SAMPLE layout",
+        "status": "sold",
+        "sizeSqYd": 258,
+        "sample": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.157053,
+              22.186725
+            ],
+            [
+              72.157169,
+              22.186725
+            ],
+            [
+              72.157169,
+              22.186886
+            ],
+            [
+              72.157053,
+              22.186886
+            ],
+            [
+              72.157053,
+              22.186725
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SAMPLE-09",
+      "properties": {
+        "id": "SAMPLE-09",
+        "project": "SAMPLE layout",
+        "status": "available",
+        "sizeSqYd": 258,
+        "sample": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.1565,
+              22.186949
+            ],
+            [
+              72.156616,
+              22.186949
+            ],
+            [
+              72.156616,
+              22.187111
+            ],
+            [
+              72.1565,
+              22.187111
+            ],
+            [
+              72.1565,
+              22.186949
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SAMPLE-10",
+      "properties": {
+        "id": "SAMPLE-10",
+        "project": "SAMPLE layout",
+        "status": "available",
+        "sizeSqYd": 258,
+        "sample": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.156684,
+              22.186949
+            ],
+            [
+              72.156801,
+              22.186949
+            ],
+            [
+              72.156801,
+              22.187111
+            ],
+            [
+              72.156684,
+              22.187111
+            ],
+            [
+              72.156684,
+              22.186949
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SAMPLE-11",
+      "properties": {
+        "id": "SAMPLE-11",
+        "project": "SAMPLE layout",
+        "status": "booked",
+        "sizeSqYd": 258,
+        "sample": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.156869,
+              22.186949
+            ],
+            [
+              72.156985,
+              22.186949
+            ],
+            [
+              72.156985,
+              22.187111
+            ],
+            [
+              72.156869,
+              22.187111
+            ],
+            [
+              72.156869,
+              22.186949
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SAMPLE-12",
+      "properties": {
+        "id": "SAMPLE-12",
+        "project": "SAMPLE layout",
+        "status": "sold",
+        "sizeSqYd": 258,
+        "sample": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.157053,
+              22.186949
+            ],
+            [
+              72.157169,
+              22.186949
+            ],
+            [
+              72.157169,
+              22.187111
+            ],
+            [
+              72.157053,
+              22.187111
+            ],
+            [
+              72.157053,
+              22.186949
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

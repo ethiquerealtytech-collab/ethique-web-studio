@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s | Dholera Atlas",
   },
   description:
-    "A plain guide to the Dholera corridor: what is planned, what is being built, and what to check before a site visit.",
+    "A plain guide to the Dholera corridor: which places are open, which are still a target, and what to check before a site visit.",
   robots: { index: false, follow: false },
 };
 
@@ -37,10 +37,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={`${sans.variable} ${devanagari.variable}`}>
       <body>
         <a
-          href="#places"
+          href="#content"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 focus:bg-ink focus:px-3 focus:py-2 focus:text-paper"
         >
-          Skip to places
+          Skip to content
         </a>
         {children}
       </body>

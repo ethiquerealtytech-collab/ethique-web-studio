@@ -16,13 +16,16 @@ Status: prototype on branch `feature/dholera-platform`. The name is a working ti
 ## Signature (the one idea to remember)
 **A route line with stops.** Places around the corridor sit on one line. Tap a stop to read a short note. Every stop shows its status, so nobody mistakes a plan for a finished road.
 
-## Three-layer status rule (trust)
-Every place carries one tag:
-- **Planned**: in the master plan, not built yet.
-- **Being built**: work is visible, but check the site.
-- **Check on visit**: not verified by us. Ask on the ground.
+## Status rule (trust)
+Every place carries one status id from `studio/content/corridor-places.json`. Atlas and DSIRGYAN both read that file. Do not keep a second list.
 
-We do not show "open" unless it is checked.
+- **open**: in use, from a public source. The expressway is open. The airport is not.
+- **building**: work is reported and not finished.
+- **target**: a dated aim. Not open. The airport stays here until a public notice says regular flights have started.
+- **planned**: approved or on the plan. Not a running service.
+- **reported**: a press report only.
+
+Each place needs a source URL, a source title, and an as-of date. If the shape is not a fresh survey, mark it approximate and say so. Anything not built gets a caution line on the map panel. No picture of a future city.
 
 ## Swap test
 If you swap the logo and the page still looks like an Ethique page, redesign. Ethique uses forest and cream, serif headings, and photo heroes. This site uses paper, ink, tidal, saffron, a sans face, and a diagram hero with no stock photos.
@@ -31,7 +34,7 @@ If you swap the logo and the page still looks like an Ethique page, redesign. Et
 1. Diagram hero, not a photo hero.
 2. Sans-serif type, not serif display.
 3. Route-line list of places, not a photo filmstrip.
-4. Three-layer status tag on every place.
+4. A sourced status on every place (open, under construction, target, planned), shared with DSIRGYAN.
 5. Palette: paper, ink, tidal, saffron (no forest or gold).
 
 ## Copy rules

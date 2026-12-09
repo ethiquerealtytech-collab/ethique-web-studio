@@ -1,0 +1,215 @@
+{
+  "revision": "2026-12-09.1",
+  "statusTags": {
+    "open": "Open",
+    "building": "Under construction",
+    "target": "Target",
+    "planned": "Planned",
+    "reported": "Reported"
+  },
+  "dsirgyanOrder": ["expressway", "tata-fab", "airport"],
+  "places": [
+    {
+      "id": "dsir",
+      "status": "planned",
+      "name": { "en": "Dholera SIR boundary", "hi": "धोलेरा SIR की सीमा" },
+      "diagram": { "en": "SIR boundary", "hi": "SIR सीमा" },
+      "note": {
+        "en": "Dholera SIR is a notified planning region of about 920 square kilometres. Town planning schemes cover about 422 of them. The line on the map is a simplified planning boundary from the layer already in this repo. Most of this land is not built on.",
+        "hi": "धोलेरा SIR करीब 920 वर्ग किलोमीटर का अधिसूचित योजना क्षेत्र है। टाउन प्लानिंग स्कीम करीब 422 वर्ग किलोमीटर पर है। नक्शे की रेखा इस रिपो की योजना परत से है, और सरल की गई है। इस ज़मीन का बड़ा हिस्सा अभी बना नहीं है।"
+      },
+      "line": {
+        "en": "Notified planning region, about 920 square kilometres. The city is not built out.",
+        "hi": "अधिसूचित योजना क्षेत्र, करीब 920 वर्ग किलोमीटर। पूरा शहर बना नहीं है।"
+      },
+      "caution": {
+        "en": "Planning boundary. Not a finished city.",
+        "hi": "योजना की सीमा है। पूरा शहर बना नहीं है।"
+      },
+      "asOf": "2026-12-09",
+      "sourceUrl": "https://dholera.gujarat.gov.in/about_us",
+      "sourceTitle": "DICDL, About Dholera SIR",
+      "approximate": true,
+      "surfaces": ["atlas"],
+      "listOrder": 1,
+      "routeOrder": null,
+      "center": [72.207943, 22.212723]
+    },
+    {
+      "id": "activation",
+      "status": "open",
+      "name": { "en": "Activation Area", "hi": "एक्टिवेशन एरिया" },
+      "diagram": { "en": "Activation Area", "hi": "एक्टिवेशन एरिया" },
+      "note": {
+        "en": "DICDL says this 22.54 square kilometre area in TP 2A and TP 4A is the first phase, and that trunk roads and utilities are in place. It is a serviced zone inside the SIR, not a finished city full of buildings. The outline is a simplified planning boundary.",
+        "hi": "DICDL कहता है कि TP 2A और TP 4A में यह 22.54 वर्ग किलोमीटर का पहला चरण है, और मुख्य सड़कें व सुविधाएं बन चुकी हैं। यह SIR के अंदर एक तैयार ज़ोन है, भरा हुआ शहर नहीं। सीमा सरल की गई योजना रेखा है।"
+      },
+      "line": {
+        "en": "22.54 square kilometres in TP 2A and TP 4A. DICDL says trunk roads and utilities are in place. Not a finished city.",
+        "hi": "TP 2A और TP 4A में 22.54 वर्ग किलोमीटर। DICDL के मुताबिक मुख्य सड़कें और सुविधाएं बन चुकी हैं। यह भरा हुआ शहर नहीं है।"
+      },
+      "caution": {
+        "en": "Trunk infrastructure is in place. Not a finished city.",
+        "hi": "मुख्य सुविधाएं बनी हैं। यह भरा हुआ शहर नहीं है।"
+      },
+      "asOf": "2026-12-09",
+      "sourceUrl": "https://dholera.gujarat.gov.in/about_us",
+      "sourceTitle": "DICDL, About Dholera SIR",
+      "approximate": true,
+      "surfaces": ["atlas"],
+      "listOrder": 2,
+      "routeOrder": 2,
+      "center": [72.211612, 22.214133]
+    },
+    {
+      "id": "expressway",
+      "status": "open",
+      "name": { "en": "Ahmedabad-Dholera expressway", "hi": "अहमदाबाद-धोलेरा एक्सप्रेसवे" },
+      "diagram": { "en": "Expressway", "hi": "एक्सप्रेसवे" },
+      "note": {
+        "en": "The 109 km Ahmedabad-Dholera expressway (NE-08) was inaugurated on 31 March 2026. DICDL's Jan-Apr 2026 Spotlight calls it fully operational. You can drive it. Check the day's traffic before a site visit. The line on the map is a simplified centre of the planning corridor, so the exact carriageway may sit a little to one side.",
+        "hi": "109 किलोमीटर का अहमदाबाद-धोलेरा एक्सप्रेसवे (NE-08) 31 मार्च 2026 को शुरू हुआ। DICDL के जनवरी-अप्रैल 2026 स्पॉटलाइट में इसे पूरी तरह चालू बताया गया है। इस पर गाड़ी चल सकती है। साइट विज़िट से पहले उसी दिन का ट्रैफिक देख लें। नक्शे की रेखा योजना गलियारे का सरल केंद्र है, इसलिए असली सड़क थोड़ी इधर-उधर हो सकती है।"
+      },
+      "line": {
+        "en": "About 109 km. Inaugurated 31 March 2026. DICDL describes it as fully operational.",
+        "hi": "करीब 109 किलोमीटर। 31 मार्च 2026 को उद्घाटन। DICDL इसे चालू बताता है।"
+      },
+      "caution": null,
+      "asOf": "2026-12-09",
+      "sourceUrl": "https://dholera.gujarat.gov.in/web/document/download?field=news_letter_file&filename_field=Dholera+SPOTLIGHT+I+Vol+4+I+Jan-Apr%2726.pdf&id=4&model=news.letter",
+      "sourceTitle": "DICDL Spotlight, Jan-Apr 2026",
+      "approximate": true,
+      "surfaces": ["atlas", "dsirgyan"],
+      "listOrder": 3,
+      "routeOrder": 1,
+      "center": [72.281228, 22.477477]
+    },
+    {
+      "id": "airport",
+      "status": "target",
+      "name": { "en": "Dholera International Airport", "hi": "धोलेरा अंतरराष्ट्रीय एयरपोर्ट" },
+      "diagram": { "en": "Airport (not open)", "hi": "एयरपोर्ट (खुला नहीं)" },
+      "note": {
+        "en": "This is the airport site north of the Activation Area, near Navagam. A trial landing was reported on 4 June 2026. On 14 July 2026 the Press Information Bureau said work was about 80 percent done, and that the aim was to operationalise the airport in September or October 2026. That date has passed. Do not treat this as an open airport. The outline is the planning boundary, simplified.",
+        "hi": "यह एयरपोर्ट की जगह है, एक्टिवेशन एरिया के उत्तर में, नवागाम के पास। 4 जून 2026 को एक ट्रायल लैंडिंग की खबर है। 14 जुलाई 2026 को प्रेस सूचना ब्यूरो ने कहा कि काम करीब 80 प्रतिशत हुआ है, और सितंबर या अक्टूबर 2026 तक चालू करने का लक्ष्य है। वह तारीख निकल चुकी है। इसे खुला एयरपोर्ट न मानें। सीमा सरल की गई योजना रेखा है।"
+      },
+      "line": {
+        "en": "Trial landing reported. A July 2026 note aimed for September or October 2026. That date has passed. Not open.",
+        "hi": "ट्रायल लैंडिंग की खबर है। जुलाई 2026 के नोट में सितंबर या अक्टूबर 2026 का लक्ष्य था। वह तारीख निकल चुकी है। खुला नहीं है।"
+      },
+      "caution": {
+        "en": "Not open. This is a target, not a working airport.",
+        "hi": "खुला नहीं है। यह लक्ष्य है, चालू एयरपोर्ट नहीं।"
+      },
+      "asOf": "2026-12-09",
+      "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2284609",
+      "sourceTitle": "Press Information Bureau, 14 July 2026",
+      "approximate": true,
+      "surfaces": ["atlas", "dsirgyan"],
+      "listOrder": 4,
+      "routeOrder": 3,
+      "center": [72.311354, 22.34279]
+    },
+    {
+      "id": "tata-fab",
+      "status": "building",
+      "name": { "en": "Tata semiconductor fab", "hi": "टाटा सेमीकंडक्टर फैब" },
+      "diagram": { "en": "Tata fab", "hi": "टाटा फैब" },
+      "note": {
+        "en": "On 9 April 2026 the government notified a 66.166 hectare SEZ for Tata Semiconductor Manufacturing, at plot 255 and part of plot 238 in TP 2A. A report on 8 December 2026 says construction is still going and that a Japanese firm will support the fab. The plant is not making chips yet. The shapes on the map are those two planning plots (about 66.16 hectares together), so the edge is approximate.",
+        "hi": "9 अप्रैल 2026 को सरकार ने टाटा सेमीकंडक्टर मैन्युफैक्चरिंग के लिए 66.166 हेक्टेयर का SEZ अधिसूचित किया, TP 2A के प्लॉट 255 और प्लॉट 238 के हिस्से पर। 8 दिसंबर 2026 की रिपोर्ट कहती है कि निर्माण अभी चल रहा है, और एक जापानी फर्म फैब की सहायता करेगी। प्लांट अभी चिप्स नहीं बना रहा। नक्शे की आकृतियाँ वही दो योजना प्लॉट हैं (मिलकर करीब 66.16 हेक्टेयर), इसलिए किनारा अनुमानित है।"
+      },
+      "line": {
+        "en": "SEZ notified on 9 April 2026. Construction was still reported on 8 December 2026. Not producing chips yet.",
+        "hi": "SEZ 9 अप्रैल 2026 को अधिसूचित। 8 दिसंबर 2026 को भी निर्माण की खबर है। चिप्स का उत्पादन शुरू नहीं हुआ।"
+      },
+      "caution": {
+        "en": "Not built yet. Not making chips.",
+        "hi": "अभी बना नहीं है। चिप्स नहीं बन रहे।"
+      },
+      "asOf": "2026-12-09",
+      "sourceUrl": "https://www.tribuneindia.com/news/business/japanese-firm-htl-to-set-up-facility-to-support-tatas-dholera-chip-fab-ashwini-vaishnaw/",
+      "sourceTitle": "The Tribune, 8 December 2026",
+      "approximate": true,
+      "surfaces": ["atlas", "dsirgyan"],
+      "listOrder": 5,
+      "routeOrder": 4,
+      "center": [72.194508, 22.228318]
+    },
+    {
+      "id": "rail",
+      "status": "planned",
+      "name": { "en": "Sarkhej-Dholera semi-high-speed rail", "hi": "सरखेज-धोलेरा सेमी हाई-स्पीड रेल" },
+      "diagram": { "en": "Rail (planned)", "hi": "रेल (योजना)" },
+      "note": {
+        "en": "On 13 May 2026 the Union Cabinet approved a semi-high-speed line from Sarkhej (Ahmedabad) to Dholera, about 134 km, at about Rs 20,667 crore. Reports say it will run beside the expressway, in a narrow strip already kept along the road. The dashed line is drawn about 1.8 km to the side so you can see it apart from the expressway. It is a guide, not a surveyed track. It is not a running train. Completion was described as about four years from approval. The same reports say it will meet Ahmedabad Metro at Sabarmati, Gandhigram and Vastrapur. There is no separate Dholera metro line on this map.",
+        "hi": "13 मई 2026 को केंद्रीय कैबिनेट ने सरखेज (अहमदाबाद) से धोलेरा तक करीब 134 किलोमीटर की सेमी हाई-स्पीड रेल मंजूर की, करीब 20,667 करोड़ रुपये में। रिपोर्टों में कहा गया है कि यह एक्सप्रेसवे के साथ, सड़क के किनारे रखी पतली पट्टी में चलेगी। धराशायी रेखा सड़क से करीब 1.8 किलोमीटर हटकर खींची गई है, ताकि दोनों अलग दिखें। यह सर्वे की हुई पटरी नहीं है। ट्रेन नहीं चल रही। मंजूरी के समय पूरा होने में करीब चार साल बताए गए थे। इन्हीं रिपोर्टों में अहमदाबाद मेट्रो से साबरमती, गांधीग्राम और वस्त्रापुर पर जुड़ने की बात है। धोलेरा के अंदर कोई अलग मेट्रो लाइन इस नक्शे पर नहीं है।"
+      },
+      "line": {
+        "en": "Approved in May 2026. Not a running train. The dashed line is a guide beside the expressway, not a survey.",
+        "hi": "मई 2026 में मंजूर। ट्रेन नहीं चल रही। धराशायी रेखा एक्सप्रेसवे के पास की गाइड है, सर्वे नहीं।"
+      },
+      "caution": {
+        "en": "Not built yet. The line is only a guide.",
+        "hi": "अभी बनी नहीं है। रेखा सिर्फ गाइड है।"
+      },
+      "asOf": "2026-12-09",
+      "sourceUrl": "https://indianexpress.com/article/business/cabinet-okays-134-km-semi-high-speed-rail-line-between-ahmedabad-dholera-10687824/",
+      "sourceTitle": "The Indian Express, 13 May 2026",
+      "approximate": true,
+      "surfaces": ["atlas"],
+      "listOrder": 6,
+      "routeOrder": 5,
+      "center": [72.265397, 22.484103]
+    },
+    {
+      "id": "bhimnath",
+      "status": "planned",
+      "name": { "en": "Bhimnath station (freight line)", "hi": "भीमनाथ स्टेशन (फ्रेट लाइन)" },
+      "diagram": { "en": "Bhimnath", "hi": "भीमनाथ" },
+      "note": {
+        "en": "An NICDC status report records that the NICDIT board approved a Bhimnath-Dholera rail line on 21 September 2021. That report still describes the expressway as under implementation, so do not read it as a current progress note. The dot is Bhimnath railway station on OpenStreetMap. The track to Dholera is not drawn: a simple public centre line was not included here. Do not assume the line is running.",
+        "hi": "NICDC की एक स्थिति रिपोर्ट में दर्ज है कि NICDIT बोर्ड ने 21 सितंबर 2021 को भीमनाथ-धोलेरा रेल लाइन मंजूर की थी। उसी रिपोर्ट में एक्सप्रेसवे को अभी बनता हुआ बताया गया है, इसलिए इसे आज की प्रगति न मानें। बिंदु ओपनस्ट्रीटमैप पर भीमनाथ रेलवे स्टेशन है। धोलेरा तक की पटरी यहाँ नहीं खींची गई, क्योंकि सरल सार्वजनिक सेंटरलाइन यहाँ शामिल नहीं है। यह न मानें कि लाइन चल रही है।"
+      },
+      "line": {
+        "en": "Approved on 21 September 2021. The track is not drawn. Not confirmed as running.",
+        "hi": "21 सितंबर 2021 को मंजूर। पटरी नहीं खींची गई। चालू होने की पुष्टि नहीं।"
+      },
+      "caution": {
+        "en": "Line not drawn. Not confirmed as running.",
+        "hi": "लाइन नहीं खींची गई। चालू होने की पुष्टि नहीं।"
+      },
+      "asOf": "2026-12-09",
+      "sourceUrl": "https://api.nicdc.in/upload/image/dmu-Report.pdf",
+      "sourceTitle": "NICDC industrial corridor status report",
+      "approximate": true,
+      "surfaces": ["atlas"],
+      "listOrder": 7,
+      "routeOrder": null,
+      "center": [71.922077, 22.239498]
+    },
+    {
+      "id": "bhavnagar-port",
+      "status": "open",
+      "name": { "en": "Bhavnagar port", "hi": "भावनगर बंदरगाह" },
+      "diagram": { "en": "Bhavnagar port", "hi": "भावनगर बंदरगाह" },
+      "note": {
+        "en": "Gujarat Maritime Board's port-dues schedule from 1 May 2025 lists Bhavnagar as a port under the Port Officer, Bhavnagar. The dot is the port area named on OpenStreetMap, not a berth survey. It sits south of the SIR. It is a separate place from the Dholera projects above.",
+        "hi": "गुजरात मैरीटाइम बोर्ड की 1 मई 2025 की पोर्ट ड्यू सूची में भावनगर एक बंदरगाह है, पोर्ट ऑफिसर भावनगर के अंतर्गत। बिंदु ओपनस्ट्रीटमैप पर बंदरगाह क्षेत्र है, बर्थ का सर्वे नहीं। यह SIR के दक्षिण में है। यह ऊपर की धोलेरा परियोजनाओं से अलग जगह है।"
+      },
+      "line": {
+        "en": "Listed by Gujarat Maritime Board. The dot is the port area, not a berth survey.",
+        "hi": "गुजरात मैरीटाइम बोर्ड की सूची में है। बिंदु बंदरगाह क्षेत्र है, बर्थ सर्वे नहीं।"
+      },
+      "caution": null,
+      "asOf": "2026-12-09",
+      "sourceUrl": "https://gmbports.org/assets/downloads/SoPC_as_on_01052025.pdf",
+      "sourceTitle": "Gujarat Maritime Board, port dues from 1 May 2025",
+      "approximate": true,
+      "surfaces": ["atlas"],
+      "listOrder": 8,
+      "routeOrder": null,
+      "center": [72.229113, 21.75831]
+    }
+  ]
+}

@@ -3,6 +3,8 @@
 Canonical market/location facts for Ethique + future sites.
 **Use for accuracy. Rewrite in each brand's voice. Never paste competitor page copy.**
 
+Place statuses for Atlas and DSIRGYAN are not copied into this file. They live in `corridor-places.json` next to this note, with a source URL and an as-of date. Change a status there, not in a component.
+
 Sources (facts only): public Dholera SIR / DICDL context; Url Mappings WIP; cross-checked location points from public listings (e.g. structure refs — not to be cloned).
 
 ## What it is

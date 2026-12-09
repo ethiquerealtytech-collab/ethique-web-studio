@@ -88,17 +88,25 @@
     font-weight: 600;
     white-space: nowrap;
   }
-  .tag-planned {
+  .tag-open,
+  .tag-plot-available {
+    background: var(--color-tidal);
+    color: var(--color-paper);
+  }
+  .tag-planned,
+  .tag-target {
     border: 1px solid var(--color-ink);
     color: var(--color-ink);
   }
-  .tag-building {
+  .tag-building,
+  .tag-plot-booked {
     background: var(--color-accent);
     color: var(--color-ink);
   }
-  .tag-verify {
-    background: rgb(31 78 99 / 0.1);
-    color: var(--color-tidal);
+  .tag-reported,
+  .tag-plot-sold {
+    background: rgb(91 103 112 / 0.16);
+    color: var(--color-ink);
   }
 
   .route {
@@ -120,7 +128,13 @@
     border: 2px solid var(--color-tidal);
     background: var(--color-tidal);
   }
-  .route-dot-planned {
+  .route-dot-open {
+    background: var(--color-tidal);
+    border-color: var(--color-tidal);
+  }
+  .route-dot-planned,
+  .route-dot-target,
+  .route-dot-reported {
     background: var(--color-paper);
     border-color: var(--color-ink);
   }

@@ -1,2 +1,4 @@
 .vercel
 .env*
+# copied from maplibre-gl on predev / prebuild (see scripts/copy-map-worker.mjs)
+public/maplibre-gl-worker.mjs
