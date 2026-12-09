@@ -85,7 +85,7 @@ body {
 }
 
 .header-logo-on-dark {
-  opacity: calc(1 - var(--header-mix));
+  opacity: 0;
 }
 
 .header-logo-on-light {
@@ -146,6 +146,10 @@ body {
 
 .hero-cta-ready:hover {
   transform: translateY(-2px);
+}
+
+.hero-cta-ready:active {
+  transform: translateY(1px);
 }
 
 .hero-cta-ready:hover .hero-cta-arrow {

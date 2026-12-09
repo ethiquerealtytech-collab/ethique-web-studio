@@ -262,8 +262,8 @@ export function HeroBackdrop() {
           </div>
         </div>
       ))}
-      <div className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(115deg,rgba(11,35,25,0.72)_0%,rgba(15,51,38,0.42)_42%,rgba(15,51,38,0.2)_72%,rgba(107,74,47,0.22)_100%)]" />
-      <div className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(to_top,rgba(11,35,25,0.55)_0%,transparent_44%)]" />
+      <div className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(115deg,rgba(11,35,25,0.5)_0%,rgba(15,51,38,0.22)_48%,rgba(15,51,38,0.08)_100%)]" />
+      <div className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(to_top,rgba(11,35,25,0.72)_0%,rgba(11,35,25,0.28)_38%,transparent_62%)]" />
     </div>
   );
 }

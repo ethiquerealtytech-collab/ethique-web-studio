@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { getHomeCopy } from "@/data/homeCopy";
 import type { Locale } from "@/lib/locale";
 
@@ -90,8 +89,6 @@ export function SiteHeader({ locale = "en" }: Props) {
   const [open, setOpen] = useState(false);
   const lastY = useRef(0);
   const t = getHomeCopy(locale);
-  const tone = solid ? "solid" : "hero";
-
   useEffect(() => {
     const el = headerRef.current;
     if (!el) return;
@@ -168,10 +165,8 @@ export function SiteHeader({ locale = "en" }: Props) {
           }`}
         >
           <NavItems items={t.nav} solid={solid} />
-          <LocaleSwitcher locale={locale} tone={tone} compact />
         </nav>
         <div className="flex items-center gap-3 xl:hidden">
-          <LocaleSwitcher locale={locale} tone={tone} compact />
           <button
             type="button"
             aria-expanded={open}
