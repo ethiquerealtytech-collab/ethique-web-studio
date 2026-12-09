@@ -32,6 +32,8 @@ export type HomeCopy = {
   placesTitle: string;
   placesLead: string;
   readNote: string;
+  placeNext: string;
+  placePrev: string;
   groundMark: string;
   groundTitle: string;
   groundLead: string;
@@ -180,6 +182,8 @@ const en: HomeCopy = {
   placesLead:
     "Dholera's development is meant to outpace older manufacturing cities such as Shanghai and Dubai. Diamond Circle ties the major junctions. Tap a place to see what is live and what is still on the plan.",
   readNote: "Read note",
+  placeNext: "Next",
+  placePrev: "Previous",
   groundMark: "The ground",
   groundTitle: "A greenfield city still building its spine.",
   groundLead:
@@ -400,6 +404,8 @@ const hi: HomeCopy = {
   placesLead:
     "धोलेरा का विकास शंघाई और दुबई जैसे पुराने मैन्युफैक्चरिंग शहरों से आगे निकलने के लिए है। डायमंड सर्कल बड़े जंक्शन जोड़ता है। जगह पर टैप करें, देखें क्या लाइव है और क्या अभी प्लान पर है।",
   readNote: "नोट पढ़ें",
+  placeNext: "आगे",
+  placePrev: "पीछे",
   groundMark: "ज़मीन",
   groundTitle: "ग्रीनफील्ड शहर. स्पाइन अभी बन रही है।",
   groundLead:
@@ -599,6 +605,8 @@ const gu: HomeCopy = {
   placesLead:
     "ધોલેરાનો વિકાસ શાંઘાઈ અને દુબઈ જેવા જૂના મેન્યુફેક્ચરિંગ શહેરોથી આગળ નીકળવા માટે છે. ડાયમંડ સર્કલ મોટા જંક્શન જોડે છે. જગ્યા પર ટૅપ કરો, જુઓ શું લાઇવ છે અને શું હજુ પ્લાન પર છે.",
   readNote: "નોંધ વાંચો",
+  placeNext: "આગળ",
+  placePrev: "પાછળ",
   groundMark: "જમીન",
   groundTitle: "ગ્રીનફીલ્ડ શહેર. સ્પાઇન હજુ બની રહી છે.",
   groundLead:
@@ -816,6 +824,8 @@ const mr: HomeCopy = {
   placesLead:
     "धोलेराचा विकास शांघाय आणि दुबईसारख्या जुन्या मॅन्युफॅक्चरिंग शहरांपेक्षा पुढे जाण्यासाठी आहे. डायमंड सर्कल मोठे जंक्शन जोडतो. जागेवर टॅप करा, पाहा काय लाइव्ह आहे आणि काय अजून प्लॅनवर आहे.",
   readNote: "नोंद वाचा",
+  placeNext: "पुढे",
+  placePrev: "मागे",
   groundMark: "जमीन",
   groundTitle: "ग्रीनफिल्ड शहर. स्पाइन अजून तयार होत आहे.",
   groundLead:

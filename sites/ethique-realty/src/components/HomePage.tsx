@@ -5,7 +5,7 @@ import { FaqSection } from "@/components/FaqSection";
 import { HeroBrand } from "@/components/HeroBrand";
 import { HeroBackdrop } from "@/components/HeroBackdrop";
 import { JsonLd } from "@/components/JsonLd";
-import { PlaceFilmstrip } from "@/components/PlaceFilmstrip";
+import { PlaceDeck } from "@/components/PlaceDeck";
 import { Reveal } from "@/components/Reveal";
 import { WorkSteps } from "@/components/WorkSteps";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -72,7 +72,9 @@ export function HomePage({ locale }: Props) {
                 </aside>
               </Reveal>
             </div>
-            <WorkSteps items={t.works} />
+            <WorkSteps
+              items={[{ title: "Ethique Realty", copy: t.aboutAside }, ...t.works]}
+            />
           </div>
         </section>
 
@@ -116,40 +118,22 @@ export function HomePage({ locale }: Props) {
               <p className="mt-5 max-w-2xl text-cream/70">{t.placesLead}</p>
             </Reveal>
           </div>
-          <PlaceFilmstrip>
-            {placeSlides.map((place) => {
+          <PlaceDeck
+            label={t.placesTitle}
+            readNote={t.readNote}
+            nextLabel={t.placeNext}
+            prevLabel={t.placePrev}
+            slides={placeSlides.map((place) => {
               const p = placeCopy(place, locale);
-              return (
-                <Link
-                  key={place.slug}
-                  href={`/stories/${place.slug}`}
-                  className="filmstrip-card group relative min-h-[280px] overflow-hidden md:min-h-[320px]"
-                >
-                  {place.image ? (
-                    <Image
-                      src={place.image}
-                      alt={p.alt}
-                      fill
-                      sizes="320px"
-                      className="object-cover transition duration-700 group-hover:scale-105"
-                    />
-                  ) : null}
-                  <div className="absolute inset-0 bg-gradient-to-t from-forest/95 via-forest/30 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 p-5">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-cognac-soft">
-                      {p.cue}
-                    </p>
-                    <p className="mt-1 font-display text-2xl leading-snug">
-                      {p.title}
-                    </p>
-                    <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.16em] text-cream/0 transition group-hover:text-cognac-soft">
-                      {t.readNote}
-                    </p>
-                  </div>
-                </Link>
-              );
+              return {
+                slug: place.slug,
+                title: p.title,
+                cue: p.cue,
+                alt: p.alt,
+                image: place.image,
+              };
             })}
-          </PlaceFilmstrip>
+          />
         </section>
 
         <div className="section-rule" aria-hidden />
