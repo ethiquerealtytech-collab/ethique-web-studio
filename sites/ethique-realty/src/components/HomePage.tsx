@@ -113,7 +113,7 @@ export function HomePage({ locale }: Props) {
           </div>
         </section>
 
-        <section id="places" className="bg-forest px-5 py-20 text-cream md:px-8 md:py-28">
+        <section id="places" className="bg-forest px-5 pb-12 pt-20 text-cream md:px-8 md:pb-16 md:pt-28">
           <div className="mx-auto max-w-6xl">
             <Reveal variant="soft-blur">
               <p className="chapter-mark !text-cognac-soft">
@@ -125,7 +125,8 @@ export function HomePage({ locale }: Props) {
               <p className="mt-5 max-w-2xl text-cream/70">{t.placesLead}</p>
             </Reveal>
           </div>
-          <PlaceDeck
+        </section>
+        <PlaceDeck
             label={t.placesTitle}
             readNote={t.readNote}
             nextLabel={t.placeNext}
@@ -141,7 +142,6 @@ export function HomePage({ locale }: Props) {
               };
             })}
           />
-        </section>
 
         <div className="section-rule" aria-hidden />
         <section id="sir" className="section-warm px-5 py-20 md:px-8 md:py-28">

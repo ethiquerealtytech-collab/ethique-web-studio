@@ -64,8 +64,8 @@ export function PlaceDeck({
   const countLabel = `${String(index + 1).padStart(2, "0")} / ${String(count).padStart(2, "0")}`;
 
   return (
-    <div
-      className="place-deck relative mx-auto mt-12 min-h-[560px] max-w-6xl overflow-hidden md:min-h-[640px]"
+    <section
+      className="place-deck relative min-h-[82vh] w-full overflow-hidden md:min-h-[92vh]"
       role="region"
       aria-roledescription="carousel"
       aria-label={label}
@@ -97,7 +97,7 @@ export function PlaceDeck({
           aria-hidden
           className="absolute inset-0 bg-[linear-gradient(to_top,rgba(11,35,25,0.88)_0%,rgba(11,35,25,0.42)_46%,rgba(11,35,25,0.12)_100%)]"
         />
-        <div className="relative z-10 flex h-full min-h-[560px] flex-col justify-end px-6 py-10 md:min-h-[640px] md:px-12 md:py-14">
+        <div className="relative z-10 mx-auto flex h-full min-h-[82vh] w-full max-w-6xl flex-col justify-end px-6 py-10 md:min-h-[92vh] md:px-12 md:py-14">
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-cognac-soft">
             {countLabel}
           </p>
@@ -120,6 +120,6 @@ export function PlaceDeck({
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
