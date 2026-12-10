@@ -12,11 +12,11 @@ export function FaqSection({ locale = "en" }: Props) {
   const items = getFaq(locale);
 
   return (
-    <section id="faq" className="bg-beige px-5 py-20 md:px-8 md:py-28">
-      <div className="mx-auto max-w-3xl">
+    <section id="faq" className="section bg-beige">
+      <div className="section-wrap-narrow">
         <Reveal variant="rise">
           <p className="chapter-mark">{t.faqMark}</p>
-          <h2 className="mt-5 font-display text-4xl text-forest md:text-5xl">
+          <h2 className="section-title text-forest">
             {t.faqTitle}
           </h2>
           <p className="mt-4 text-base leading-relaxed text-forest/70">
@@ -30,7 +30,7 @@ export function FaqSection({ locale = "en" }: Props) {
               key={item.question}
               className="group border border-forest/10 bg-cream px-5 py-4 open:border-cognac/30"
             >
-              <summary className="cursor-pointer list-none font-display text-xl text-forest marker:content-none [&::-webkit-details-marker]:hidden">
+              <summary className="min-h-11 cursor-pointer list-none font-display text-xl text-forest marker:content-none motion-reduce:transition-none [&::-webkit-details-marker]:hidden">
                 <span className="flex items-start justify-between gap-4">
                   <span>{item.question}</span>
                   <span

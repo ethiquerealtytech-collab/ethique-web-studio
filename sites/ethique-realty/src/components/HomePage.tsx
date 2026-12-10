@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { EnquireForm } from "@/components/EnquireForm";
 import { FaqSection } from "@/components/FaqSection";
 import { HeroBrand } from "@/components/HeroBrand";
@@ -37,18 +36,18 @@ export function HomePage({ locale }: Props) {
 
       <main id="main" lang={meta.bcp47}>
         <section className="grain relative min-h-[100svh] overflow-hidden bg-forest text-cream">
-          <HeroBackdrop />
+          <HeroBackdrop pauseLabel={t.pauseFilm} playLabel={t.playFilm} />
           <HeroBrand locale={locale} />
         </section>
 
         <TrustStrip locale={locale} />
         <div className="section-rule" aria-hidden />
 
-        <section id="about" className="bg-cream px-5 py-20 md:px-8 md:py-28">
-          <div className="mx-auto max-w-6xl">
+        <section id="about" className="section bg-cream">
+          <div className="section-wrap">
             <Reveal variant="soft-blur">
               <p className="chapter-mark">{t.aboutMark}</p>
-              <h2 className="mt-5 max-w-3xl font-display text-4xl leading-[1.1] text-forest md:text-6xl">
+              <h2 className="section-title max-w-3xl text-forest">
                 {t.aboutTitle}
               </h2>
             </Reveal>
@@ -63,10 +62,16 @@ export function HomePage({ locale }: Props) {
               </Reveal>
               <Reveal delayMs={140} variant="slide-end">
                 <aside id="policies" className="corner-frame bg-beige">
-                  <p className="font-display text-3xl leading-snug text-cognac md:text-4xl">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-forest/45">
+                    {t.policiesLabel}
+                  </p>
+                  <p className="mt-4 font-display text-3xl leading-snug text-cognac md:text-4xl">
                     {t.aboutAside}
                   </p>
-                  <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-forest/45">
+                  <p className="mt-4 text-sm leading-relaxed text-forest/75">
+                    {t.policiesBody}
+                  </p>
+                  <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.16em] text-forest/45">
                     {t.aboutAsideSub}
                   </p>
                 </aside>
@@ -76,6 +81,8 @@ export function HomePage({ locale }: Props) {
         </section>
 
         <WorkSteps
+          pauseLabel={t.pause}
+          playLabel={t.play}
           items={[
             { title: "Ethique Realty", copy: t.aboutAside, logo: "/logo-dark.png" },
             ...t.works.map((item, index) => ({
@@ -85,19 +92,19 @@ export function HomePage({ locale }: Props) {
           ]}
         />
 
-        <section id="industries" className="section-warm px-5 py-20 md:px-8 md:py-28">
-          <div className="mx-auto max-w-6xl">
+        <section id="industries" className="section section-warm">
+          <div className="section-wrap">
             <Reveal variant="rise">
               <p className="chapter-mark">{t.industriesMark}</p>
-              <h2 className="mt-5 max-w-3xl font-display text-4xl leading-tight text-forest md:text-5xl">
+              <h2 className="section-title max-w-3xl text-forest">
                 {t.industriesTitle}
               </h2>
               <p className="mt-5 max-w-2xl text-forest/70">{t.industriesLead}</p>
             </Reveal>
             <div className="mt-10 grid gap-4 sm:grid-cols-2">
               {t.industryHighlights.map((item) => (
-                <div key={item.value} className="corner-frame bg-beige">
-                  <p className="font-display text-3xl text-cognac md:text-4xl">{item.value}</p>
+                <div key={item.value} className="border border-cognac/25 bg-cream/70 px-6 py-7">
+                  <p className="font-display text-3xl leading-tight text-cognac md:text-4xl">{item.value}</p>
                   <p className="mt-3 text-sm text-forest/70">{item.label}</p>
                 </div>
               ))}
@@ -113,18 +120,19 @@ export function HomePage({ locale }: Props) {
           </div>
         </section>
 
-        <section id="places" className="bg-forest px-5 py-20 text-cream md:px-8 md:py-28">
-          <div className="mx-auto max-w-6xl">
+        <section id="places" className="section bg-forest text-cream">
+          <div className="section-wrap">
             <Reveal variant="soft-blur">
               <p className="chapter-mark !text-cognac-soft">
                 <span className="text-cognac-soft">{t.placesMark}</span>
               </p>
-              <h2 className="mt-5 max-w-3xl font-display text-4xl leading-tight md:text-5xl">
+              <h2 className="section-title max-w-3xl">
                 {t.placesTitle}
               </h2>
               <p className="mt-5 max-w-2xl text-cream/70">{t.placesLead}</p>
             </Reveal>
           </div>
+          <div className="section-wrap mt-12">
           <PlaceDeck
             label={t.placesTitle}
             readNote={t.readNote}
@@ -141,14 +149,15 @@ export function HomePage({ locale }: Props) {
               };
             })}
           />
+          </div>
         </section>
 
         <div className="section-rule" aria-hidden />
-        <section id="sir" className="section-warm px-5 py-20 md:px-8 md:py-28">
-          <div className="mx-auto max-w-6xl">
+        <section id="sir" className="section section-warm">
+          <div className="section-wrap">
             <Reveal variant="rise">
               <p className="chapter-mark">{t.groundMark}</p>
-              <h2 className="mt-5 max-w-2xl font-display text-4xl leading-tight text-forest md:text-5xl">
+              <h2 className="section-title max-w-2xl text-forest">
                 {t.groundTitle}
               </h2>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-forest/70">
@@ -195,7 +204,7 @@ export function HomePage({ locale }: Props) {
 
         <section
           id="cargo"
-          className="relative overflow-hidden bg-ink px-5 py-24 text-cream md:px-8 md:py-32"
+          className="section relative overflow-hidden bg-ink text-cream"
         >
           <div aria-hidden className="absolute inset-0">
             <Image
@@ -203,17 +212,17 @@ export function HomePage({ locale }: Props) {
               alt={t.cargoAlt}
               fill
               sizes="100vw"
-              className="hero-kenburns object-cover object-center opacity-35"
+              className="media-ground hero-kenburns object-cover object-center opacity-35"
             />
           </div>
           <div
             aria-hidden
             className="absolute inset-0 bg-[linear-gradient(120deg,rgba(11,35,25,0.92)_0%,rgba(107,74,47,0.35)_55%,rgba(11,35,25,0.7)_100%)]"
           />
-          <div className="relative z-10 mx-auto max-w-6xl">
+          <div className="section-wrap relative z-10">
             <Reveal variant="soft-blur">
               <p className="chapter-mark !text-cognac-soft">{t.cargoMark}</p>
-              <h2 className="mt-5 max-w-4xl font-display text-4xl leading-[1.05] md:text-6xl">
+              <h2 className="section-title section-title-lg max-w-4xl">
                 {t.cargoTitle}
               </h2>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-cream/80">
@@ -239,11 +248,11 @@ export function HomePage({ locale }: Props) {
           </div>
         </section>
 
-        <section id="logistics" className="bg-cream px-5 py-20 md:px-8 md:py-28">
-          <div className="mx-auto max-w-3xl">
+        <section id="logistics" className="section bg-cream">
+          <div className="section-wrap-narrow">
             <Reveal variant="rise">
               <p className="chapter-mark">{t.logisticsMark}</p>
-              <h2 className="mt-5 font-display text-4xl leading-tight text-forest md:text-5xl">
+              <h2 className="section-title text-forest">
                 {t.logisticsTitle}
               </h2>
               <p className="mt-5 text-base leading-relaxed text-forest/70">
@@ -259,12 +268,12 @@ export function HomePage({ locale }: Props) {
         <div className="section-rule" aria-hidden />
         <section
           id="services"
-          className="bg-forest px-5 py-20 text-cream md:px-8 md:py-28"
+          className="section bg-forest text-cream"
         >
-          <div className="mx-auto max-w-6xl">
+          <div className="section-wrap">
             <Reveal variant="rise">
               <p className="chapter-mark !text-cream/80">{t.ethiqueMark}</p>
-              <h2 className="mt-5 max-w-2xl font-display text-4xl leading-tight md:text-5xl">
+              <h2 className="section-title max-w-2xl">
                 {t.ethiqueTitle}
               </h2>
             </Reveal>
@@ -286,11 +295,11 @@ export function HomePage({ locale }: Props) {
           </div>
         </section>
 
-        <section id="projects" className="bg-beige px-5 py-20 md:px-8 md:py-28">
-          <div className="mx-auto max-w-6xl">
+        <section id="projects" className="section bg-beige">
+          <div className="section-wrap">
             <Reveal variant="soft-blur">
               <p className="chapter-mark">{t.acquireMark}</p>
-              <h2 className="mt-5 font-display text-4xl text-forest md:text-5xl">
+              <h2 className="section-title text-forest">
                 {t.acquireTitle}
               </h2>
             </Reveal>
@@ -314,11 +323,11 @@ export function HomePage({ locale }: Props) {
         </section>
 
         <div className="section-rule" aria-hidden />
-        <section id="path" className="bg-cream px-5 py-20 md:px-8 md:py-28">
-          <div className="mx-auto max-w-3xl">
+        <section id="path" className="section bg-cream">
+          <div className="section-wrap-narrow">
             <Reveal variant="rise">
               <p className="chapter-mark">{t.pathMark}</p>
-              <h2 className="mt-5 font-display text-4xl text-forest md:text-5xl">
+              <h2 className="section-title text-forest">
                 {t.pathTitle}
               </h2>
             </Reveal>
@@ -352,18 +361,18 @@ export function HomePage({ locale }: Props) {
 
         <section
           id="enquire"
-          className="bg-forest px-5 py-20 text-cream md:px-8 md:py-28"
+          className="section bg-forest text-cream"
         >
-          <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-2 md:gap-16">
+          <div className="section-wrap grid gap-12 md:grid-cols-2 md:gap-16">
             <Reveal variant="rise">
               <p className="chapter-mark !text-cognac-soft">{t.enquireMark}</p>
-              <h2 className="mt-5 font-display text-4xl leading-tight md:text-5xl">
+              <h2 className="section-title">
                 {t.enquireTitle}
               </h2>
               <p className="mt-5 max-w-md text-cream/70">{t.enquireLead}</p>
               <div className="mt-10 space-y-3 font-mono text-sm tracking-wide text-cream/85">
                 <p>
-                  <a className="hover:text-cognac-soft" href="tel:+918595111222">
+                  <a className="inline-flex min-h-11 items-center hover:text-cognac-soft" href="tel:+918595111222">
                     +91 85951 11222
                   </a>
                 </p>

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
+import { MobileActionBar } from "@/components/MobileActionBar";
 import { SkipToContent } from "@/components/SkipToContent";
 import { getStory, stories } from "@/data/stories";
 import { placeSlides } from "@/data/places";
@@ -95,17 +96,25 @@ export default async function StoryPage({
               priority
             />
           </Link>
-          <Link
-            href="/#places"
-            className="font-mono text-[11px] uppercase tracking-[0.16em] text-cream/70 hover:text-cognac-soft"
-          >
-            All places
-          </Link>
+          <div className="flex items-center gap-4">
+            <a
+              href={`tel:${siteConfig.phoneE164}`}
+              className="inline-flex min-h-11 items-center font-mono text-[11px] uppercase tracking-[0.14em] text-cognac-soft hover:text-cream"
+            >
+              Call
+            </a>
+            <Link
+              href="/#places"
+              className="inline-flex min-h-11 items-center font-mono text-[11px] uppercase tracking-[0.16em] text-cream/70 hover:text-cognac-soft"
+            >
+              All places
+            </Link>
+          </div>
         </div>
       </header>
 
       <article id="main" className="bg-cream text-ink">
-        <div className="relative h-[42vh] min-h-[260px] w-full overflow-hidden bg-forest md:h-[48vh]">
+        <div className="media-ground relative h-[42vh] min-h-[260px] w-full overflow-hidden md:h-[48vh]">
           <Image
             src={story.image}
             alt={`${story.title} in the Dholera corridor`}
@@ -150,7 +159,7 @@ export default async function StoryPage({
                 Enquire
               </Link>
               <a
-                href="https://wa.me/918595111222"
+                href={siteConfig.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="border border-forest/30 px-6 py-3.5 text-sm font-semibold tracking-[0.08em] text-forest uppercase transition hover:border-cognac hover:text-cognac"
@@ -181,6 +190,7 @@ export default async function StoryPage({
           ) : null}
         </div>
       </article>
+      <MobileActionBar call="Call" whatsapp="WhatsApp" />
     </>
   );
 }

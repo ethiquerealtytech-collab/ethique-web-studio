@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { heroMediaSlides } from "@/data/heroMedia";
@@ -18,9 +18,44 @@ const KEN_BURNS = [
   { from: { scale: 1.14, xPercent: -1.5, yPercent: -1 }, to: { scale: 1.08, xPercent: 1.5, yPercent: 2 } },
 ] as const;
 
+type Props = {
+  pauseLabel: string;
+  playLabel: string;
+};
+
 /** Full-bleed hero: the Dholera ground film, muted, looping when it is the only slide. */
-export function HeroBackdrop() {
+export function HeroBackdrop({ pauseLabel, playLabel }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
+  const [paused, setPaused] = useState<boolean | null>(null);
+  const reduced = useSyncExternalStore(
+    (onChange) => {
+      const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+      media.addEventListener("change", onChange);
+      return () => media.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    () => false,
+  );
+  const filmPaused = paused === null ? reduced : paused;
+
+  const toggleFilm = () => {
+    const root = rootRef.current;
+    const video = root?.querySelector("video");
+    if (!video) return;
+    if (video.paused) {
+      const play = video.play();
+      setPaused(false);
+      if (play && typeof play.catch === "function") {
+        play.catch(() => setPaused(true));
+      }
+      return;
+    }
+    video.pause();
+    root?.querySelectorAll("[data-hero-media]").forEach((el) => {
+      gsap.killTweensOf(el);
+    });
+    setPaused(true);
+  };
 
   useGSAP(
     () => {
@@ -227,6 +262,7 @@ export function HeroBackdrop() {
   );
 
   return (
+    <div className="absolute inset-0">
     <div ref={rootRef} className="absolute inset-0" aria-hidden>
       {heroMediaSlides.map((slide, i) => (
         <div
@@ -237,7 +273,7 @@ export function HeroBackdrop() {
         >
           <div
             data-hero-media
-            className="absolute inset-[-6%] will-change-transform"
+            className="absolute inset-[-6%]"
           >
             {slide.type === "image" ? (
               <Image
@@ -256,15 +292,25 @@ export function HeroBackdrop() {
                 muted
                 playsInline
                 loop={heroMediaSlides.length === 1}
-                preload={i === 0 ? "auto" : "metadata"}
+                preload="metadata"
                 tabIndex={-1}
               />
             )}
           </div>
         </div>
       ))}
+      <div className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(to_bottom,rgba(11,35,25,0.5)_0%,transparent_24%)]" />
       <div className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(115deg,rgba(11,35,25,0.5)_0%,rgba(15,51,38,0.22)_48%,rgba(15,51,38,0.08)_100%)]" />
-      <div className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(to_top,rgba(11,35,25,0.72)_0%,rgba(11,35,25,0.28)_38%,transparent_62%)]" />
+      <div className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(to_top,rgba(11,35,25,0.86)_0%,rgba(11,35,25,0.55)_34%,rgba(11,35,25,0.16)_62%,transparent_78%)]" />
+    </div>
+    <button
+      type="button"
+      className="hero-film-btn"
+      aria-pressed={filmPaused}
+      onClick={toggleFilm}
+    >
+      {filmPaused ? playLabel : pauseLabel}
+    </button>
     </div>
   );
 }

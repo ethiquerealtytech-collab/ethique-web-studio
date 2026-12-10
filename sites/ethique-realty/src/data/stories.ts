@@ -50,10 +50,10 @@ Finally, remember that Ethique Realty is a land advisory practice, not a brochur
     slug: "ahmedabad-dholera-expressway",
     title: "Ahmedabad-Dholera Expressway",
     image: "/place-expressway.jpg",
-    excerpt: 'The road spine that shortens the mental and physical distance between Ahmedabad and Dholera SIR.',
+    excerpt: 'The expressway that shortens the distance between Ahmedabad and Dholera SIR.',
     body: `Ahmedabad-Dholera Expressway is one of the places people ask about when they try to understand Dholera without marketing noise. This note keeps the language simple. It explains what the place is, why it shows up in site visits, and how Ethique Realty talks about it when a buyer wants clarity before commitment.
 
-The road spine that shortens the mental and physical distance between Ahmedabad and Dholera SIR. The point of writing it this way is not to push a plot. The point is to help you see infrastructure as a living backdrop - roads, ports, plans, civic buildings, and industry - so location choices feel grounded.
+The expressway that shortens the distance between Ahmedabad and Dholera SIR. The point of writing it this way is not to push a plot. The point is to help you see infrastructure as a living backdrop - roads, ports, plans, civic buildings, and industry - so location choices feel grounded.
 
 Dholera Special Investment Region sits in Gujarat as a large greenfield city idea. Public materials describe a planned scale of about nine hundred and twenty square kilometres, with town planning schemes covering a large share of that area. An activation zone is where early industrial and residential uses are meant to land first. When Ethique walks land with you, we keep returning to this frame: what is planned, what is visible on ground today, and what still needs verification.
 

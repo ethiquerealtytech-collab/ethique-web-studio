@@ -1,55 +1,21 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { siteConfig } from "@/lib/site";
 
 type Props = {
   label?: string;
 };
 
+/** Desktop only. Phones use the bottom Call / WhatsApp bar, which does not hide on scroll. */
 export function WhatsAppFab({ label = "WhatsApp" }: Props) {
-  const [hidden, setHidden] = useState(false);
-  const lastY = useRef(0);
-
-  useEffect(() => {
-    lastY.current = window.scrollY;
-
-    const onScroll = () => {
-      const y = window.scrollY;
-      const delta = y - lastY.current;
-
-      if (y < 48) {
-        setHidden(false);
-      } else if (delta > 6) {
-        setHidden(true);
-      } else if (delta < -6) {
-        setHidden(false);
-      }
-
-      lastY.current = y;
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
-    <div
-      className={`fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3 transition duration-300${
-        hidden ? " pointer-events-none translate-y-4 opacity-0" : ""
-      }`}
+    <a
+      href={siteConfig.whatsappUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={label}
+      className="wa-fab fixed bottom-5 right-5 z-50"
     >
-      <a
-        href="https://wa.me/918595111222"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={label}
-        aria-hidden={hidden}
-        tabIndex={hidden ? -1 : undefined}
-        className="wa-fab"
-      >
-        <WhatsAppIcon className="h-7 w-7" />
-      </a>
-    </div>
+      <WhatsAppIcon className="h-7 w-7" />
+    </a>
   );
 }

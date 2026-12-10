@@ -1,13 +1,9 @@
 "use client";
 
-import { ElementType, ReactNode, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
+import { ElementType, ReactNode, useEffect, useRef } from "react";
+import { observeReveal } from "@/lib/revealObserver";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
-
-/** Professional staggered entrances. Subtle rhythm differences only. */
+/** Staggered entrances for a short list. One observer, transform and opacity only. */
 export type StaggerVariant = "rise" | "fade" | "slide" | "soft-scale";
 
 type Props = {
@@ -19,105 +15,25 @@ type Props = {
   variant?: StaggerVariant;
 };
 
-const CLEAR = "filter,transform,x,y,scale,opacity,visibility";
-
 export function StaggerReveal({
   children,
   className = "",
   as: Tag = "div",
-  itemSelector = "[data-stagger-item]",
-  from = "start",
   variant = "rise",
 }: Props) {
   const rootRef = useRef<HTMLElement | null>(null);
 
-  useGSAP(
-    () => {
-      const root = rootRef.current;
-      if (!root) return;
-      const items = root.querySelectorAll(itemSelector);
-      if (!items.length) return;
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    return observeReveal(el);
+  }, []);
 
-      const mm = gsap.matchMedia();
-
-      mm.add("(prefers-reduced-motion: reduce)", () => {
-        gsap.set(items, {
-          autoAlpha: 1,
-          x: 0,
-          y: 0,
-          scale: 1,
-          clearProps: CLEAR,
-        });
-      });
-
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const trigger = {
-          trigger: root,
-          start: "top 84%",
-          toggleActions: "play none none none" as const,
-          once: true,
-        };
-
-        const animate = (
-          fromVars: gsap.TweenVars,
-          toVars: gsap.TweenVars,
-          each: number,
-        ) => {
-          gsap.set(items, fromVars);
-          gsap.to(items, {
-            ...toVars,
-            stagger: { each, from },
-            scrollTrigger: trigger,
-            onComplete: () => gsap.set(items, { clearProps: CLEAR }),
-          });
-        };
-
-        if (variant === "fade") {
-          animate({ autoAlpha: 0 }, { autoAlpha: 1, duration: 0.65, ease: "power2.out" }, 0.08);
-          return;
-        }
-
-        if (variant === "slide") {
-          animate(
-            {
-              autoAlpha: 0,
-              x: (i: number) => (i % 2 === 0 ? -18 : 18),
-            },
-            { autoAlpha: 1, x: 0, duration: 0.75, ease: "power2.out" },
-            0.09,
-          );
-          return;
-        }
-
-        if (variant === "soft-scale") {
-          animate(
-            { autoAlpha: 0, y: 16, scale: 0.985 },
-            {
-              autoAlpha: 1,
-              y: 0,
-              scale: 1,
-              duration: 0.8,
-              ease: "power2.out",
-            },
-            0.1,
-          );
-          return;
-        }
-
-        animate(
-          { autoAlpha: 0, y: 18 },
-          { autoAlpha: 1, y: 0, duration: 0.75, ease: "power2.out" },
-          0.07,
-        );
-      });
-
-      return () => mm.revert();
-    },
-    { scope: rootRef, dependencies: [itemSelector, from, variant] },
-  );
+  const group =
+    variant === "fade" ? "reveal-group reveal-group-fade" : "reveal-group";
 
   return (
-    <Tag ref={rootRef} className={className}>
+    <Tag ref={rootRef} className={`${group} ${className}`.trim()}>
       {children}
     </Tag>
   );

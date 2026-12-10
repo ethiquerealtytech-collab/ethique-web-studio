@@ -8,6 +8,7 @@ export type HomeCopy = {
   enquire: string;
   whatsapp: string;
   menu: string;
+  menuClose: string;
   trustLabel: string;
   trust: { label: string; value: string }[];
   nav: {
@@ -16,12 +17,18 @@ export type HomeCopy = {
     children?: { href: string; label: string }[];
   }[];
   call: string;
+  pause: string;
+  play: string;
+  pauseFilm: string;
+  playFilm: string;
   aboutMark: string;
   aboutTitle: string;
   aboutP1: string;
   aboutP2: string;
   aboutAside: string;
   aboutAsideSub: string;
+  policiesLabel: string;
+  policiesBody: string;
   works: { title: string; copy: string }[];
   industriesMark: string;
   industriesTitle: string;
@@ -91,6 +98,7 @@ const en: HomeCopy = {
   enquire: "Enquire now",
   whatsapp: "WhatsApp",
   menu: "Menu",
+  menuClose: "Close",
   trustLabel: "Our promise",
   trust: [
     { label: "Location", value: "DSIR, Gujarat" },
@@ -115,6 +123,10 @@ const en: HomeCopy = {
     { href: "#enquire", label: "Contact Us" },
   ],
   call: "Call",
+  pause: "Pause",
+  play: "Play",
+  pauseFilm: "Pause film",
+  playFilm: "Play film",
   aboutMark: "What we do",
   aboutTitle: "Understand Dholera before you buy. Papers first, investment next.",
   aboutP1:
@@ -123,6 +135,9 @@ const en: HomeCopy = {
     "From the first WhatsApp note through registration support, one team owns the thread. That is how we work in Dholera.",
   aboutAside: "Papers first. Investment next.",
   aboutAsideSub: "Dholera Smart City, Gujarat",
+  policiesLabel: "Policies",
+  policiesBody:
+    "We read the papers before we talk money. We do not promise returns. We repeat a figure only when you can read the source.",
   works: [
     {
       title: "Consulting",
@@ -139,8 +154,7 @@ const en: HomeCopy = {
   ],
   industriesMark: "Industries",
   industriesTitle: "What is coming up around Dholera.",
-  industriesLead:
-    "These are the industries buyers ask about on a visit. Two figures keep coming up in the briefings.",
+  industriesLead: "These are the industries buyers ask about on a visit.",
   industries: [
     {
       title: "Semiconductor",
@@ -169,23 +183,25 @@ const en: HomeCopy = {
   ],
   industryHighlights: [
     {
-      value: "₹20 lakh crore",
-      label: "Investment scale named for the Dholera region",
+      value: "Source first",
+      label:
+        "Investment totals show up in briefings. We repeat a number only when you can read the source.",
     },
     {
-      value: "₹1 lakh crore",
-      label: "Tata semiconductor",
+      value: "Tata plant",
+      label:
+        "Buyers name the semiconductor plant first. On a visit we show what is live.",
     },
   ],
   placesMark: "Key places",
   placesTitle: "Places that matter around Dholera.",
   placesLead:
-    "People compare the Dholera plan with large business cities such as Dubai and Singapore. Diamond Circle joins the major junctions. Each place shows what is live and what is still on the plan.",
+    "Diamond Circle joins the major junctions. Each place shows what is live and what is still on the plan.",
   readNote: "Read note",
   placeNext: "Next",
   placePrev: "Previous",
   groundMark: "The ground",
-  groundTitle: "A greenfield city still building its spine.",
+  groundTitle: "A greenfield city still being built.",
   groundLead:
     "Dholera SIR is planned for industry and living at scale. Activation is unfolding, not a finished metro suburb.",
   whyDholera: [
@@ -337,6 +353,7 @@ const hi: HomeCopy = {
   enquire: "अभी पूछें",
   whatsapp: "WhatsApp",
   menu: "मेनू",
+  menuClose: "बंद",
   trustLabel: "हमारा वादा",
   trust: [
     { label: "लोकेशन", value: "DSIR, गुजरात" },
@@ -361,6 +378,10 @@ const hi: HomeCopy = {
     { href: "#enquire", label: "संपर्क" },
   ],
   call: "कॉल",
+  pause: "रोकें",
+  play: "चलाएँ",
+  pauseFilm: "फिल्म रोकें",
+  playFilm: "फिल्म चलाएँ",
   aboutMark: "हम क्या करते हैं",
   aboutTitle: "खरीदने से पहले धोलेरा समझें. पहले कागज़ात, फिर निवेश।",
   aboutP1:
@@ -369,6 +390,9 @@ const hi: HomeCopy = {
     "कॉरिडोर जैसी है वैसी समझाते हैं: क्या लाइव है, क्या प्लान पर है, और क्या अभी ग्राउंड पर चेक करना बाकी है।",
   aboutAside: "पहले कागज़ात. फिर निवेश।",
   aboutAsideSub: "धोलेरा स्मार्ट सिटी, गुजरात",
+  policiesLabel: "नीतियाँ",
+  policiesBody:
+    "पैसे की बात से पहले कागज़ पढ़ते हैं. रिटर्न का वादा नहीं करते. आँकड़ा तभी दोहराते हैं जब आप स्रोत पढ़ सकें.",
   works: [
     {
       title: "Consulting",
@@ -386,7 +410,7 @@ const hi: HomeCopy = {
   industriesMark: "इंडस्ट्री",
   industriesTitle: "धोलेरा के आसपास क्या आ रहा है।",
   industriesLead:
-    "विज़िट पर खरीदार इन्हीं इंडस्ट्रीज़ के बारे में पूछते हैं। ब्रीफिंग में दो आँकड़े बार-बार आते हैं।",
+    "विज़िट पर खरीदार इन्हीं इंडस्ट्रीज़ के बारे में पूछते हैं.",
   industries: [
     { title: "सेमीकंडक्टर", copy: "लोग सबसे पहले Tata के सेमीकंडक्टर प्लांट का नाम लेते हैं।" },
     { title: "विंड", copy: "इस बेल्ट की हवा से बिजली गुजरात कोस्ट की कहानी का हिस्सा है।" },
@@ -396,18 +420,26 @@ const hi: HomeCopy = {
     { title: "डेटा सेंटर", copy: "डेटा सेंटर को इस इलाके के आने वाले इस्तेमाल के रूप में बात की जा रही है।" },
   ],
   industryHighlights: [
-    { value: "₹20 लाख करोड़", label: "धोलेरा इलाके के लिए बताया गया निवेश" },
-    { value: "₹1 लाख करोड़", label: "Tata सेमीकंडक्टर" },
+    {
+      value: "पहले स्रोत",
+      label:
+        "ब्रीफिंग में निवेश के आँकड़े आते हैं. संख्या तभी दोहराते हैं जब स्रोत आपके हाथ में हो.",
+    },
+    {
+      value: "Tata प्लांट",
+      label:
+        "खरीदार सबसे पहले सेमीकंडक्टर प्लांट का नाम लेते हैं. विज़िट पर जो लाइव है वही दिखाते हैं.",
+    },
   ],
   placesMark: "महत्वपूर्ण जगहें",
   placesTitle: "धोलेरा के आसपास ये जगहें मायने रखती हैं।",
   placesLead:
-    "लोग धोलेरा के प्लान की तुलना दुबई और सिंगापुर जैसे बड़े बिज़नेस शहरों से करते हैं। डायमंड सर्कल बड़े जंक्शन जोड़ता है। हर जगह बताती है, क्या लाइव है और क्या अभी प्लान पर है।",
+    "डायमंड सर्कल बड़े जंक्शन जोड़ता है. हर जगह बताती है, क्या लाइव है और क्या अभी प्लान पर है.",
   readNote: "नोट पढ़ें",
   placeNext: "आगे",
   placePrev: "पीछे",
   groundMark: "ज़मीन",
-  groundTitle: "ग्रीनफील्ड शहर. स्पाइन अभी बन रही है।",
+  groundTitle: "ग्रीनफील्ड शहर. अभी बन रहा है.",
   groundLead:
     "धोलेरा SIR इंडस्ट्री और रहने के लिए बड़े स्केल पर प्लान हुआ है। एक्टिवेशन चल रहा है, यह पूरा मेट्रो सबर्ब नहीं है।",
   whyDholera: [
@@ -541,6 +573,7 @@ const gu: HomeCopy = {
   enquire: "હમણાં પૂછો",
   whatsapp: "WhatsApp",
   menu: "મેનૂ",
+  menuClose: "બંધ",
   trustLabel: "અમારું વચન",
   trust: [
     { label: "લોકેશન", value: "DSIR, ગુજરાત" },
@@ -565,6 +598,10 @@ const gu: HomeCopy = {
     { href: "#enquire", label: "સંપર્ક" },
   ],
   call: "કૉલ",
+  pause: "અટકાવો",
+  play: "ચલાવો",
+  pauseFilm: "ફિલ્મ અટકાવો",
+  playFilm: "ફિલ્મ ચલાવો",
   aboutMark: "અમે શું કરીએ છીએ",
   aboutTitle: "ખરીદતા પહેલાં ધોલેરા સમજો. પહેલાં કાગળો, પછી રોકાણ.",
   aboutP1:
@@ -573,6 +610,9 @@ const gu: HomeCopy = {
     "કોરિડોર જેવો છે તેવો સમજાવીએ છીએ: શું લાઇવ છે, શું પ્લાન પર છે, અને શું હજુ જમીન પર ચેક કરવાનું બાકી છે.",
   aboutAside: "પહેલાં કાગળો. પછી રોકાણ.",
   aboutAsideSub: "ધોલેરા સ્માર્ટ સિટી, ગુજરાત",
+  policiesLabel: "નીતિઓ",
+  policiesBody:
+    "પૈસાની વાત પહેલાં કાગળ વાંચીએ છીએ. વળતરનું વચન નથી આપતા. આંકડો ત્યારે જ કહીએ છીએ જ્યારે તમે સ્ત્રોત વાંચી શકો.",
   works: [
     { title: "Consulting", copy: "નિર્ણય પહેલાં કાગળ અને જમીન બંને જોઈએ છીએ." },
     {
@@ -587,7 +627,7 @@ const gu: HomeCopy = {
   industriesMark: "ઇન્ડસ્ટ્રી",
   industriesTitle: "ધોલેરા આસપાસ શું આવી રહ્યું છે.",
   industriesLead:
-    "વિઝિટ પર ખરીદદારો આ જ ઇન્ડસ્ટ્રીઝ વિશે પૂછે છે. બ્રીફિંગમાં બે આંકડા વારંવાર આવે છે.",
+    "વિઝિટ પર ખરીદદારો આ જ ઇન્ડસ્ટ્રીઝ વિશે પૂછે છે.",
   industries: [
     { title: "સેમિકન્ડક્ટર", copy: "લોકો સૌથી પહેલાં Tata સેમિકન્ડક્ટર પ્લાન્ટનું નામ લે છે." },
     { title: "વિન્ડ", copy: "પવન ઊર્જા આ બેલ્ટની ગુજરાત કોસ્ટ વાતનો ભાગ છે." },
@@ -597,18 +637,26 @@ const gu: HomeCopy = {
     { title: "ડેટા સેન્ટર", copy: "ડેટા સેન્ટરને આ વિસ્તારના આગામી ઉપયોગ તરીકે વાત થઈ રહી છે." },
   ],
   industryHighlights: [
-    { value: "₹20 લાખ કરોડ", label: "ધોલેરા વિસ્તાર માટે કહેવાયેલું રોકાણ" },
-    { value: "₹1 લાખ કરોડ", label: "Tata સેમિકન્ડક્ટર" },
+    {
+      value: "પહેલાં સ્ત્રોત",
+      label:
+        "બ્રીફિંગમાં રોકાણના આંકડા આવે છે. સંખ્યા ત્યારે જ કહીએ છીએ જ્યારે સ્ત્રોત તમારા હાથમાં હોય.",
+    },
+    {
+      value: "Tata પ્લાન્ટ",
+      label:
+        "ખરીદદારો સૌથી પહેલાં સેમિકન્ડક્ટર પ્લાન્ટનું નામ લે છે. વિઝિટ પર જે લાઇવ છે તે જ બતાવીએ છીએ.",
+    },
   ],
   placesMark: "મહત્વની જગ્યાઓ",
   placesTitle: "ધોલેરા આસપાસ આ જગ્યાઓ મહત્વની છે.",
   placesLead:
-    "લોકો ધોલેરાના પ્લાનની સરખામણી દુબઈ અને સિંગાપોર જેવા મોટા બિઝનેસ શહેરો સાથે કરે છે. ડાયમંડ સર્કલ મોટા જંક્શન જોડે છે. દરેક જગ્યા બતાવે છે, શું લાઇવ છે અને શું હજુ પ્લાન પર છે.",
+    "ડાયમંડ સર્કલ મોટા જંક્શન જોડે છે. દરેક જગ્યા બતાવે છે, શું લાઇવ છે અને શું હજુ પ્લાન પર છે.",
   readNote: "નોંધ વાંચો",
   placeNext: "આગળ",
   placePrev: "પાછળ",
   groundMark: "જમીન",
-  groundTitle: "ગ્રીનફીલ્ડ શહેર. સ્પાઇન હજુ બની રહી છે.",
+  groundTitle: "ગ્રીનફીલ્ડ શહેર. હજુ બની રહ્યું છે.",
   groundLead:
     "ધોલેરા SIR ઇન્ડસ્ટ્રી અને રહેવા માટે મોટા સ્કેલ પર પ્લાન થયું છે. એક્ટિવેશન ચાલુ છે, આ પૂરું મેટ્રો સબર્બ નથી.",
   whyDholera: [
@@ -760,6 +808,7 @@ const mr: HomeCopy = {
   enquire: "आत्ता विचारा",
   whatsapp: "WhatsApp",
   menu: "मेनू",
+  menuClose: "बंद",
   trustLabel: "आमचे वचन",
   trust: [
     { label: "लोकेशन", value: "DSIR, गुजरात" },
@@ -784,6 +833,10 @@ const mr: HomeCopy = {
     { href: "#enquire", label: "संपर्क" },
   ],
   call: "कॉल",
+  pause: "थांबवा",
+  play: "चालू",
+  pauseFilm: "फिल्म थांबवा",
+  playFilm: "फिल्म चालू",
   aboutMark: "आम्ही काय करतो",
   aboutTitle: "खरेदीपूर्वी धोलेरा समजून घ्या. आधी कागदपत्रे, नंतर गुंतवणूक.",
   aboutP1:
@@ -792,6 +845,9 @@ const mr: HomeCopy = {
     "कॉरिडॉर जसा आहे तसा समजावतो: काय लाइव्ह आहे, काय प्लॅनवर आहे, आणि काय अजून जमिनीवर तपासायचे आहे.",
   aboutAside: "आधी कागदपत्रे. नंतर गुंतवणूक.",
   aboutAsideSub: "धोलेरा स्मार्ट सिटी, गुजरात",
+  policiesLabel: "धोरणे",
+  policiesBody:
+    "पैशाची गोष्ट करण्यापूर्वी कागदपत्रे वाचतो. परताव्याचे वचन देत नाही. आकडा तेव्हाच सांगतो जेव्हा तुम्ही स्रोत वाचू शकता.",
   works: [
     { title: "Consulting", copy: "निर्णयापूर्वी कागदपत्रे आणि जमीन दोन्ही पाहतो." },
     {
@@ -806,7 +862,7 @@ const mr: HomeCopy = {
   industriesMark: "इंडस्ट्री",
   industriesTitle: "धोलेराभोवती काय येत आहे.",
   industriesLead:
-    "व्हिजिटवर खरेदीदार याच इंडस्ट्रींबद्दल विचारतात. ब्रीफिंगमध्ये दोन आकडे वारंवार येतात.",
+    "व्हिजिटवर खरेदीदार याच इंडस्ट्रींबद्दल विचारतात.",
   industries: [
     { title: "सेमिकंडक्टर", copy: "लोक सगळ्यात आधी Tata सेमिकंडक्टर प्लांटचे नाव घेतात." },
     { title: "विंड", copy: "वारा वीज या बेल्टच्या गुजरात कोस्ट कथेचा भाग आहे." },
@@ -816,18 +872,26 @@ const mr: HomeCopy = {
     { title: "डेटा सेंटर", copy: "डेटा सेंटर या भागातील येणाऱ्या वापराबद्दल बोलले जात आहे." },
   ],
   industryHighlights: [
-    { value: "₹20 लाख कोटी", label: "धोलेरा भागासाठी सांगितलेली गुंतवणूक" },
-    { value: "₹1 लाख कोटी", label: "Tata सेमिकंडक्टर" },
+    {
+      value: "आधी स्रोत",
+      label:
+        "ब्रीफिंगमध्ये गुंतवणुकीचे आकडे येतात. संख्या तेव्हाच सांगतो जेव्हा स्रोत तुमच्या हातात असेल.",
+    },
+    {
+      value: "Tata प्लांट",
+      label:
+        "खरेदीदार सगळ्यात आधी सेमिकंडक्टर प्लांटचे नाव घेतात. व्हिजिटवर जे लाइव्ह आहे तेच दाखवतो.",
+    },
   ],
   placesMark: "महत्त्वाच्या जागा",
   placesTitle: "धोलेराभोवती या जागा महत्त्वाच्या आहेत.",
   placesLead:
-    "लोक धोलेराच्या प्लॅनची तुलना दुबई आणि सिंगापूरसारख्या मोठ्या बिझनेस शहरांशी करतात. डायमंड सर्कल मोठे जंक्शन जोडतो. प्रत्येक जागा दाखवते, काय लाइव्ह आहे आणि काय अजून प्लॅनवर आहे.",
+    "डायमंड सर्कल मोठे जंक्शन जोडतो. प्रत्येक जागा दाखवते, काय लाइव्ह आहे आणि काय अजून प्लॅनवर आहे.",
   readNote: "नोंद वाचा",
   placeNext: "पुढे",
   placePrev: "मागे",
   groundMark: "जमीन",
-  groundTitle: "ग्रीनफिल्ड शहर. स्पाइन अजून तयार होत आहे.",
+  groundTitle: "ग्रीनफिल्ड शहर. अजून बांधले जात आहे.",
   groundLead:
     "धोलेरा SIR इंडस्ट्री आणि राहण्यासाठी मोठ्या स्केलवर प्लॅन झाले आहे. अॅक्टिव्हेशन सुरू आहे, हे पूर्ण मेट्रो सबर्ब नाही.",
   whyDholera: [

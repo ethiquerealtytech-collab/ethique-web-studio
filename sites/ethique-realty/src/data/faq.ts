@@ -25,7 +25,7 @@ export const faqByLocale: Record<Locale, FaqItem[]> = {
     {
       question: "Is Dholera SIR a finished city today?",
       answer:
-        "No. Dholera is a greenfield smart-city corridor still building its spine: expressway, airport works, civic anchors, industry, and logistics. We separate what is active on ground from what is planned.",
+        "No. Dholera is a greenfield smart-city corridor still being built: expressway, airport works, civic anchors, industry, and logistics. We separate what is active on ground from what is planned.",
     },
     {
       question: "Do you support NRI buyers?",
