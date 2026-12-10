@@ -14,8 +14,8 @@ export type HeroMediaSlide =
     };
 
 /**
- * One stills film from Dholera ground photos: expressway, civic building,
- * canal, and industry. It loops. Real shoot footage can replace this file.
+ * Two stills films from Dholera photos. Ground (expressway, canal, industry)
+ * plays first, then the civic film (building, hall, water works).
  */
 export const heroMediaSlides: HeroMediaSlide[] = [
   {
@@ -23,5 +23,11 @@ export const heroMediaSlides: HeroMediaSlide[] = [
     src: "/hero/dholera-ground.mp4",
     poster: "/hero/dholera-ground-poster.jpg",
     durationMs: 30000,
+  },
+  {
+    type: "video",
+    src: "/hero/dholera-civic.mp4",
+    poster: "/hero/dholera-civic-poster.jpg",
+    durationMs: 25000,
   },
 ];
