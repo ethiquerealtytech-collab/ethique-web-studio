@@ -180,7 +180,7 @@ const en: HomeCopy = {
   placesMark: "Key places",
   placesTitle: "Places that matter around Dholera.",
   placesLead:
-    "Dholera's development is meant to outpace older manufacturing cities such as Shanghai and Dubai. Diamond Circle ties the major junctions. Tap a place to see what is live and what is still on the plan.",
+    "People compare the Dholera plan with large business cities such as Dubai and Singapore. Diamond Circle joins the major junctions. Each place shows what is live and what is still on the plan.",
   readNote: "Read note",
   placeNext: "Next",
   placePrev: "Previous",
@@ -402,7 +402,7 @@ const hi: HomeCopy = {
   placesMark: "महत्वपूर्ण जगहें",
   placesTitle: "धोलेरा के आसपास ये जगहें मायने रखती हैं।",
   placesLead:
-    "धोलेरा का विकास शंघाई और दुबई जैसे पुराने मैन्युफैक्चरिंग शहरों से आगे निकलने के लिए है। डायमंड सर्कल बड़े जंक्शन जोड़ता है। जगह पर टैप करें, देखें क्या लाइव है और क्या अभी प्लान पर है।",
+    "लोग धोलेरा के प्लान की तुलना दुबई और सिंगापुर जैसे बड़े बिज़नेस शहरों से करते हैं। डायमंड सर्कल बड़े जंक्शन जोड़ता है। हर जगह बताती है, क्या लाइव है और क्या अभी प्लान पर है।",
   readNote: "नोट पढ़ें",
   placeNext: "आगे",
   placePrev: "पीछे",
@@ -603,7 +603,7 @@ const gu: HomeCopy = {
   placesMark: "મહત્વની જગ્યાઓ",
   placesTitle: "ધોલેરા આસપાસ આ જગ્યાઓ મહત્વની છે.",
   placesLead:
-    "ધોલેરાનો વિકાસ શાંઘાઈ અને દુબઈ જેવા જૂના મેન્યુફેક્ચરિંગ શહેરોથી આગળ નીકળવા માટે છે. ડાયમંડ સર્કલ મોટા જંક્શન જોડે છે. જગ્યા પર ટૅપ કરો, જુઓ શું લાઇવ છે અને શું હજુ પ્લાન પર છે.",
+    "લોકો ધોલેરાના પ્લાનની સરખામણી દુબઈ અને સિંગાપોર જેવા મોટા બિઝનેસ શહેરો સાથે કરે છે. ડાયમંડ સર્કલ મોટા જંક્શન જોડે છે. દરેક જગ્યા બતાવે છે, શું લાઇવ છે અને શું હજુ પ્લાન પર છે.",
   readNote: "નોંધ વાંચો",
   placeNext: "આગળ",
   placePrev: "પાછળ",
@@ -822,7 +822,7 @@ const mr: HomeCopy = {
   placesMark: "महत्त्वाच्या जागा",
   placesTitle: "धोलेराभोवती या जागा महत्त्वाच्या आहेत.",
   placesLead:
-    "धोलेराचा विकास शांघाय आणि दुबईसारख्या जुन्या मॅन्युफॅक्चरिंग शहरांपेक्षा पुढे जाण्यासाठी आहे. डायमंड सर्कल मोठे जंक्शन जोडतो. जागेवर टॅप करा, पाहा काय लाइव्ह आहे आणि काय अजून प्लॅनवर आहे.",
+    "लोक धोलेराच्या प्लॅनची तुलना दुबई आणि सिंगापूरसारख्या मोठ्या बिझनेस शहरांशी करतात. डायमंड सर्कल मोठे जंक्शन जोडतो. प्रत्येक जागा दाखवते, काय लाइव्ह आहे आणि काय अजून प्लॅनवर आहे.",
   readNote: "नोंद वाचा",
   placeNext: "पुढे",
   placePrev: "मागे",

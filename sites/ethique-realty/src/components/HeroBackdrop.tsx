@@ -18,7 +18,7 @@ const KEN_BURNS = [
   { from: { scale: 1.14, xPercent: -1.5, yPercent: -1 }, to: { scale: 1.08, xPercent: 1.5, yPercent: 2 } },
 ] as const;
 
-/** Full-bleed hero media: muted Gujarat aerial clips + drifting place stills. */
+/** Full-bleed hero: the Dholera ground film, muted, looping when it is the only slide. */
 export function HeroBackdrop() {
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -255,6 +255,7 @@ export function HeroBackdrop() {
                 poster={slide.poster}
                 muted
                 playsInline
+                loop={heroMediaSlides.length === 1}
                 preload={i === 0 ? "auto" : "metadata"}
                 tabIndex={-1}
               />
