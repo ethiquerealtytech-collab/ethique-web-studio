@@ -7,7 +7,7 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(useGSAP);
 
-type Item = { title: string; copy: string; logo?: boolean };
+type Item = { title: string; copy: string; logo?: string };
 
 /** Ethique Realty, then Consulting, Development, Marketing. One step on screen, then the next. */
 export function WorkSteps({ items }: { items: Item[] }) {
@@ -87,12 +87,12 @@ export function WorkSteps({ items }: { items: Item[] }) {
               {String(index + 1).padStart(2, "0")}
             </p>
             {item.logo ? (
-              <div className="relative mx-auto mt-5 h-16 w-56 md:h-20 md:w-72">
+              <div className="relative mx-auto mt-5 h-20 w-full max-w-xl">
                 <Image
-                  src="/logo-dark.png"
+                  src={item.logo}
                   alt={item.title}
                   fill
-                  sizes="288px"
+                  sizes="576px"
                   className="object-contain"
                 />
               </div>

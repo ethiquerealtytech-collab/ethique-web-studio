@@ -14,10 +14,17 @@ export type HeroMediaSlide =
     };
 
 /**
- * Video-forward hero: Gujarat aerial clips with short place stills between.
- * Videos: Pexels (Vijay Kothare / Vikash Singh), free license.
+ * Opens on a stills film cut from Dholera ground photos (expressway, civic
+ * building, canal, industry). Later clips are licensed Gujarat aerials from
+ * Pexels until a real Dholera shoot replaces them.
  */
 export const heroMediaSlides: HeroMediaSlide[] = [
+  {
+    type: "video",
+    src: "/hero/dholera-ground.mp4",
+    poster: "/hero/dholera-ground-poster.jpg",
+    durationMs: 30000,
+  },
   {
     type: "video",
     src: "/hero/gujarat-canal.mp4",

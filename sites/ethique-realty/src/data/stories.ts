@@ -322,7 +322,7 @@ Finally, remember that Ethique Realty is a land advisory practice, not a brochur
   {
     slug: "national-maritime-heritage-complex-lothal",
     title: "National Maritime Heritage Complex, Lothal",
-    image: "/place-river.jpg",
+    image: "/place-lothal.jpg",
     excerpt: 'Nearby heritage and culture context that sits alongside the industrial corridor story.',
     body: `National Maritime Heritage Complex, Lothal is one of the places people ask about when they try to understand Dholera without marketing noise. This note keeps the language simple. It explains what the place is, why it shows up in site visits, and how Ethique Realty talks about it when a buyer wants clarity before commitment.
 

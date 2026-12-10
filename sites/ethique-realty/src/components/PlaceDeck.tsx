@@ -95,7 +95,7 @@ export function PlaceDeck({
         )}
         <div
           aria-hidden
-          className="absolute inset-0 bg-[linear-gradient(120deg,rgba(11,35,25,0.92)_0%,rgba(107,74,47,0.35)_55%,rgba(11,35,25,0.72)_100%)]"
+          className="absolute inset-0 bg-[linear-gradient(to_top,rgba(11,35,25,0.88)_0%,rgba(11,35,25,0.42)_46%,rgba(11,35,25,0.12)_100%)]"
         />
         <div className="relative z-10 flex h-full min-h-[560px] flex-col justify-end px-6 py-10 md:min-h-[640px] md:px-12 md:py-14">
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-cognac-soft">

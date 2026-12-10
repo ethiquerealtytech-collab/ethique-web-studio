@@ -76,7 +76,13 @@ export function HomePage({ locale }: Props) {
         </section>
 
         <WorkSteps
-          items={[{ title: "Ethique Realty", copy: t.aboutAside, logo: true }, ...t.works]}
+          items={[
+            { title: "Ethique Realty", copy: t.aboutAside, logo: "/logo-dark.png" },
+            ...t.works.map((item, index) => ({
+              ...item,
+              logo: ["/logo-consulting.png", "/logo-development.png", "/logo-marketing.png"][index],
+            })),
+          ]}
         />
 
         <section id="industries" className="section-warm px-5 py-20 md:px-8 md:py-28">

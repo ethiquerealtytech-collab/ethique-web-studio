@@ -92,6 +92,22 @@ export function SiteFooter({ locale = "en" }: Props) {
         <p>© 2026 Ethique Realty</p>
         <p>{siteConfig.areaServed}</p>
       </div>
+      <p className="mx-auto mt-3 max-w-6xl text-[11px] leading-relaxed text-cream/35">
+        Lothal dockyard photograph by{" "}
+        <a
+          className="underline underline-offset-2 hover:text-cognac-soft"
+          href="https://commons.wikimedia.org/wiki/File:Lothal_Dockyard_N-GJ-60.jpg"
+        >
+          Jashjashjash
+        </a>
+        ,{" "}
+        <a
+          className="underline underline-offset-2 hover:text-cognac-soft"
+          href="https://creativecommons.org/licenses/by-sa/4.0/"
+        >
+          CC BY-SA 4.0
+        </a>
+      </p>
     </footer>
   );
 }

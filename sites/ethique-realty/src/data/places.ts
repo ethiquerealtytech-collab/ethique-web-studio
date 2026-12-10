@@ -138,7 +138,7 @@ export const placeSlides: PlaceSlide[] = [
     titleHi: "लोथल",
     titleGu: "લોથલ",
     titleMr: "लोथल",
-    image: null,
+    image: "/place-lothal.jpg",
     cue: "Heritage beside the industrial belt",
     cueHi: "इंडस्ट्रियल बेल्ट के बगल में विरासत",
     cueGu: "ઇન્ડસ્ટ્રિયલ બેલ્ટની બાજુમાં વારસો",
