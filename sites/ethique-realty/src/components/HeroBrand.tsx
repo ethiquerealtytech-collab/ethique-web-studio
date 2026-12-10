@@ -88,9 +88,9 @@ export function HeroBrand({ locale = "en" }: Props) {
   return (
     <div
       ref={rootRef}
-      className="site-gutter relative z-10 mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-end pb-20 pt-28 md:pb-24"
+      className="section-wrap pointer-events-none relative z-10 flex min-h-[100svh] flex-col justify-end pb-32 pt-28 xl:pb-24"
     >
-      <div className="max-w-xl">
+      <div className="pointer-events-auto max-w-xl">
         <h1 className="sr-only">{t.h1}</h1>
         <div className="hero-enter hero-enter-logo relative mb-8 h-28 w-72 md:h-36 md:w-[28rem]">
           <Image

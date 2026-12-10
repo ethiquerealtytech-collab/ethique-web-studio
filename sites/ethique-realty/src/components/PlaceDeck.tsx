@@ -29,13 +29,20 @@ export function PlaceDeck({
 }: Props) {
   const [index, setIndex] = useState(0);
   const [dir, setDir] = useState<1 | -1>(1);
-  const [drag, setDrag] = useState(0);
   const startX = useRef<number | null>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
   const count = slides.length;
 
+  const clearDrag = () => {
+    const frame = frameRef.current;
+    if (!frame) return;
+    frame.style.transform = "";
+    frame.style.animation = "";
+  };
+
   const go = (step: 1 | -1) => {
+    clearDrag();
     setDir(step);
-    setDrag(0);
     setIndex((i) => (i + step + count) % count);
   };
 
@@ -45,8 +52,10 @@ export function PlaceDeck({
   };
 
   const onPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (startX.current == null) return;
-    setDrag(event.clientX - startX.current);
+    if (startX.current == null || !frameRef.current) return;
+    const dx = event.clientX - startX.current;
+    frameRef.current.style.animation = "none";
+    frameRef.current.style.transform = `translate3d(${dx}px,0,0)`;
   };
 
   const endDrag = (clientX: number) => {
@@ -55,7 +64,7 @@ export function PlaceDeck({
     startX.current = null;
     if (dx <= -56) go(1);
     else if (dx >= 56) go(-1);
-    else setDrag(0);
+    else clearDrag();
   };
 
   const slide = slides[index];
@@ -65,7 +74,7 @@ export function PlaceDeck({
 
   return (
     <div
-      className="place-deck relative mx-auto mt-12 min-h-[560px] max-w-6xl overflow-hidden md:min-h-[640px]"
+      className="place-deck media-ground relative min-h-[560px] overflow-hidden md:min-h-[640px]"
       role="region"
       aria-roledescription="carousel"
       aria-label={label}
@@ -74,13 +83,22 @@ export function PlaceDeck({
       onPointerUp={(event) => endDrag(event.clientX)}
       onPointerCancel={() => {
         startX.current = null;
-        setDrag(0);
+        clearDrag();
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          go(1);
+        } else if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          go(-1);
+        }
       }}
     >
       <div
         key={slide.slug}
+        ref={frameRef}
         className={dir === 1 ? "place-deck-next absolute inset-0" : "place-deck-prev absolute inset-0"}
-        style={drag === 0 ? undefined : { transform: `translateX(${drag}px)`, animation: "none" }}
       >
         {slide.image ? (
           <Image
@@ -101,7 +119,7 @@ export function PlaceDeck({
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-cognac-soft">
             {countLabel}
           </p>
-          <h3 className="mt-4 max-w-4xl font-display text-4xl leading-[1.05] text-cream md:text-6xl">
+          <h3 className="mt-4 max-w-4xl font-display text-4xl leading-[1.05] text-cream md:text-6xl" aria-live="polite">
             {slide.title}
           </h3>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-cream/80">{slide.cue}</p>

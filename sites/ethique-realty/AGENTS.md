@@ -6,6 +6,14 @@ This site sits inside a larger git repo. The **binding** agent/developer rules a
 Follow that file. Do not develop blindly. Suggest and use project skills. Leave prompts/skills/docs better when you change code. Stay open to feedback and revise the path when a better one appears. Never use em dashes in copy. Keep language simple for Indian readers.
 
 **Domain mapping for this site is in `DOMAIN.md`.** Primary: `ethiquerealty.com`. Redirects: `ethiquerealty.in`, `ethiquereality.com`, `ethiquereality.in` (and www variants) → `ethiquerealty.com`.
+
+## Home page guardrails
+
+- Phones must keep a Call action (`tel:` from `siteConfig`) and a WhatsApp action. The bottom bar stays on screen. Do not drop it when the header changes. Do not change the phone or WhatsApp number.
+- Do not publish an investment total or a city comparison (Dubai, Singapore, Shanghai, or a crore figure) unless Sunil gives a source you can name on the page.
+- Header scroll swaps a solid state. Do not scrub `backdrop-filter` on every scroll frame.
+- Below-fold entrances use one intersection observer and transform or opacity. Do not add a ScrollTrigger on every block.
+- Do not use the word "spine" in customer-facing copy.
 <!-- END:repo-agent-doctrine -->
 
 <!-- BEGIN:nextjs-agent-rules -->

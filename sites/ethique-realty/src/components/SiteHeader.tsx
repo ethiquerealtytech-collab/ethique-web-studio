@@ -2,8 +2,10 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { MobileActionBar } from "@/components/MobileActionBar";
 import { getHomeCopy } from "@/data/homeCopy";
 import type { Locale } from "@/lib/locale";
+import { siteConfig } from "@/lib/site";
 
 type Props = {
   locale?: Locale;
@@ -26,28 +28,30 @@ function NavItems({
   onNavigate?: () => void;
   stacked?: boolean;
 }) {
+  const tone = solid ? "text-forest/80 hover:text-cognac" : "text-cream/85 hover:text-cognac-soft";
+
   return items.map((link) =>
     link.children ? (
       <div key={link.href} className={stacked ? "" : "group relative"}>
         <a
           href={link.href}
           onClick={onNavigate}
-          className={solid ? "hover:text-cognac" : "hover:text-cognac-soft"}
+          className={`nav-link ${stacked ? "nav-link-plain" : ""} ${tone}`}
         >
           {link.label}
         </a>
         <div
           className={
             stacked
-              ? "mt-2 flex flex-col gap-2 pl-3"
-              : `invisible absolute left-0 top-full z-50 min-w-44 pt-3 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100`
+              ? "mt-1 flex flex-col"
+              : "invisible absolute left-0 top-full z-50 min-w-52 pt-2 opacity-0 translate-y-1 transition duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100"
           }
         >
           <div
             className={
               stacked
-                ? "flex flex-col gap-2"
-                : `flex flex-col gap-2 border px-4 py-3 ${
+                ? "flex flex-col border-l border-current/20 pl-3"
+                : `flex flex-col border px-3 py-2 shadow-[0_12px_40px_rgba(11,35,25,0.16)] ${
                     solid
                       ? "border-forest/10 bg-cream text-forest/80"
                       : "border-cream/15 bg-forest text-cream/85"
@@ -56,12 +60,12 @@ function NavItems({
           >
             {link.children.map((child) => (
               <a
-                key={child.href}
+                key={child.href + child.label}
                 href={child.href}
                 onClick={onNavigate}
-                className={
+                className={`nav-link nav-link-plain ${
                   solid ? "hover:text-cognac" : "hover:text-cognac-soft"
-                }
+                }`}
               >
                 {child.label}
               </a>
@@ -74,7 +78,7 @@ function NavItems({
         key={link.href}
         href={link.href}
         onClick={onNavigate}
-        className={solid ? "hover:text-cognac" : "hover:text-cognac-soft"}
+        className={`nav-link ${stacked ? "nav-link-plain" : ""} ${tone}`}
       >
         {link.label}
       </a>
@@ -83,32 +87,20 @@ function NavItems({
 }
 
 export function SiteHeader({ locale = "en" }: Props) {
-  const headerRef = useRef<HTMLElement>(null);
   const [solid, setSolid] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const lastY = useRef(0);
   const t = getHomeCopy(locale);
-  useEffect(() => {
-    const el = headerRef.current;
-    if (!el) return;
-    lastY.current = window.scrollY;
-    let frame = 0;
 
-    const paint = () => {
-      const y = window.scrollY;
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const mix = reduce ? (y > 80 ? 1 : 0) : Math.min(1, Math.max(0, (y - 12) / 200));
-      el.style.setProperty("--header-mix", mix.toFixed(3));
-      setSolid(mix > 0.45);
-    };
+  useEffect(() => {
+    lastY.current = window.scrollY;
 
     const onScroll = () => {
       const y = window.scrollY;
       const delta = y - lastY.current;
 
-      // Stay on screen through the logo crossfade, both directions.
-      if (y < 240) {
+      if (open || y < 240) {
         setHidden(false);
       } else if (delta > 8) {
         setHidden(true);
@@ -118,83 +110,107 @@ export function SiteHeader({ locale = "en" }: Props) {
       }
 
       lastY.current = y;
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(paint);
+      setSolid(y > 64);
     };
 
-    paint();
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
     };
-  }, []);
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const callClass = `nav-link nav-link-plain font-mono text-[11px] uppercase tracking-[0.14em] ${
+    solid ? "text-forest" : "text-cognac-soft"
+  }`;
 
   return (
-    <header
-      ref={headerRef}
-      className={`site-header fixed inset-x-0 top-0 z-40 ${
-        solid ? "site-header--solid" : "site-header--over-hero"
-      }${hidden ? " site-header--hidden" : ""}`}
-    >
-      <div className="site-gutter mx-auto flex h-16 max-w-6xl items-center justify-between md:h-20">
-        <a
-          href="#main"
-          aria-label={t.logoAlt}
-          className="relative block h-9 w-36 shrink-0 md:h-10 md:w-44"
-        >
-          <Image
-            src="/logo-dark.png"
-            alt=""
-            fill
-            sizes="176px"
-            className="header-logo-on-dark object-contain object-left"
-            priority
-          />
-          <Image
-            src="/logo-light-header.png"
-            alt=""
-            fill
-            sizes="176px"
-            className="header-logo-on-light object-contain object-left"
-          />
-        </a>
-        <nav
-          className={`hidden items-center gap-6 font-mono text-[11px] uppercase tracking-[0.18em] transition-colors duration-300 xl:flex ${
-            solid ? "text-forest/75" : "text-cream/80"
-          }`}
-        >
-          <NavItems items={t.nav} solid={solid} />
-        </nav>
-        <div className="flex items-center gap-3 xl:hidden">
-          <button
-            type="button"
-            aria-expanded={open}
-            onClick={() => setOpen((value) => !value)}
-            className={`font-mono text-[11px] uppercase tracking-[0.14em] transition-colors duration-300 ${
-              solid ? "text-forest" : "text-cognac-soft"
+    <>
+      <header
+        className={`site-header fixed inset-x-0 top-0 z-40 ${
+          solid ? "site-header--solid" : "site-header--over-hero"
+        }${hidden ? " site-header--hidden" : ""}`}
+      >
+        <div className="section-wrap flex h-16 items-center justify-between md:h-20">
+          <a
+            href="#main"
+            aria-label={t.logoAlt}
+            className="relative block h-9 w-36 shrink-0 overflow-hidden md:h-10 md:w-44"
+          >
+            <Image
+              src="/logo-dark.png"
+              alt=""
+              fill
+              sizes="176px"
+              className="header-logo-on-dark object-contain object-left"
+              priority
+            />
+            <Image
+              src="/logo-light-header.png"
+              alt=""
+              fill
+              sizes="176px"
+              className="header-logo-on-light object-contain object-left"
+            />
+          </a>
+          <nav
+            className={`hidden items-center gap-1 font-mono text-[11px] uppercase tracking-[0.14em] xl:flex ${
+              solid ? "text-forest/75" : "text-cream/80"
+            }`}
+            aria-label={t.footerPagesLabel}
+          >
+            <NavItems items={t.nav} solid={solid} />
+          </nav>
+          <div className="flex items-center gap-1 xl:hidden">
+            <a href={`tel:${siteConfig.phoneE164}`} className={callClass}>
+              {t.call}
+            </a>
+            <button
+              type="button"
+              aria-expanded={open}
+              aria-controls="site-menu"
+              onClick={() => setOpen((value) => !value)}
+              className={`nav-link nav-link-plain font-mono text-[11px] uppercase tracking-[0.14em] ${
+                solid ? "text-forest" : "text-cognac-soft"
+              }`}
+            >
+              {open ? t.menuClose : t.menu}
+            </button>
+          </div>
+        </div>
+        {open ? (
+          <nav
+            id="site-menu"
+            className={`site-menu border-t font-mono text-[11px] uppercase tracking-[0.14em] xl:hidden ${
+              solid
+                ? "border-forest/10 bg-cream text-forest/80"
+                : "border-cream/15 bg-forest text-cream/85"
             }`}
           >
-            {t.menu}
-          </button>
-        </div>
-      </div>
-      {open ? (
-        <nav
-          className={`site-gutter flex flex-col gap-4 border-t px-5 py-5 font-mono text-[11px] uppercase tracking-[0.16em] xl:hidden ${
-            solid
-              ? "border-forest/10 bg-cream text-forest/80"
-              : "border-cream/15 bg-forest text-cream/85"
-          }`}
-        >
-          <NavItems
-            items={t.nav}
-            solid={solid}
-            stacked
-            onNavigate={() => setOpen(false)}
-          />
-        </nav>
-      ) : null}
-    </header>
+            <div className="section-wrap flex flex-col py-4">
+              <NavItems
+                items={t.nav}
+                solid={solid}
+                stacked
+                onNavigate={() => setOpen(false)}
+              />
+            </div>
+          </nav>
+        ) : null}
+      </header>
+      <MobileActionBar call={t.call} whatsapp={t.whatsapp} />
+    </>
   );
 }

@@ -1,72 +1,26 @@
-"use client";
-
-import { useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
 import { getHomeCopy } from "@/data/homeCopy";
 import type { Locale } from "@/lib/locale";
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 type Props = {
   locale?: Locale;
 };
 
-/** Promise strip: not a 4-cell trust grid */
+/** Promise strip. Static on purpose: it sits on the first scroll and should not pop in. */
 export function TrustStrip({ locale = "en" }: Props) {
-  const ref = useRef<HTMLElement>(null);
   const t = getHomeCopy(locale);
-
-  useGSAP(
-    () => {
-      const root = ref.current;
-      if (!root) return;
-      const parts = root.querySelectorAll("[data-seal]");
-
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: reduce)", () => {
-        gsap.set(parts, { autoAlpha: 1, y: 0, clearProps: "transform,opacity,visibility" });
-      });
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        // Simple rise. scaleX from the left made the seal text look broken.
-        gsap.set(parts, { autoAlpha: 0, y: 12 });
-        gsap.to(parts, {
-          autoAlpha: 1,
-          y: 0,
-          duration: 0.7,
-          ease: "power3.out",
-          stagger: { each: 0.08, from: "start" },
-          scrollTrigger: { trigger: root, start: "top 90%", once: true },
-          onComplete: () =>
-            gsap.set(parts, { clearProps: "transform,opacity,visibility" }),
-        });
-      });
-      return () => mm.revert();
-    },
-    { scope: ref, dependencies: [locale] },
-  );
 
   return (
     <section
-      ref={ref}
       className="border-y border-cognac/15 bg-beige"
       aria-label={t.trustLabel}
     >
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-5 px-5 py-6 md:px-8 md:py-7">
-        <p
-          data-seal
-          className="font-display text-sm italic tracking-wide text-cognac md:text-base"
-        >
+      <div className="section-wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-5 py-6 md:py-7">
+        <p className="font-display text-sm italic tracking-wide text-cognac md:text-base">
           {t.trustLabel}
         </p>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 md:gap-x-10">
           {t.trust.map((item, i) => (
-            <div
-              key={item.label}
-              data-seal
-              className="flex items-center gap-6 md:gap-10"
-            >
+            <div key={item.label} className="flex items-center gap-6 md:gap-10">
               {i > 0 && (
                 <span
                   aria-hidden
@@ -74,7 +28,7 @@ export function TrustStrip({ locale = "en" }: Props) {
                 />
               )}
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-forest/45">
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-forest/45">
                   {item.label}
                 </p>
                 <p className="mt-0.5 font-display text-lg text-forest md:text-xl">

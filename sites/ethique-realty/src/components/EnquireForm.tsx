@@ -34,7 +34,8 @@ export function EnquireForm({ locale = "en" }: Props) {
         <input
           required
           name="name"
-          className="w-full border border-cream/20 bg-forest-mid/40 px-4 py-3 text-cream outline-none transition focus:border-cognac-soft"
+          autoComplete="name"
+          className="w-full border border-cream/20 bg-forest-mid/40 px-4 py-3 text-cream transition focus:border-cognac-soft"
           placeholder={t.namePh}
         />
       </label>
@@ -46,7 +47,9 @@ export function EnquireForm({ locale = "en" }: Props) {
           required
           name="phone"
           type="tel"
-          className="w-full border border-cream/20 bg-forest-mid/40 px-4 py-3 text-cream outline-none transition focus:border-cognac-soft"
+          inputMode="tel"
+          autoComplete="tel"
+          className="w-full border border-cream/20 bg-forest-mid/40 px-4 py-3 text-cream transition focus:border-cognac-soft"
           placeholder={t.phonePh}
         />
       </label>
@@ -57,13 +60,13 @@ export function EnquireForm({ locale = "en" }: Props) {
         <textarea
           name="message"
           rows={4}
-          className="w-full resize-y border border-cream/20 bg-forest-mid/40 px-4 py-3 text-cream outline-none transition focus:border-cognac-soft"
+          className="w-full resize-y border border-cream/20 bg-forest-mid/40 px-4 py-3 text-cream transition focus:border-cognac-soft"
           placeholder={t.messagePh}
         />
       </label>
       <button
         type="submit"
-        className="w-full cursor-pointer bg-cognac px-5 py-3.5 font-sans text-sm font-semibold tracking-[0.08em] text-cream uppercase transition hover:bg-cognac-soft"
+        className="btn-cta btn-block"
       >
         {sent ? t.opening : t.send}
       </button>
