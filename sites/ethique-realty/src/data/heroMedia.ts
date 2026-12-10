@@ -14,16 +14,9 @@ export type HeroMediaSlide =
     };
 
 /**
- * Two stills films from Dholera photos. Ground (expressway, canal, industry)
- * plays first, then the civic film (building, hall, water works).
+ * Hero film is the civic stills reel: the Dholera building, hall, and water works.
  */
 export const heroMediaSlides: HeroMediaSlide[] = [
-  {
-    type: "video",
-    src: "/hero/dholera-ground.mp4",
-    poster: "/hero/dholera-ground-poster.jpg",
-    durationMs: 30000,
-  },
   {
     type: "video",
     src: "/hero/dholera-civic.mp4",

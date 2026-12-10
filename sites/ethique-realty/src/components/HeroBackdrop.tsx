@@ -18,7 +18,7 @@ const KEN_BURNS = [
   { from: { scale: 1.14, xPercent: -1.5, yPercent: -1 }, to: { scale: 1.08, xPercent: 1.5, yPercent: 2 } },
 ] as const;
 
-/** Full-bleed hero: the Dholera ground film, muted, looping when it is the only slide. */
+/** Full-bleed hero: the Dholera civic film, muted, looping when it is the only slide. */
 export function HeroBackdrop() {
   const rootRef = useRef<HTMLDivElement>(null);
 
