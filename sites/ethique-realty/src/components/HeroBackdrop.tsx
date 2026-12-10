@@ -54,7 +54,15 @@ export function HeroBackdrop() {
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap.set(layers, { autoAlpha: 0 });
         gsap.set(layers[0], { autoAlpha: 1 });
-        gsap.set(media, { scale: 1.08, xPercent: 0, yPercent: 0 });
+        media.forEach((el, i) => {
+          if (!el) return;
+          // Video stays locked. A moving scale on top of the film reads as vibration.
+          if (heroMediaSlides[i]?.type === "video") {
+            gsap.set(el, { scale: 1, xPercent: 0, yPercent: 0 });
+          } else {
+            gsap.set(el, { scale: 1.08, xPercent: 0, yPercent: 0 });
+          }
+        });
 
         let index = 0;
         let timer: ReturnType<typeof setTimeout> | null = null;
@@ -122,7 +130,9 @@ export function HeroBackdrop() {
               : slide.durationMs,
           );
           scheduleAdvance(safetyMs);
-          startKenBurns(i, safetyMs);
+          killMediaMotion(i);
+          const el = media[i];
+          if (el) gsap.set(el, { scale: 1, xPercent: 0, yPercent: 0 });
 
           const start = () => {
             if (cancelled || i !== index || transitioning) return;
@@ -237,7 +247,11 @@ export function HeroBackdrop() {
         >
           <div
             data-hero-media
-            className="absolute inset-[-6%] will-change-transform"
+            className={
+              slide.type === "video"
+                ? "absolute inset-0"
+                : "absolute inset-[-6%] will-change-transform"
+            }
           >
             {slide.type === "image" ? (
               <Image

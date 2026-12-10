@@ -19,8 +19,8 @@ export type HeroMediaSlide =
 export const heroMediaSlides: HeroMediaSlide[] = [
   {
     type: "video",
-    src: "/hero/dholera-civic.mp4",
-    poster: "/hero/dholera-civic-poster.jpg",
+    src: "/hero/dholera-civic.mp4?v=still",
+    poster: "/hero/dholera-civic-poster.jpg?v=still",
     durationMs: 25000,
   },
 ];
