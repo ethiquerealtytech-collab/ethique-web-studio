@@ -4,11 +4,22 @@ import Image from "next/image";
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { heroMediaSlides } from "@/data/heroMedia";
+import { heroMediaSlides, type HeroMediaSlide } from "@/data/heroMedia";
 
 gsap.registerPlugin(useGSAP);
 
 const CROSSFADE_S = 0.85;
+/** Dissolve the film back into its opening before the last frame cuts. */
+const LOOP_FADE_S = 1.2;
+
+/**
+ * One film cannot crossfade into itself. A second copy plays the opening
+ * while the first copy is still on its last moments.
+ */
+const playbackSlides: HeroMediaSlide[] =
+  heroMediaSlides.length === 1 && heroMediaSlides[0]?.type === "video"
+    ? [heroMediaSlides[0], heroMediaSlides[0]]
+    : heroMediaSlides;
 
 /** Soft pan/zoom paths for stills. Applied to inner media, not the fade layer. */
 const KEN_BURNS = [
@@ -18,7 +29,7 @@ const KEN_BURNS = [
   { from: { scale: 1.14, xPercent: -1.5, yPercent: -1 }, to: { scale: 1.08, xPercent: 1.5, yPercent: 2 } },
 ] as const;
 
-/** Full-bleed hero: the Dholera civic film, muted, looping when it is the only slide. */
+/** Full-bleed hero. A single film dissolves back into its opening instead of cutting. */
 export function HeroBackdrop() {
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -57,7 +68,7 @@ export function HeroBackdrop() {
         media.forEach((el, i) => {
           if (!el) return;
           // Video stays locked. A moving scale on top of the film reads as vibration.
-          if (heroMediaSlides[i]?.type === "video") {
+          if (playbackSlides[i]?.type === "video") {
             gsap.set(el, { scale: 1, xPercent: 0, yPercent: 0 });
           } else {
             gsap.set(el, { scale: 1.08, xPercent: 0, yPercent: 0 });
@@ -115,32 +126,49 @@ export function HeroBackdrop() {
           });
         };
 
-        const playActiveVideo = (i: number) => {
+        const playActiveVideo = (i: number, duringFade = false) => {
           const video = videos[i];
-          const slide = heroMediaSlides[i];
+          const slide = playbackSlides[i];
           if (!video || slide.type !== "video") {
             scheduleAdvance(slide.type === "image" ? slide.durationMs : 5000);
             return;
           }
 
-          const safetyMs = Math.max(
-            slide.durationMs,
-            Number.isFinite(video.duration) && video.duration > 0
-              ? video.duration * 1000 + 800
-              : slide.durationMs,
-          );
-          scheduleAdvance(safetyMs);
           killMediaMotion(i);
           const el = media[i];
           if (el) gsap.set(el, { scale: 1, xPercent: 0, yPercent: 0 });
 
           const start = () => {
-            if (cancelled || i !== index || transitioning) return;
-            const play = video.play();
-            if (play && typeof play.catch === "function") {
-              play.catch(() => {
-                /* safety timer already scheduled */
-              });
+            if (cancelled || i !== index) return;
+            if (!duringFade && transitioning) return;
+            const lengthMs =
+              Number.isFinite(video.duration) && video.duration > 0
+                ? video.duration * 1000
+                : slide.durationMs;
+            scheduleAdvance(Math.max(lengthMs - LOOP_FADE_S * 1000, 400));
+            const begin = () => {
+              if (cancelled || i !== index) return;
+              const play = video.play();
+              if (play && typeof play.catch === "function") {
+                play.catch(() => {
+                  /* the ended handler still advances if playback is blocked */
+                });
+              }
+            };
+            if (video.currentTime > 0.08) {
+              const onSeeked = () => {
+                video.removeEventListener("seeked", onSeeked);
+                begin();
+              };
+              video.addEventListener("seeked", onSeeked);
+              try {
+                video.currentTime = 0;
+              } catch {
+                video.removeEventListener("seeked", onSeeked);
+                begin();
+              }
+            } else {
+              begin();
             }
           };
 
@@ -168,7 +196,11 @@ export function HeroBackdrop() {
 
           const incoming = layers[next];
           const outgoing = layers[prev];
-          const slide = heroMediaSlides[next];
+          const slide = playbackSlides[next];
+          const fadeS =
+            slide.type === "video" && playbackSlides[prev]?.type === "video"
+              ? LOOP_FADE_S
+              : CROSSFADE_S;
 
           // Opacity-only crossfade on layers. Motion lives on inner media.
           gsap.killTweensOf([incoming, outgoing]);
@@ -178,19 +210,19 @@ export function HeroBackdrop() {
             startKenBurns(next, slide.durationMs);
             // Dwell after the crossfade so stills read for ~2-3s
             scheduleAdvance(slide.durationMs + CROSSFADE_S * 1000);
+          } else {
+            // Play the opening while the tail is still visible, so the join is a dissolve.
+            playActiveVideo(next, true);
           }
 
           gsap
             .timeline({
-              defaults: { ease: "sine.inOut", duration: CROSSFADE_S },
+              defaults: { ease: "sine.inOut", duration: fadeS },
               onComplete: () => {
                 transitioning = false;
                 if (cancelled) return;
                 // Reset the outgoing clip only once it is hidden, so it does not jump to frame 0 mid-fade.
                 stopVideo(prev);
-                if (slide.type === "video") {
-                  playActiveVideo(next);
-                }
               },
             })
             .to(outgoing, { autoAlpha: 0 }, 0)
@@ -210,7 +242,7 @@ export function HeroBackdrop() {
           return handler;
         });
 
-        const first = heroMediaSlides[0];
+        const first = playbackSlides[0];
         if (first.type === "video") {
           playActiveVideo(0);
         } else {
@@ -238,9 +270,9 @@ export function HeroBackdrop() {
 
   return (
     <div ref={rootRef} className="absolute inset-0" aria-hidden>
-      {heroMediaSlides.map((slide, i) => (
+      {playbackSlides.map((slide, i) => (
         <div
-          key={slide.src}
+          key={`${slide.src}-${i}`}
           data-hero-layer
           className="absolute inset-0 overflow-hidden"
           style={{ opacity: i === 0 ? 1 : 0 }}
@@ -269,8 +301,7 @@ export function HeroBackdrop() {
                 poster={slide.poster}
                 muted
                 playsInline
-                loop={heroMediaSlides.length === 1}
-                preload={i === 0 ? "auto" : "metadata"}
+                preload={i === 0 || playbackSlides.length > heroMediaSlides.length ? "auto" : "metadata"}
                 tabIndex={-1}
               />
             )}
