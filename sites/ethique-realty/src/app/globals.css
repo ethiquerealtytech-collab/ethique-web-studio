@@ -69,18 +69,8 @@ body {
 }
 
 .site-header {
-  --header-mix: 0;
-  background: color-mix(in srgb, var(--cream) calc(var(--header-mix) * 94%), transparent);
-  border-bottom: 1px solid color-mix(in srgb, var(--cognac) calc(var(--header-mix) * 18%), transparent);
-  backdrop-filter: blur(calc(var(--header-mix) * 10px));
-  transition: transform 420ms ease;
-}
-
-.site-header--over-hero {
-  color: var(--cream);
-}
-
-.site-header--solid {
+  background: color-mix(in srgb, var(--cream) 94%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--cognac) 18%, transparent);
   color: var(--forest);
 }
 
@@ -89,19 +79,7 @@ body {
 }
 
 .header-logo-on-light {
-  opacity: var(--header-mix);
-}
-
-.site-header--hidden {
-  pointer-events: none;
-  transform: translateY(-100%);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .site-header,
-  .site-header--hidden {
-    transition: none;
-  }
+  opacity: 1;
 }
 
 
