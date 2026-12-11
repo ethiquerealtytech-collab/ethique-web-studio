@@ -4,7 +4,8 @@ import { FaqSection } from "@/components/FaqSection";
 import { HeroBrand } from "@/components/HeroBrand";
 import { HeroBackdrop } from "@/components/HeroBackdrop";
 import { JsonLd } from "@/components/JsonLd";
-import { PlaceGallery } from "@/components/PlaceGallery";
+import { ContactDock } from "@/components/ContactDock";
+import { PlaceReel } from "@/components/PlaceReel";
 import { Reveal } from "@/components/Reveal";
 import { WorkSteps } from "@/components/WorkSteps";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -13,7 +14,6 @@ import { SkipToContent } from "@/components/SkipToContent";
 import { StaggerReveal } from "@/components/StaggerReveal";
 import { TrustStrip } from "@/components/TrustStrip";
 import { HandBullet } from "@/components/HandBullet";
-import { WhatsAppFab } from "@/components/WhatsAppFab";
 import { getHomeCopy } from "@/data/homeCopy";
 import { placeCopy, placeSlides } from "@/data/places";
 import type { Locale } from "@/lib/locale";
@@ -81,8 +81,7 @@ export function HomePage({ locale }: Props) {
         </section>
 
         <WorkSteps
-          pauseLabel={t.pause}
-          playLabel={t.play}
+          title={t.workTitle}
           items={[
             { title: "Ethique Realty", copy: t.aboutAside, logo: "/logo-dark.png" },
             ...t.works.map((item, index) => ({
@@ -136,10 +135,12 @@ export function HomePage({ locale }: Props) {
 
         <section className="section bg-cream" aria-labelledby="places-title">
           <div className="section-wrap">
-            <PlaceGallery
+            <PlaceReel
               liveLabel={t.placeLive}
               planLabel={t.placePlan}
               readNote={t.readNote}
+              nextLabel={t.placeNext}
+              prevLabel={t.placePrev}
               slides={placeSlides.map((place) => {
                 const p = placeCopy(place, locale);
                 return {
@@ -333,6 +334,7 @@ export function HomePage({ locale }: Props) {
               <h2 className="section-title text-forest">
                 {t.pathTitle}
               </h2>
+              <p className="mt-4 max-w-xl text-forest/70">{t.pathLead}</p>
             </Reveal>
             <StaggerReveal
               as="ol"
@@ -399,7 +401,7 @@ export function HomePage({ locale }: Props) {
       </main>
 
       <SiteFooter locale={locale} />
-      <WhatsAppFab label={t.whatsapp} />
+      <ContactDock enquire={t.enquire} whatsapp={t.whatsapp} />
     </>
   );
 }

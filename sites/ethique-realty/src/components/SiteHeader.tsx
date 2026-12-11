@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { MobileActionBar } from "@/components/MobileActionBar";
 import { getHomeCopy } from "@/data/homeCopy";
 import type { Locale } from "@/lib/locale";
@@ -14,8 +15,125 @@ type Props = {
 type NavItem = {
   href: string;
   label: string;
-  children?: { href: string; label: string }[];
+  children?: NavItem[];
 };
+
+function Flyout({
+  items,
+  solid,
+  onNavigate,
+  nested = false,
+}: {
+  items: NavItem[];
+  solid: boolean;
+  onNavigate?: () => void;
+  nested?: boolean;
+}) {
+  return (
+    <div
+      className={
+        nested
+          ? "nav-flyout absolute left-full top-0 z-50 min-w-48 pl-2"
+          : "nav-flyout absolute left-0 top-full z-50 min-w-64 pt-2"
+      }
+    >
+      <div
+        className={`flex flex-col border px-3 py-2 shadow-[0_12px_40px_rgba(11,35,25,0.16)] ${
+          solid
+            ? "border-forest/10 bg-cream text-forest/80"
+            : "border-cream/15 bg-forest text-cream/85"
+        }`}
+      >
+        {items.map((child) =>
+          child.children?.length ? (
+            <div key={child.href}>
+              <a
+                href={child.href}
+                onClick={onNavigate}
+                className={`nav-link nav-link-plain ${solid ? "hover:text-cognac" : "hover:text-cognac-soft"}`}
+              >
+                {child.label}
+              </a>
+              <div className="mb-1 ml-3 flex flex-col border-l border-current/25 pl-2">
+                {child.children.map((nested) => (
+                  <a
+                    key={nested.href}
+                    href={nested.href}
+                    onClick={onNavigate}
+                    className={`nav-link nav-link-plain ${solid ? "hover:text-cognac" : "hover:text-cognac-soft"}`}
+                  >
+                    {nested.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <a
+              key={child.href + child.label}
+              href={child.href}
+              onClick={onNavigate}
+              className={`nav-link nav-link-plain ${solid ? "hover:text-cognac" : "hover:text-cognac-soft"}`}
+            >
+              {child.label}
+            </a>
+          ),
+        )}
+      </div>
+    </div>
+  );
+}
+
+function MobileBranch({
+  item,
+  solid,
+  onNavigate,
+}: {
+  item: NavItem;
+  solid: boolean;
+  onNavigate?: () => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const tone = solid ? "text-forest hover:text-cognac" : "text-cream hover:text-cognac-soft";
+
+  if (!item.children?.length) {
+    return (
+      <a href={item.href} onClick={onNavigate} className={`nav-link nav-link-plain ${tone}`}>
+        {item.label}
+      </a>
+    );
+  }
+
+  return (
+    <div>
+      <div className="flex items-stretch">
+        <a href={item.href} onClick={onNavigate} className={`nav-link nav-link-plain min-w-0 flex-1 ${tone}`}>
+          {item.label}
+        </a>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-label={item.label}
+          onClick={() => setOpen((value) => !value)}
+          className={`nav-link nav-link-plain px-3 ${tone}`}
+        >
+          <span aria-hidden>{open ? "−" : "+"}</span>
+        </button>
+      </div>
+      {open ? (
+        <div className="flex flex-col border-l border-current/25 pl-3">
+          {item.children.map((child) => (
+            <MobileBranch
+              key={child.href + child.label}
+              item={child}
+              solid={solid}
+              onNavigate={onNavigate}
+            />
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
+}
 
 function NavItems({
   items,
@@ -30,56 +148,22 @@ function NavItems({
 }) {
   const tone = solid ? "text-forest/80 hover:text-cognac" : "text-cream/85 hover:text-cognac-soft";
 
+  if (stacked) {
+    return items.map((link) => (
+      <MobileBranch key={link.href + link.label} item={link} solid={solid} onNavigate={onNavigate} />
+    ));
+  }
+
   return items.map((link) =>
-    link.children ? (
-      <div key={link.href} className={stacked ? "" : "group relative"}>
-        <a
-          href={link.href}
-          onClick={onNavigate}
-          className={`nav-link ${stacked ? "nav-link-plain" : ""} ${tone}`}
-        >
+    link.children?.length ? (
+      <div key={link.href} className="nav-group relative">
+        <a href={link.href} className={`nav-link ${tone}`}>
           {link.label}
         </a>
-        <div
-          className={
-            stacked
-              ? "mt-1 flex flex-col"
-              : "invisible absolute left-0 top-full z-50 min-w-52 pt-2 opacity-0 translate-y-1 transition duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100"
-          }
-        >
-          <div
-            className={
-              stacked
-                ? "flex flex-col border-l border-current/20 pl-3"
-                : `flex flex-col border px-3 py-2 shadow-[0_12px_40px_rgba(11,35,25,0.16)] ${
-                    solid
-                      ? "border-forest/10 bg-cream text-forest/80"
-                      : "border-cream/15 bg-forest text-cream/85"
-                  }`
-            }
-          >
-            {link.children.map((child) => (
-              <a
-                key={child.href + child.label}
-                href={child.href}
-                onClick={onNavigate}
-                className={`nav-link nav-link-plain ${
-                  solid ? "hover:text-cognac" : "hover:text-cognac-soft"
-                }`}
-              >
-                {child.label}
-              </a>
-            ))}
-          </div>
-        </div>
+        <Flyout items={link.children} solid={solid} />
       </div>
     ) : (
-      <a
-        key={link.href}
-        href={link.href}
-        onClick={onNavigate}
-        className={`nav-link ${stacked ? "nav-link-plain" : ""} ${tone}`}
-      >
+      <a key={link.href} href={link.href} className={`nav-link ${tone}`}>
         {link.label}
       </a>
     ),
@@ -143,7 +227,7 @@ export function SiteHeader({ locale = "en" }: Props) {
           solid ? "site-header--solid" : "site-header--over-hero"
         }${hidden ? " site-header--hidden" : ""}`}
       >
-        <div className="section-wrap flex h-16 items-center justify-between md:h-20">
+        <div className="section-wrap flex min-h-16 items-center justify-between gap-3 py-2 md:min-h-20">
           <a
             href="#main"
             aria-label={t.logoAlt}
@@ -166,7 +250,7 @@ export function SiteHeader({ locale = "en" }: Props) {
             />
           </a>
           <nav
-            className={`hidden items-center gap-1 font-mono text-[11px] uppercase tracking-[0.14em] xl:flex ${
+            className={`hidden max-w-[68%] flex-wrap items-center justify-end gap-0 font-mono text-[10px] uppercase tracking-[0.08em] xl:flex xl:text-[11px] ${
               solid ? "text-forest/75" : "text-cream/80"
             }`}
             aria-label={t.footerPagesLabel}
@@ -206,6 +290,9 @@ export function SiteHeader({ locale = "en" }: Props) {
                 stacked
                 onNavigate={() => setOpen(false)}
               />
+              <div className={`mt-4 border-t pt-4 ${solid ? "border-forest/10" : "border-cream/15"}`}>
+                <LocaleSwitcher locale={locale} tone={solid ? "solid" : "hero"} />
+              </div>
             </div>
           </nav>
         ) : null}

@@ -14,7 +14,11 @@ export type HomeCopy = {
   nav: {
     href: string;
     label: string;
-    children?: { href: string; label: string }[];
+    children?: {
+      href: string;
+      label: string;
+      children?: { href: string; label: string }[];
+    }[];
   }[];
   call: string;
   pause: string;
@@ -22,6 +26,7 @@ export type HomeCopy = {
   pauseFilm: string;
   playFilm: string;
   aboutMark: string;
+  workTitle: string;
   aboutTitle: string;
   aboutP1: string;
   aboutP2: string;
@@ -65,6 +70,7 @@ export type HomeCopy = {
   offerings: { title: string; copy: string }[];
   pathMark: string;
   pathTitle: string;
+  pathLead: string;
   steps: { title: string; copy: string }[];
   faqMark: string;
   faqTitle: string;
@@ -112,10 +118,13 @@ const en: HomeCopy = {
     { href: "#about", label: "About" },
     {
       href: "#sir",
-      label: "Dholera SIR",
+      label: "Dholera SIR - General Information",
       children: [
-        { href: "#policies", label: "Policies" },
-        { href: "#authority", label: "Which Authority" },
+        {
+          href: "#policies",
+          label: "Policies",
+          children: [{ href: "#authority", label: "Which Authority" }],
+        },
         { href: "/stories/dholera-master-plan", label: "Master Plan" },
       ],
     },
@@ -130,12 +139,13 @@ const en: HomeCopy = {
   pauseFilm: "Pause film",
   playFilm: "Play film",
   aboutMark: "What we do",
-  aboutTitle: "Understand Dholera before you buy. Papers first, investment next.",
+  workTitle: "What Do We Do",
+  aboutTitle: "Understand Dholera before you buy. Paper first, investment next.",
   aboutP1:
     "Ethique Realty advises buyers and investors around Dholera SIR with a simple standard: verified documentation, a site visit before commitment, and no pressure theatre. We explain the corridor as it is: what is live, what is planned, and what still needs a walk on ground.",
   aboutP2:
     "From the first WhatsApp note through registration support, one team owns the thread. That is how we work in Dholera.",
-  aboutAside: "Papers first. Investment next.",
+  aboutAside: "Paper first, investment next.",
   aboutAsideSub: "Dholera Smart City, Gujarat",
   policiesLabel: "Policies",
   policiesBody:
@@ -163,42 +173,42 @@ const en: HomeCopy = {
       copy: "The Tata semiconductor plant is the one people name first.",
     },
     {
-      title: "Wind",
+      title: "Windmill",
       copy: "Wind power is part of the Gujarat coast story around this belt.",
     },
     {
-      title: "Solar",
+      title: "Solar Energy",
       copy: "Solar is planned into the green-city idea, not a side poster.",
     },
     {
-      title: "Green energy",
+      title: "Green Energy",
       copy: "Clean power sits next to manufacturing in the same plan.",
     },
     {
-      title: "Hydropower",
+      title: "Hydromobile",
       copy: "Water-based power is part of the wider Gujarat grid people ask about.",
     },
     {
-      title: "Data centre",
+      title: "Datacenter",
       copy: "Data centres are being talked about as a coming use inside the region.",
     },
   ],
   industryHighlights: [
     {
-      value: "Source first",
+      value: "₹20 lakh crore",
       label:
-        "Investment totals show up in briefings. We repeat a number only when you can read the source.",
+        "Projected investment scale named for the Dholera corridor. Not a return promise.",
     },
     {
-      value: "Tata plant",
+      value: "₹1 lakh crore",
       label:
-        "Buyers name the semiconductor plant first. On a visit we show what is live.",
+        "Tata semiconductor figure quoted for the plant. On a visit we show what is live.",
     },
   ],
   placesMark: "Key places",
   placesTitle: "Places that matter around Dholera.",
   placesLead:
-    "Diamond Circle joins the major junctions. Each place shows what is live and what is still on the plan.",
+    "The plan aims to grow Dholera into a manufacturing hub that can stand with cities such as Shanghai and Dubai. Diamond Circle connects the major junctions.",
   placeLive: "Live",
   placePlan: "On the plan",
   readNote: "Read note",
@@ -257,7 +267,7 @@ const en: HomeCopy = {
   whyEthique: [
     "Straight talk on title, paperwork, and risk - before any parcel shortlist",
     "Guided site visits so infrastructure claims meet the ground",
-    "Investor-first advice, not inventory pressure",
+    "Clear advice, no brochure pressure",
     "One point of contact owns your thread from WhatsApp to registration",
     "WhatsApp-first support for NRI and local buyers",
     "Built for long-term Dholera relationships, not one-off brochure closes",
@@ -279,7 +289,8 @@ const en: HomeCopy = {
     },
   ],
   pathMark: "The path",
-  pathTitle: "End to end solutioning",
+  pathTitle: "End-to-end solutioning",
+  pathLead: "Right from the first step, this is end-to-end solutioning.",
   steps: [
     {
       title: "Enquire",
@@ -299,7 +310,7 @@ const en: HomeCopy = {
     },
     {
       title: "NA conversion",
-      copy: "Convert the land to non-agricultural use where the law requires it.",
+      copy: "Non-agriculture use conversion, where the law requires it.",
     },
     {
       title: "Registry",
@@ -310,8 +321,8 @@ const en: HomeCopy = {
       copy: "Take the building plan through approval for the use you want.",
     },
     {
-      title: "Marketing support",
-      copy: "Print marketing and digital marketing when the plot is ready to go to market.",
+      title: "Events and marketing support",
+      copy: "Print marketing and digital marketing when the plot is ready to go out.",
     },
   ],
   faqMark: "FAQ",
@@ -369,10 +380,13 @@ const hi: HomeCopy = {
     { href: "#about", label: "परिचय" },
     {
       href: "#sir",
-      label: "धोलेरा SIR",
+      label: "धोलेरा SIR - सामान्य जानकारी",
       children: [
-        { href: "#policies", label: "नीतियाँ" },
-        { href: "#authority", label: "कौन सी अथॉरिटी" },
+        {
+          href: "#policies",
+          label: "नीतियाँ",
+          children: [{ href: "#authority", label: "कौन सी अथॉरिटी" }],
+        },
         { href: "/stories/dholera-master-plan", label: "मास्टर प्लान" },
       ],
     },
@@ -387,12 +401,13 @@ const hi: HomeCopy = {
   pauseFilm: "फिल्म रोकें",
   playFilm: "फिल्म चलाएँ",
   aboutMark: "हम क्या करते हैं",
+  workTitle: "हम क्या करते हैं",
   aboutTitle: "खरीदने से पहले धोलेरा समझें. पहले कागज़ात, फिर निवेश।",
   aboutP1:
     "Ethique Realty धोलेरा SIR के आसपास खरीदारों और इन्वेस्टर्स को सलाह देता है। नियम सीधा है: वेरिफाइड कागज़ात, कमिटमेंट से पहले साइट विज़िट, और कोई दबाव वाली सेलिंग नहीं।",
   aboutP2:
     "कॉरिडोर जैसी है वैसी समझाते हैं: क्या लाइव है, क्या प्लान पर है, और क्या अभी ग्राउंड पर चेक करना बाकी है।",
-  aboutAside: "पहले कागज़ात. फिर निवेश।",
+  aboutAside: "पहले कागज़, फिर निवेश.",
   aboutAsideSub: "धोलेरा स्मार्ट सिटी, गुजरात",
   policiesLabel: "नीतियाँ",
   policiesBody:
@@ -417,28 +432,28 @@ const hi: HomeCopy = {
     "विज़िट पर खरीदार इन्हीं इंडस्ट्रीज़ के बारे में पूछते हैं.",
   industries: [
     { title: "सेमीकंडक्टर", copy: "लोग सबसे पहले Tata के सेमीकंडक्टर प्लांट का नाम लेते हैं।" },
-    { title: "विंड", copy: "इस बेल्ट की हवा से बिजली गुजरात कोस्ट की कहानी का हिस्सा है।" },
-    { title: "सोलर", copy: "सोलर ग्रीन-सिटी प्लान का हिस्सा है, अलग पोस्टर नहीं।" },
+    { title: "विंडमिल", copy: "इस बेल्ट की हवा से बिजली गुजरात कोस्ट की कहानी का हिस्सा है।" },
+    { title: "सोलर एनर्जी", copy: "सोलर ग्रीन-सिटी प्लान का हिस्सा है, अलग पोस्टर नहीं।" },
     { title: "ग्रीन एनर्जी", copy: "साफ बिजली और मैन्युफैक्चरिंग एक ही प्लान में साथ बैठते हैं।" },
-    { title: "हाइड्रोपावर", copy: "पानी से बिजली, जिसके बारे में लोग गुजरात ग्रिड पर पूछते हैं।" },
+    { title: "हाइड्रोमोबाइल", copy: "पानी से बिजली, जिसके बारे में लोग गुजरात ग्रिड पर पूछते हैं।" },
     { title: "डेटा सेंटर", copy: "डेटा सेंटर को इस इलाके के आने वाले इस्तेमाल के रूप में बात की जा रही है।" },
   ],
   industryHighlights: [
     {
-      value: "पहले स्रोत",
+      value: "₹20 लाख करोड़",
       label:
-        "ब्रीफिंग में निवेश के आँकड़े आते हैं. संख्या तभी दोहराते हैं जब स्रोत आपके हाथ में हो.",
+        "धोलेरा कॉरिडोर के लिए बताया गया अनुमानित निवेश. यह रिटर्न का वादा नहीं है.",
     },
     {
-      value: "Tata प्लांट",
+      value: "₹1 लाख करोड़",
       label:
-        "खरीदार सबसे पहले सेमीकंडक्टर प्लांट का नाम लेते हैं. विज़िट पर जो लाइव है वही दिखाते हैं.",
+        "Tata सेमीकंडक्टर प्लांट के लिए बताया गया आँकड़ा. विज़िट पर जो लाइव है वही दिखाते हैं.",
     },
   ],
   placesMark: "महत्वपूर्ण जगहें",
   placesTitle: "धोलेरा के आसपास ये जगहें मायने रखती हैं।",
   placesLead:
-    "डायमंड सर्कल बड़े जंक्शन जोड़ता है. हर जगह बताती है, क्या लाइव है और क्या अभी प्लान पर है.",
+    "प्लान का मकसद धोलेरा को एक मैन्युफैक्चरिंग हब बनाना है, जो शंघाई और दुबई जैसे शहरों के साथ खड़ा हो सके. डायमंड सर्कल बड़े जंक्शन जोड़ता है.",
   placeLive: "लाइव",
   placePlan: "प्लान पर",
   readNote: "नोट पढ़ें",
@@ -519,7 +534,8 @@ const hi: HomeCopy = {
     },
   ],
   pathMark: "पथ",
-  pathTitle: "शुरुआत से आखिर तक समाधान",
+  pathTitle: "एंड-टू-एंड सॉल्यूशन",
+  pathLead: "पहले कदम से आखिर तक, यही एंड-टू-एंड सॉल्यूशन है.",
   steps: [
     { title: "पूछताछ", copy: "बजट, टाइमलाइन और प्लॉट साइज़ WhatsApp पर बताएँ।" },
     { title: "साइट विज़िट", copy: "ज़मीन और आसपास का इन्फ्रा टीम के साथ देखें।" },
@@ -591,10 +607,13 @@ const gu: HomeCopy = {
     { href: "#about", label: "પરિચય" },
     {
       href: "#sir",
-      label: "ધોલેરા SIR",
+      label: "ધોલેરા SIR - સામાન્ય માહિતી",
       children: [
-        { href: "#policies", label: "નીતિઓ" },
-        { href: "#authority", label: "કઈ ઑથોરિટી" },
+        {
+          href: "#policies",
+          label: "નીતિઓ",
+          children: [{ href: "#authority", label: "કઈ ઑથોરિટી" }],
+        },
         { href: "/stories/dholera-master-plan", label: "માસ્ટર પ્લાન" },
       ],
     },
@@ -609,12 +628,13 @@ const gu: HomeCopy = {
   pauseFilm: "ફિલ્મ અટકાવો",
   playFilm: "ફિલ્મ ચલાવો",
   aboutMark: "અમે શું કરીએ છીએ",
+  workTitle: "અમે શું કરીએ છીએ",
   aboutTitle: "ખરીદતા પહેલાં ધોલેરા સમજો. પહેલાં કાગળો, પછી રોકાણ.",
   aboutP1:
     "Ethique Realty ધોલેરા SIR આસપાસ ખરીદદારો અને ઇન્વેસ્ટર્સને સલાહ આપે છે. નિયમ સાદો છે: વેરિફાઇડ કાગળો, કમિટમેન્ટ પહેલાં સાઇટ વિઝિટ, અને દબાણવાળી સેલિંગ નહીં.",
   aboutP2:
     "કોરિડોર જેવો છે તેવો સમજાવીએ છીએ: શું લાઇવ છે, શું પ્લાન પર છે, અને શું હજુ જમીન પર ચેક કરવાનું બાકી છે.",
-  aboutAside: "પહેલાં કાગળો. પછી રોકાણ.",
+  aboutAside: "પહેલાં કાગળ, પછી રોકાણ.",
   aboutAsideSub: "ધોલેરા સ્માર્ટ સિટી, ગુજરાત",
   policiesLabel: "નીતિઓ",
   policiesBody:
@@ -636,28 +656,28 @@ const gu: HomeCopy = {
     "વિઝિટ પર ખરીદદારો આ જ ઇન્ડસ્ટ્રીઝ વિશે પૂછે છે.",
   industries: [
     { title: "સેમિકન્ડક્ટર", copy: "લોકો સૌથી પહેલાં Tata સેમિકન્ડક્ટર પ્લાન્ટનું નામ લે છે." },
-    { title: "વિન્ડ", copy: "પવન ઊર્જા આ બેલ્ટની ગુજરાત કોસ્ટ વાતનો ભાગ છે." },
-    { title: "સોલર", copy: "સોલર ગ્રીન-સિટી પ્લાનનો ભાગ છે, અલગ પોસ્ટર નહીં." },
+    { title: "વિન્ડમિલ", copy: "પવન ઊર્જા આ બેલ્ટની ગુજરાત કોસ્ટ વાતનો ભાગ છે." },
+    { title: "સોલર એનર્જી", copy: "સોલર ગ્રીન-સિટી પ્લાનનો ભાગ છે, અલગ પોસ્ટર નહીં." },
     { title: "ગ્રીન એનર્જી", copy: "સ્વચ્છ વીજળી અને મેન્યુફેક્ચરિંગ એક જ પ્લાનમાં સાથે છે." },
-    { title: "હાઇડ્રોપાવર", copy: "પાણીથી વીજળી, જેના વિશે લોકો ગુજરાત ગ્રિડ પર પૂછે છે." },
+    { title: "હાઇડ્રોમોબાઇલ", copy: "પાણીથી વીજળી, જેના વિશે લોકો ગુજરાત ગ્રિડ પર પૂછે છે." },
     { title: "ડેટા સેન્ટર", copy: "ડેટા સેન્ટરને આ વિસ્તારના આગામી ઉપયોગ તરીકે વાત થઈ રહી છે." },
   ],
   industryHighlights: [
     {
-      value: "પહેલાં સ્ત્રોત",
+      value: "₹20 લાખ કરોડ",
       label:
-        "બ્રીફિંગમાં રોકાણના આંકડા આવે છે. સંખ્યા ત્યારે જ કહીએ છીએ જ્યારે સ્ત્રોત તમારા હાથમાં હોય.",
+        "ધોલેરા કોરિડોર માટે કહેવાયેલું અંદાજિત રોકાણ. આ વળતરનું વચન નથી.",
     },
     {
-      value: "Tata પ્લાન્ટ",
+      value: "₹1 લાખ કરોડ",
       label:
-        "ખરીદદારો સૌથી પહેલાં સેમિકન્ડક્ટર પ્લાન્ટનું નામ લે છે. વિઝિટ પર જે લાઇવ છે તે જ બતાવીએ છીએ.",
+        "Tata સેમિકન્ડક્ટર પ્લાન્ટ માટે કહેવાયેલો આંકડો. વિઝિટ પર જે લાઇવ છે તે જ બતાવીએ છીએ.",
     },
   ],
   placesMark: "મહત્વની જગ્યાઓ",
   placesTitle: "ધોલેરા આસપાસ આ જગ્યાઓ મહત્વની છે.",
   placesLead:
-    "ડાયમંડ સર્કલ મોટા જંક્શન જોડે છે. દરેક જગ્યા બતાવે છે, શું લાઇવ છે અને શું હજુ પ્લાન પર છે.",
+    "પ્લાનનો મકસદ ધોલેરાને મેન્યુફેક્ચરિંગ હબ બનાવવાનો છે, જે શંઘાઈ અને દુબઈ જેવા શહેરો સાથે ઊભું રહી શકે. ડાયમંડ સર્કલ મોટા જંક્શન જોડે છે.",
   placeLive: "લાઇવ",
   placePlan: "પ્લાન પર",
   readNote: "નોંધ વાંચો",
@@ -738,7 +758,8 @@ const gu: HomeCopy = {
     },
   ],
   pathMark: "માર્ગ",
-  pathTitle: "શરૂઆતથી અંત સુધી સોલ્યુશન",
+  pathTitle: "એન્ડ-ટુ-એન્ડ સોલ્યુશન",
+  pathLead: "પહેલા પગલાથી અંત સુધી, આ એન્ડ-ટુ-એન્ડ સોલ્યુશન છે.",
   steps: [
     {
       title: "પૂછપરછ",
@@ -828,10 +849,13 @@ const mr: HomeCopy = {
     { href: "#about", label: "परिचय" },
     {
       href: "#sir",
-      label: "धोलेरा SIR",
+      label: "धोलेरा SIR - सामान्य माहिती",
       children: [
-        { href: "#policies", label: "धोरणे" },
-        { href: "#authority", label: "कोणती अथॉरिटी" },
+        {
+          href: "#policies",
+          label: "धोरणे",
+          children: [{ href: "#authority", label: "कोणती अथॉरिटी" }],
+        },
         { href: "/stories/dholera-master-plan", label: "मास्टर प्लॅन" },
       ],
     },
@@ -846,12 +870,13 @@ const mr: HomeCopy = {
   pauseFilm: "फिल्म थांबवा",
   playFilm: "फिल्म चालू",
   aboutMark: "आम्ही काय करतो",
+  workTitle: "आम्ही काय करतो",
   aboutTitle: "खरेदीपूर्वी धोलेरा समजून घ्या. आधी कागदपत्रे, नंतर गुंतवणूक.",
   aboutP1:
     "Ethique Realty धोलेरा SIR भोवती खरेदीदार आणि इन्व्हेस्टर्सना सल्ला देते. नियम सोपा आहे: व्हेरिफाइड कागदपत्रे, कमिटमेंटपूर्वी साइट व्हिजिट, आणि दबाव असलेली सेलिंग नाही.",
   aboutP2:
     "कॉरिडॉर जसा आहे तसा समजावतो: काय लाइव्ह आहे, काय प्लॅनवर आहे, आणि काय अजून जमिनीवर तपासायचे आहे.",
-  aboutAside: "आधी कागदपत्रे. नंतर गुंतवणूक.",
+  aboutAside: "आधी कागद, नंतर गुंतवणूक.",
   aboutAsideSub: "धोलेरा स्मार्ट सिटी, गुजरात",
   policiesLabel: "धोरणे",
   policiesBody:
@@ -873,28 +898,28 @@ const mr: HomeCopy = {
     "व्हिजिटवर खरेदीदार याच इंडस्ट्रींबद्दल विचारतात.",
   industries: [
     { title: "सेमिकंडक्टर", copy: "लोक सगळ्यात आधी Tata सेमिकंडक्टर प्लांटचे नाव घेतात." },
-    { title: "विंड", copy: "वारा वीज या बेल्टच्या गुजरात कोस्ट कथेचा भाग आहे." },
-    { title: "सोलर", copy: "सोलर ग्रीन-सिटी प्लॅनचा भाग आहे, वेगळे पोस्टर नाही." },
+    { title: "विंडमिल", copy: "वारा वीज या बेल्टच्या गुजरात कोस्ट कथेचा भाग आहे." },
+    { title: "सोलर एनर्जी", copy: "सोलर ग्रीन-सिटी प्लॅनचा भाग आहे, वेगळे पोस्टर नाही." },
     { title: "ग्रीन एनर्जी", copy: "स्वच्छ वीज आणि मॅन्युफॅक्चरिंग एकाच प्लॅनमध्ये सोबत आहेत." },
-    { title: "हायड्रोपॉवर", copy: "पाण्यापासून वीज, ज्याबद्दल लोक गुजरात ग्रिडवर विचारतात." },
+    { title: "हायड्रोमोबाइल", copy: "पाण्यापासून वीज, ज्याबद्दल लोक गुजरात ग्रिडवर विचारतात." },
     { title: "डेटा सेंटर", copy: "डेटा सेंटर या भागातील येणाऱ्या वापराबद्दल बोलले जात आहे." },
   ],
   industryHighlights: [
     {
-      value: "आधी स्रोत",
+      value: "₹20 लाख कोटी",
       label:
-        "ब्रीफिंगमध्ये गुंतवणुकीचे आकडे येतात. संख्या तेव्हाच सांगतो जेव्हा स्रोत तुमच्या हातात असेल.",
+        "धोलेरा कॉरिडॉरसाठी सांगितलेली अंदाजित गुंतवणूक. हे परताव्याचे वचन नाही.",
     },
     {
-      value: "Tata प्लांट",
+      value: "₹1 लाख कोटी",
       label:
-        "खरेदीदार सगळ्यात आधी सेमिकंडक्टर प्लांटचे नाव घेतात. व्हिजिटवर जे लाइव्ह आहे तेच दाखवतो.",
+        "Tata सेमिकंडक्टर प्लांटसाठी सांगितलेला आकडा. व्हिजिटवर जे लाइव्ह आहे तेच दाखवतो.",
     },
   ],
   placesMark: "महत्त्वाच्या जागा",
   placesTitle: "धोलेराभोवती या जागा महत्त्वाच्या आहेत.",
   placesLead:
-    "डायमंड सर्कल मोठे जंक्शन जोडतो. प्रत्येक जागा दाखवते, काय लाइव्ह आहे आणि काय अजून प्लॅनवर आहे.",
+    "प्लॅनचा हेतू धोलेराला मॅन्युफॅक्चरिंग हब बनवणे आहे, जे शांघाय आणि दुबईसारख्या शहरांसोबत उभे राहू शकेल. डायमंड सर्कल मोठे जंक्शन जोडतो.",
   placeLive: "लाइव्ह",
   placePlan: "प्लॅनवर",
   readNote: "नोंद वाचा",
@@ -975,7 +1000,8 @@ const mr: HomeCopy = {
     },
   ],
   pathMark: "मार्ग",
-  pathTitle: "सुरुवातीपासून शेवटपर्यंत सोडवणूक",
+  pathTitle: "एंड-टू-एंड सोल्यूशन",
+  pathLead: "पहिल्या पावलापासून शेवटपर्यंत, हे एंड-टू-एंड सोल्यूशन आहे.",
   steps: [
     {
       title: "चौकशी",
