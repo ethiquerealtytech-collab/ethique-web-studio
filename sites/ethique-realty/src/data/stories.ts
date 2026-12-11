@@ -244,7 +244,7 @@ Finally, remember that Ethique Realty is a land advisory practice, not a brochur
   {
     slug: "dholera-master-plan",
     title: "Dholera Master Plan",
-    image: "/place-master-plan.jpg",
+    image: "/v2/dholera-smart-plan-clean.webp",
     excerpt: 'The planning frame that separates uses, phases, and what is meant to activate first.',
     body: `Dholera Master Plan is one of the places people ask about when they try to understand Dholera without marketing noise. This note keeps the language simple. It explains what the place is, why it shows up in site visits, and how Ethique Realty talks about it when a buyer wants clarity before commitment.
 

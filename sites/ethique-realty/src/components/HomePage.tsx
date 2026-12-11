@@ -13,8 +13,12 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SkipToContent } from "@/components/SkipToContent";
 import { StaggerReveal } from "@/components/StaggerReveal";
 import { TrustStrip } from "@/components/TrustStrip";
+import { MasterPlan } from "@/components/MasterPlan";
+import { CivicFilm } from "@/components/CivicFilm";
+import { VisionBanner } from "@/components/VisionBanner";
 import { HandBullet } from "@/components/HandBullet";
 import { getHomeCopy } from "@/data/homeCopy";
+import { getV2Copy } from "@/data/v2Copy";
 import { placeCopy, placeSlides } from "@/data/places";
 import type { Locale } from "@/lib/locale";
 import { getLocaleMeta } from "@/lib/locale";
@@ -26,6 +30,7 @@ type Props = {
 
 export function HomePage({ locale }: Props) {
   const t = getHomeCopy(locale);
+  const v2 = getV2Copy(locale);
   const meta = getLocaleMeta(locale);
 
   return (
@@ -157,6 +162,9 @@ export function HomePage({ locale }: Props) {
         </section>
 
         <div className="section-rule" aria-hidden />
+        <MasterPlan copy={v2} />
+        <CivicFilm copy={v2} playLabel={t.play} pauseLabel={t.pause} />
+
         <section id="sir" className="section section-warm">
           <div className="section-wrap">
             <Reveal variant="rise">
@@ -363,6 +371,8 @@ export function HomePage({ locale }: Props) {
         </section>
 
         <FaqSection locale={locale} />
+
+        <VisionBanner copy={v2} enquire={t.enquire} />
 
         <section
           id="enquire"

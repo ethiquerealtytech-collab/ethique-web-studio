@@ -96,7 +96,7 @@ export const placeSlides: PlaceSlide[] = [
     titleHi: "धोलेरा मास्टर प्लान",
     titleGu: "ધોલેરા માસ્ટર પ્લાન",
     titleMr: "धोलेरा मास्टर प्लॅन",
-    image: "/place-master-plan.jpg",
+    image: "/v2/dholera-smart-plan-clean.webp",
     state: "plan",
     cue: "How the city is being laid out",
     cueHi: "शहर कैसे बिछाया जा रहा है",

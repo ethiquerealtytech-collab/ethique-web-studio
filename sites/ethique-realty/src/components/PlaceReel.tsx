@@ -126,14 +126,24 @@ export function PlaceReel({
                   tabIndex={duplicate ? -1 : undefined}
                   className="place-card group block"
                 >
-                  <div className="media-ground relative aspect-[3/2] overflow-hidden">
+                  <div
+                    className={`relative aspect-[3/2] overflow-hidden ${
+                      slide.slug === "dholera-master-plan"
+                        ? "border border-cognac/20 bg-cream"
+                        : "media-ground"
+                    }`}
+                  >
                     {slide.image ? (
                       <Image
                         src={slide.image}
                         alt={duplicate ? "" : slide.alt}
                         fill
                         sizes="(min-width: 768px) 28rem, 78vw"
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                        className={
+                          slide.slug === "dholera-master-plan"
+                            ? "object-contain p-2"
+                            : "object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                        }
                       />
                     ) : null}
                   </div>

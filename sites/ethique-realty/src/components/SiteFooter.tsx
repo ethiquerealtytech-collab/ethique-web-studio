@@ -1,5 +1,6 @@
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { getHomeCopy } from "@/data/homeCopy";
+import { getV2Copy } from "@/data/v2Copy";
 import type { Locale } from "@/lib/locale";
 import { siteConfig } from "@/lib/site";
 
@@ -9,6 +10,7 @@ type Props = {
 
 export function SiteFooter({ locale = "en" }: Props) {
   const t = getHomeCopy(locale);
+  const v2 = getV2Copy(locale);
 
   return (
     <footer className="border-t border-cognac/20 bg-ink py-12 text-cream/60">
@@ -107,6 +109,9 @@ export function SiteFooter({ locale = "en" }: Props) {
         >
           CC BY-SA 4.0
         </a>
+      </p>
+      <p className="section-wrap mt-4 max-w-4xl text-[11px] leading-relaxed text-cream/40">
+        {v2.disclaimer}
       </p>
     </footer>
   );
