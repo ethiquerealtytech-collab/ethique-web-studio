@@ -7,13 +7,13 @@ type Props = {
 };
 
 /**
- * Enquire sits above WhatsApp.
- * On a phone WhatsApp is already in the bottom bar, so only Enquire floats, clear of that bar.
+ * Enquire is a right-edge tab, separate from the green WhatsApp control.
+ * On a phone WhatsApp lives in the bottom bar, so only the tab is shown.
  */
 export function ContactDock({ enquire, whatsapp }: Props) {
   return (
     <div className="contact-dock">
-      <a href="#enquire" className="btn-cta contact-dock-enquire">
+      <a href="#enquire" className="contact-dock-enquire">
         {enquire}
       </a>
       <a

@@ -1,11 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { MobileActionBar } from "@/components/MobileActionBar";
 import { getHomeCopy } from "@/data/homeCopy";
-import type { Locale } from "@/lib/locale";
+import { localePath, type Locale } from "@/lib/locale";
 import { siteConfig } from "@/lib/site";
 
 type Props = {
@@ -18,15 +18,37 @@ type NavItem = {
   children?: NavItem[];
 };
 
+function resolveHref(locale: Locale, href: string) {
+  if (!href.startsWith("#")) return href;
+  const base = localePath(locale);
+  return base === "/" ? `/${href}` : `${base}${href}`;
+}
+
+/** Mobile list uses the short name. Desktop keeps the full label. */
+function menuLabel(href: string, label: string) {
+  if (href !== "#sir") return label;
+  const short = label.split(" - ")[0]?.trim();
+  return short || label;
+}
+
+function flatChildren(items: NavItem[]): NavItem[] {
+  const out: NavItem[] = [];
+  for (const item of items) {
+    out.push({ href: item.href, label: item.label });
+    if (item.children?.length) out.push(...flatChildren(item.children));
+  }
+  return out;
+}
+
 function Flyout({
   items,
   solid,
-  onNavigate,
+  locale,
   nested = false,
 }: {
   items: NavItem[];
   solid: boolean;
-  onNavigate?: () => void;
+  locale: Locale;
   nested?: boolean;
 }) {
   return (
@@ -48,8 +70,7 @@ function Flyout({
           child.children?.length ? (
             <div key={child.href}>
               <a
-                href={child.href}
-                onClick={onNavigate}
+                href={resolveHref(locale, child.href)}
                 className={`nav-link nav-link-plain ${solid ? "hover:text-cognac" : "hover:text-cognac-soft"}`}
               >
                 {child.label}
@@ -58,8 +79,7 @@ function Flyout({
                 {child.children.map((nested) => (
                   <a
                     key={nested.href}
-                    href={nested.href}
-                    onClick={onNavigate}
+                    href={resolveHref(locale, nested.href)}
                     className={`nav-link nav-link-plain ${solid ? "hover:text-cognac" : "hover:text-cognac-soft"}`}
                   >
                     {nested.label}
@@ -70,8 +90,7 @@ function Flyout({
           ) : (
             <a
               key={child.href + child.label}
-              href={child.href}
-              onClick={onNavigate}
+              href={resolveHref(locale, child.href)}
               className={`nav-link nav-link-plain ${solid ? "hover:text-cognac" : "hover:text-cognac-soft"}`}
             >
               {child.label}
@@ -83,87 +102,27 @@ function Flyout({
   );
 }
 
-function MobileBranch({
-  item,
-  solid,
-  onNavigate,
-}: {
-  item: NavItem;
-  solid: boolean;
-  onNavigate?: () => void;
-}) {
-  const [open, setOpen] = useState(false);
-  const tone = solid ? "text-forest hover:text-cognac" : "text-cream hover:text-cognac-soft";
-
-  if (!item.children?.length) {
-    return (
-      <a href={item.href} onClick={onNavigate} className={`nav-link nav-link-plain ${tone}`}>
-        {item.label}
-      </a>
-    );
-  }
-
-  return (
-    <div>
-      <div className="flex items-stretch">
-        <a href={item.href} onClick={onNavigate} className={`nav-link nav-link-plain min-w-0 flex-1 ${tone}`}>
-          {item.label}
-        </a>
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-label={item.label}
-          onClick={() => setOpen((value) => !value)}
-          className={`nav-link nav-link-plain px-3 ${tone}`}
-        >
-          <span aria-hidden>{open ? "−" : "+"}</span>
-        </button>
-      </div>
-      {open ? (
-        <div className="flex flex-col border-l border-current/25 pl-3">
-          {item.children.map((child) => (
-            <MobileBranch
-              key={child.href + child.label}
-              item={child}
-              solid={solid}
-              onNavigate={onNavigate}
-            />
-          ))}
-        </div>
-      ) : null}
-    </div>
-  );
-}
-
 function NavItems({
   items,
   solid,
-  onNavigate,
-  stacked = false,
+  locale,
 }: {
   items: NavItem[];
   solid: boolean;
-  onNavigate?: () => void;
-  stacked?: boolean;
+  locale: Locale;
 }) {
-  const tone = solid ? "text-forest/80 hover:text-cognac" : "text-cream/85 hover:text-cognac-soft";
-
-  if (stacked) {
-    return items.map((link) => (
-      <MobileBranch key={link.href + link.label} item={link} solid={solid} onNavigate={onNavigate} />
-    ));
-  }
+  const tone = solid ? "text-forest/80 hover:text-cognac" : "text-cream hover:text-cream";
 
   return items.map((link) =>
     link.children?.length ? (
       <div key={link.href} className="nav-group relative">
-        <a href={link.href} className={`nav-link ${tone}`}>
+        <a href={resolveHref(locale, link.href)} className={`nav-link ${tone}`}>
           {link.label}
         </a>
-        <Flyout items={link.children} solid={solid} />
+        <Flyout items={link.children} solid={solid} locale={locale} />
       </div>
     ) : (
-      <a key={link.href} href={link.href} className={`nav-link ${tone}`}>
+      <a key={link.href} href={resolveHref(locale, link.href)} className={`nav-link ${tone}`}>
         {link.label}
       </a>
     ),
@@ -216,9 +175,24 @@ export function SiteHeader({ locale = "en" }: Props) {
     };
   }, [open]);
 
-  const callClass = `nav-link nav-link-plain font-mono text-[11px] uppercase tracking-[0.14em] ${
-    solid ? "text-forest" : "text-cognac-soft"
-  }`;
+  const closeMenuAndGo = (event: MouseEvent<HTMLAnchorElement>) => {
+    setOpen(false);
+    const href = event.currentTarget.getAttribute("href") ?? "";
+    const hashAt = href.indexOf("#");
+    if (hashAt < 0) return;
+    const id = href.slice(hashAt + 1);
+    const target = document.getElementById(id);
+    if (!target) return;
+    event.preventDefault();
+    document.body.style.overflow = "";
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const top = target.getBoundingClientRect().top + window.scrollY - 96;
+    window.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" });
+    window.history.pushState(null, "", `${window.location.pathname}${window.location.search}#${id}`);
+  };
+
+  const actionClass =
+    "nav-link nav-link-plain header-action font-mono text-[11px] uppercase tracking-[0.14em]";
 
   return (
     <>
@@ -251,14 +225,14 @@ export function SiteHeader({ locale = "en" }: Props) {
           </a>
           <nav
             className={`hidden max-w-[68%] flex-wrap items-center justify-end gap-0 font-mono text-[10px] uppercase tracking-[0.08em] xl:flex xl:text-[11px] ${
-              solid ? "text-forest/75" : "text-cream/80"
+              solid ? "text-forest/75" : "text-cream"
             }`}
             aria-label={t.footerPagesLabel}
           >
-            <NavItems items={t.nav} solid={solid} />
+            <NavItems items={t.nav} solid={solid} locale={locale} />
           </nav>
-          <div className="flex items-center gap-1 xl:hidden">
-            <a href={`tel:${siteConfig.phoneE164}`} className={callClass}>
+          <div className="flex items-center gap-1.5 xl:hidden">
+            <a href={`tel:${siteConfig.phoneE164}`} className={actionClass}>
               {t.call}
             </a>
             <button
@@ -266,32 +240,47 @@ export function SiteHeader({ locale = "en" }: Props) {
               aria-expanded={open}
               aria-controls="site-menu"
               onClick={() => setOpen((value) => !value)}
-              className={`nav-link nav-link-plain font-mono text-[11px] uppercase tracking-[0.14em] ${
-                solid ? "text-forest" : "text-cognac-soft"
-              }`}
+              className={actionClass}
             >
               {open ? t.menuClose : t.menu}
             </button>
           </div>
         </div>
         {open ? (
-          <nav
-            id="site-menu"
-            className={`site-menu border-t font-mono text-[11px] uppercase tracking-[0.14em] xl:hidden ${
-              solid
-                ? "border-forest/10 bg-cream text-forest/80"
-                : "border-cream/15 bg-forest text-cream/85"
-            }`}
-          >
-            <div className="section-wrap flex flex-col py-4">
-              <NavItems
-                items={t.nav}
-                solid={solid}
-                stacked
-                onNavigate={() => setOpen(false)}
-              />
-              <div className={`mt-4 border-t pt-4 ${solid ? "border-forest/10" : "border-cream/15"}`}>
-                <LocaleSwitcher locale={locale} tone={solid ? "solid" : "hero"} />
+          <nav id="site-menu" className="site-menu xl:hidden" aria-label={t.footerPagesLabel}>
+            <div className="section-wrap site-menu-panel">
+              <ul className="site-menu-list">
+                {t.nav.map((item) => {
+                  const children = item.children?.length ? flatChildren(item.children) : [];
+                  return (
+                    <li key={item.href} className="site-menu-item">
+                      <a
+                        href={resolveHref(locale, item.href)}
+                        onClick={closeMenuAndGo}
+                        className="site-menu-link"
+                      >
+                        {menuLabel(item.href, item.label)}
+                      </a>
+                      {children.length > 0 ? (
+                        <div className="site-menu-children">
+                          {children.map((child) => (
+                            <a
+                              key={child.href + child.label}
+                              href={resolveHref(locale, child.href)}
+                              onClick={closeMenuAndGo}
+                              className="site-menu-child"
+                            >
+                              {child.label}
+                            </a>
+                          ))}
+                        </div>
+                      ) : null}
+                    </li>
+                  );
+                })}
+              </ul>
+              <div className="site-menu-lang">
+                <LocaleSwitcher locale={locale} tone="solid" />
               </div>
             </div>
           </nav>

@@ -114,14 +114,22 @@ export default async function StoryPage({
       </header>
 
       <article id="main" className="bg-cream text-ink">
-        <div className="media-ground relative h-[42vh] min-h-[260px] w-full overflow-hidden md:h-[48vh]">
+        <div
+          className={`relative h-[42vh] min-h-[260px] w-full overflow-hidden md:h-[48vh] ${
+            story.image.includes("place-master-plan") ? "bg-cream" : "media-ground"
+          }`}
+        >
           <Image
             src={story.image}
             alt={`${story.title} in the Dholera corridor`}
             fill
             priority
             sizes="100vw"
-            className="object-cover"
+            className={
+              story.image.includes("place-master-plan")
+                ? "object-contain p-4 md:p-8"
+                : "object-cover"
+            }
           />
           <div className="absolute inset-0 bg-gradient-to-t from-forest/85 via-forest/30 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 mx-auto max-w-3xl px-5 pb-10 md:px-8">
