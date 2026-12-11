@@ -83,11 +83,11 @@ body {
   padding-inline: var(--gutter);
 }
 
-/* Keep body copy clear of the right-edge enquire tab on phone and tablet. */
+/* The enquire tab only peeks 24px, so copy needs a slim right margin. */
 @media (max-width: 79.99rem) {
   .section-wrap,
   .section-wrap-narrow {
-    padding-right: max(var(--gutter), 3.4rem);
+    padding-right: max(var(--gutter), 1.85rem);
   }
 
   .site-header .section-wrap,
@@ -209,6 +209,32 @@ button {
   transform: translateY(-100%);
 }
 
+.site-header-bar {
+  position: relative;
+  z-index: 2;
+}
+
+.header-menu-labels {
+  display: grid;
+}
+
+.header-menu-label {
+  grid-area: 1 / 1;
+}
+
+.header-menu-label.is-hidden {
+  visibility: hidden;
+}
+
+html.menu-open {
+  overflow: hidden;
+}
+
+html.menu-open .site-header,
+html.menu-open .mobile-actions {
+  padding-right: var(--menu-scroll-gap, 0px);
+}
+
 .nav-link {
   position: relative;
   display: inline-flex;
@@ -259,18 +285,60 @@ button {
   transform: none;
 }
 
-/* Cream list. Top-level rows get a hairline. Dholera children stay open under one rule. */
-.site-menu {
+/* Cream list stays mounted. Open eases in, close eases out. */
+.site-menu-layer {
   position: fixed;
   top: 4rem;
   right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.site-menu-layer.is-open {
+  pointer-events: auto;
+}
+
+.site-menu-backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  background: rgba(11, 35, 25, 0.28);
+  opacity: 0;
+  transition: opacity 260ms ease-in-out;
+}
+
+.site-menu-layer.is-open .site-menu-backdrop {
+  opacity: 1;
+  transition-duration: 340ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-menu {
+  position: absolute;
+  top: 0;
+  right: 0;
   bottom: calc(3.25rem + env(safe-area-inset-bottom, 0px));
   left: 0;
-  z-index: 30;
+  z-index: 1;
   overflow-y: auto;
   overscroll-behavior: contain;
   background: var(--cream);
   color: var(--forest);
+  opacity: 0;
+  transform: translate3d(0, -16px, 0);
+  transition:
+    transform 260ms ease-in-out,
+    opacity 260ms ease-in-out;
+}
+
+.site-menu-layer.is-open .site-menu {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-duration: 340ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .site-menu-panel {
@@ -335,7 +403,7 @@ button {
 }
 
 @media (min-width: 768px) {
-  .site-menu {
+  .site-menu-layer {
     top: 5rem;
   }
 }
@@ -775,7 +843,8 @@ button {
   pointer-events: none;
 }
 
-.contact-dock a {
+.contact-dock a,
+.contact-dock button {
   pointer-events: auto;
 }
 
@@ -784,42 +853,63 @@ button {
 }
 
 .contact-dock-enquire {
-  display: inline-flex;
+  --enquire-peek: 24px;
+  display: flex;
+  align-items: stretch;
+  height: 124px;
+  border-radius: 0.85rem 0 0 0.85rem;
+  border: 0;
+  border-left: 2px solid var(--gold);
+  background: #2c1e16;
+  color: #f4eadc;
+  box-shadow: none;
+  transform: translate3d(calc(100% - var(--enquire-peek)), 0, 0);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-dock-enquire.is-open {
+  transform: translate3d(0, 0, 0);
+  box-shadow: -10px 12px 28px rgba(44, 30, 22, 0.32);
+}
+
+.contact-dock-peek {
+  display: flex;
+  flex: 0 0 22px;
   align-items: center;
   justify-content: center;
-  min-width: 0;
-  min-height: 8.75rem;
-  padding: 1.05rem 0.72rem;
+  width: 22px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #f4eadc;
+}
+
+.contact-dock-chevron {
+  display: flex;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-dock-enquire.is-open .contact-dock-chevron {
+  transform: rotate(180deg);
+}
+
+.contact-dock-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.85rem 0.4rem 0.15rem;
   writing-mode: vertical-rl;
-  border-radius: 0.85rem 0 0 0.85rem;
-  border: 1px solid color-mix(in srgb, var(--forest) 42%, transparent);
-  border-right: 0;
-  border-left: 3px solid var(--gold);
-  background: var(--cream);
-  color: var(--forest);
+  color: #f4eadc;
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.6875rem;
+  font-size: 10px;
   font-weight: 500;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.12em;
+  line-height: 1;
   text-transform: uppercase;
-  box-shadow: -8px 10px 24px rgba(11, 35, 25, 0.16);
-  animation: enquire-dock-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.contact-dock-enquire:hover,
-.contact-dock-enquire:focus-visible {
-  background: var(--gold-soft);
-  color: var(--ink);
-  transform: translate3d(-4px, 0, 0);
-}
-
-@keyframes enquire-dock-in {
-  from {
-    transform: translate3d(110%, 0, 0);
-  }
-  to {
-    transform: translate3d(0, 0, 0);
-  }
+.contact-dock-enquire:not(.is-open) .contact-dock-label {
+  pointer-events: none;
 }
 
 @media (min-width: 80rem) {
@@ -932,12 +1022,15 @@ html.motion .reveal-group.is-in [data-stagger-item] {
   .btn-ghost:hover,
   .btn-ghost:active,
   .wa-fab,
-  .wa-fab:hover,
-  .contact-dock-enquire,
-  .contact-dock-enquire:hover,
-  .contact-dock-enquire:focus-visible {
+  .wa-fab:hover {
     transition: none;
     transform: none;
-    animation: none;
+  }
+
+  .site-menu,
+  .site-menu-backdrop,
+  .contact-dock-enquire,
+  .contact-dock-chevron {
+    transition: none;
   }
 }

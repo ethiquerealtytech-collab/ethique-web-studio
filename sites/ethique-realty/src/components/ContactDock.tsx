@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { siteConfig } from "@/lib/site";
 
@@ -7,15 +10,75 @@ type Props = {
 };
 
 /**
- * Enquire is a right-edge tab, separate from the green WhatsApp control.
- * On a phone WhatsApp lives in the bottom bar, so only the tab is shown.
+ * Enquire rests as a dark-brown sliver on the right edge.
+ * A tap slides the words out. The words themselves go to the form.
+ * On a phone WhatsApp already lives in the bottom bar, so only this tab shows.
  */
 export function ContactDock({ enquire, whatsapp }: Props) {
+  const [open, setOpen] = useState(false);
+  const tabRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointer = (event: PointerEvent) => {
+      if (!tabRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const scrollToEnquire = (event: MouseEvent<HTMLAnchorElement>) => {
+    const target = document.getElementById("enquire");
+    setOpen(false);
+    if (!target) return;
+    event.preventDefault();
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const top = target.getBoundingClientRect().top + window.scrollY - 96;
+    window.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" });
+    window.history.pushState(null, "", `${window.location.pathname}${window.location.search}#enquire`);
+  };
+
   return (
     <div className="contact-dock">
-      <a href="#enquire" className="contact-dock-enquire">
-        {enquire}
-      </a>
+      <div ref={tabRef} className={`contact-dock-enquire${open ? " is-open" : ""}`}>
+        <button
+          type="button"
+          className="contact-dock-peek"
+          aria-expanded={open}
+          aria-controls="enquire-tab-label"
+          aria-label={enquire}
+          onClick={() => setOpen((value) => !value)}
+        >
+          <span className="contact-dock-chevron" aria-hidden>
+            <svg viewBox="0 0 12 12" width="12" height="12">
+              <path
+                d="M7.6 2.2 3.8 6l3.8 3.8"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </span>
+        </button>
+        <a
+          id="enquire-tab-label"
+          href="#enquire"
+          className="contact-dock-label"
+          tabIndex={open ? 0 : -1}
+          onClick={scrollToEnquire}
+        >
+          {enquire}
+        </a>
+      </div>
       <a
         href={siteConfig.whatsappUrl}
         target="_blank"

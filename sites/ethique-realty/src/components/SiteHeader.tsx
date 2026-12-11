@@ -166,11 +166,14 @@ export function SiteHeader({ locale = "en" }: Props) {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const root = document.documentElement;
+    const gap = Math.max(0, window.innerWidth - root.clientWidth);
+    root.style.setProperty("--menu-scroll-gap", `${gap}px`);
+    root.classList.add("menu-open");
     document.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = previous;
+      root.classList.remove("menu-open");
+      root.style.removeProperty("--menu-scroll-gap");
       document.removeEventListener("keydown", onKey);
     };
   }, [open]);
@@ -184,7 +187,6 @@ export function SiteHeader({ locale = "en" }: Props) {
     const target = document.getElementById(id);
     if (!target) return;
     event.preventDefault();
-    document.body.style.overflow = "";
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const top = target.getBoundingClientRect().top + window.scrollY - 96;
     window.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" });
@@ -201,7 +203,7 @@ export function SiteHeader({ locale = "en" }: Props) {
           solid ? "site-header--solid" : "site-header--over-hero"
         }${hidden ? " site-header--hidden" : ""}`}
       >
-        <div className="section-wrap flex min-h-16 items-center justify-between gap-3 py-2 md:min-h-20">
+        <div className="site-header-bar section-wrap flex min-h-16 items-center justify-between gap-3 py-2 md:min-h-20">
           <a
             href="#main"
             aria-label={t.logoAlt}
@@ -240,14 +242,30 @@ export function SiteHeader({ locale = "en" }: Props) {
               aria-expanded={open}
               aria-controls="site-menu"
               onClick={() => setOpen((value) => !value)}
-              className={actionClass}
+              className={`${actionClass} header-menu-toggle`}
             >
-              {open ? t.menuClose : t.menu}
+              <span className="header-menu-labels">
+                <span className={open ? "header-menu-label is-hidden" : "header-menu-label"}>{t.menu}</span>
+                <span className={open ? "header-menu-label" : "header-menu-label is-hidden"}>{t.menuClose}</span>
+              </span>
             </button>
           </div>
         </div>
-        {open ? (
-          <nav id="site-menu" className="site-menu xl:hidden" aria-label={t.footerPagesLabel}>
+        <div className={`site-menu-layer xl:hidden${open ? " is-open" : ""}`}>
+          <button
+            type="button"
+            className="site-menu-backdrop"
+            tabIndex={-1}
+            aria-hidden="true"
+            onClick={() => setOpen(false)}
+          />
+          <nav
+            id="site-menu"
+            className="site-menu"
+            aria-label={t.footerPagesLabel}
+            aria-hidden={!open}
+            inert={!open}
+          >
             <div className="section-wrap site-menu-panel">
               <ul className="site-menu-list">
                 {t.nav.map((item) => {
@@ -284,7 +302,7 @@ export function SiteHeader({ locale = "en" }: Props) {
               </div>
             </div>
           </nav>
-        ) : null}
+        </div>
       </header>
       <MobileActionBar call={t.call} whatsapp={t.whatsapp} />
     </>
