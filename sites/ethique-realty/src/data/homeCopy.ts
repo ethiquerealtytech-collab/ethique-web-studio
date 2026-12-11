@@ -38,6 +38,8 @@ export type HomeCopy = {
   placesMark: string;
   placesTitle: string;
   placesLead: string;
+  placeLive: string;
+  placePlan: string;
   readNote: string;
   placeNext: string;
   placePrev: string;
@@ -197,6 +199,8 @@ const en: HomeCopy = {
   placesTitle: "Places that matter around Dholera.",
   placesLead:
     "Diamond Circle joins the major junctions. Each place shows what is live and what is still on the plan.",
+  placeLive: "Live",
+  placePlan: "On the plan",
   readNote: "Read note",
   placeNext: "Next",
   placePrev: "Previous",
@@ -435,6 +439,8 @@ const hi: HomeCopy = {
   placesTitle: "धोलेरा के आसपास ये जगहें मायने रखती हैं।",
   placesLead:
     "डायमंड सर्कल बड़े जंक्शन जोड़ता है. हर जगह बताती है, क्या लाइव है और क्या अभी प्लान पर है.",
+  placeLive: "लाइव",
+  placePlan: "प्लान पर",
   readNote: "नोट पढ़ें",
   placeNext: "आगे",
   placePrev: "पीछे",
@@ -652,6 +658,8 @@ const gu: HomeCopy = {
   placesTitle: "ધોલેરા આસપાસ આ જગ્યાઓ મહત્વની છે.",
   placesLead:
     "ડાયમંડ સર્કલ મોટા જંક્શન જોડે છે. દરેક જગ્યા બતાવે છે, શું લાઇવ છે અને શું હજુ પ્લાન પર છે.",
+  placeLive: "લાઇવ",
+  placePlan: "પ્લાન પર",
   readNote: "નોંધ વાંચો",
   placeNext: "આગળ",
   placePrev: "પાછળ",
@@ -887,6 +895,8 @@ const mr: HomeCopy = {
   placesTitle: "धोलेराभोवती या जागा महत्त्वाच्या आहेत.",
   placesLead:
     "डायमंड सर्कल मोठे जंक्शन जोडतो. प्रत्येक जागा दाखवते, काय लाइव्ह आहे आणि काय अजून प्लॅनवर आहे.",
+  placeLive: "लाइव्ह",
+  placePlan: "प्लॅनवर",
   readNote: "नोंद वाचा",
   placeNext: "पुढे",
   placePrev: "मागे",

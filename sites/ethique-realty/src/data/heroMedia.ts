@@ -8,20 +8,24 @@ export type HeroMediaSlide =
   | {
       type: "video";
       src: string;
+      srcMobile?: string;
+      srcWebm?: string;
       poster: string;
       /** Safety advance if ended never fires */
       durationMs: number;
     };
 
 /**
- * One stills film from Dholera ground photos: expressway, civic building,
- * canal, and industry. It loops. Real shoot footage can replace this file.
+ * One aerial film of Dholera: the ABCD building, then works around it.
+ * Desktop, mobile, and WebM are compressed cuts of the same clip. It loops.
  */
 export const heroMediaSlides: HeroMediaSlide[] = [
   {
     type: "video",
-    src: "/hero/dholera-ground.mp4",
-    poster: "/hero/dholera-ground-poster.jpg",
-    durationMs: 30000,
+    src: "/hero/dholera-hero.mp4",
+    srcMobile: "/hero/dholera-hero-mobile.mp4",
+    srcWebm: "/hero/dholera-hero.webm",
+    poster: "/hero/dholera-hero-poster.jpg",
+    durationMs: 26000,
   },
 ];

@@ -287,14 +287,25 @@ export function HeroBackdrop({ pauseLabel, playLabel }: Props) {
             ) : (
               <video
                 className="absolute inset-0 h-full w-full object-cover object-center"
-                src={slide.src}
                 poster={slide.poster}
                 muted
                 playsInline
                 loop={heroMediaSlides.length === 1}
                 preload="metadata"
                 tabIndex={-1}
-              />
+              >
+                {slide.srcMobile ? (
+                  <source
+                    src={slide.srcMobile}
+                    type="video/mp4"
+                    media="(max-width: 767px)"
+                  />
+                ) : null}
+                {slide.srcWebm ? (
+                  <source src={slide.srcWebm} type="video/webm" />
+                ) : null}
+                <source src={slide.src} type="video/mp4" />
+              </video>
             )}
           </div>
         </div>

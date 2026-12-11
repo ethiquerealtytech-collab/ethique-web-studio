@@ -4,7 +4,7 @@ import { FaqSection } from "@/components/FaqSection";
 import { HeroBrand } from "@/components/HeroBrand";
 import { HeroBackdrop } from "@/components/HeroBackdrop";
 import { JsonLd } from "@/components/JsonLd";
-import { PlaceDeck } from "@/components/PlaceDeck";
+import { PlaceGallery } from "@/components/PlaceGallery";
 import { Reveal } from "@/components/Reveal";
 import { WorkSteps } from "@/components/WorkSteps";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -126,29 +126,32 @@ export function HomePage({ locale }: Props) {
               <p className="chapter-mark !text-cognac-soft">
                 <span className="text-cognac-soft">{t.placesMark}</span>
               </p>
-              <h2 className="section-title max-w-3xl">
+              <h2 id="places-title" className="section-title max-w-3xl">
                 {t.placesTitle}
               </h2>
               <p className="mt-5 max-w-2xl text-cream/70">{t.placesLead}</p>
             </Reveal>
           </div>
-          <div className="section-wrap mt-12">
-          <PlaceDeck
-            label={t.placesTitle}
-            readNote={t.readNote}
-            nextLabel={t.placeNext}
-            prevLabel={t.placePrev}
-            slides={placeSlides.map((place) => {
-              const p = placeCopy(place, locale);
-              return {
-                slug: place.slug,
-                title: p.title,
-                cue: p.cue,
-                alt: p.alt,
-                image: place.image,
-              };
-            })}
-          />
+        </section>
+
+        <section className="section bg-cream" aria-labelledby="places-title">
+          <div className="section-wrap">
+            <PlaceGallery
+              liveLabel={t.placeLive}
+              planLabel={t.placePlan}
+              readNote={t.readNote}
+              slides={placeSlides.map((place) => {
+                const p = placeCopy(place, locale);
+                return {
+                  slug: place.slug,
+                  title: p.title,
+                  cue: p.cue,
+                  alt: p.alt,
+                  image: place.image,
+                  state: p.state,
+                };
+              })}
+            />
           </div>
         </section>
 
