@@ -15,6 +15,44 @@ type NavItem = {
   children?: { href: string; label: string }[];
 };
 
+function MobileNav({
+  items,
+  onNavigate,
+}: {
+  items: NavItem[];
+  onNavigate: () => void;
+}) {
+  return (
+    <div className="flex flex-col">
+      {items.map((link) => (
+        <div key={link.href} className="border-b border-forest/10">
+          <a
+            href={link.href}
+            onClick={onNavigate}
+            className="flex min-h-12 items-center text-forest hover:text-cognac"
+          >
+            {link.label}
+          </a>
+          {link.children ? (
+            <div className="mb-2 ml-1 flex flex-col border-l border-cognac/50 pl-4">
+              {link.children.map((child) => (
+                <a
+                  key={child.href}
+                  href={child.href}
+                  onClick={onNavigate}
+                  className="flex min-h-11 items-center text-forest/55 hover:text-cognac"
+                >
+                  {child.label}
+                </a>
+              ))}
+            </div>
+          ) : null}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function NavItems({
   items,
   solid,
@@ -92,12 +130,31 @@ export function SiteHeader({ locale = "en" }: Props) {
     if (!el) return;
     let frame = 0;
 
+    let lastY = window.scrollY;
+    let away = false;
+    let pending = 0;
+
     const paint = () => {
       const y = window.scrollY;
-      const limit = el.offsetHeight || 64;
-      // Stays on screen at rest. Scroll carries it up with the page.
-      const shift = open ? 0 : Math.min(Math.max(y, 0), limit);
-      el.style.transform = `translate3d(0, ${-shift}px, 0)`;
+      const delta = y - lastY;
+      lastY = y;
+
+      if (open || y < 40) {
+        away = false;
+        pending = 0;
+      } else if (delta !== 0) {
+        if ((delta > 0) !== (pending > 0)) pending = 0;
+        pending += delta;
+        if (pending > 8) {
+          away = true;
+          pending = 0;
+        } else if (pending < -8) {
+          away = false;
+          pending = 0;
+        }
+      }
+
+      el.classList.toggle("site-header--away", away);
     };
 
     const onScroll = () => {
@@ -112,6 +169,15 @@ export function SiteHeader({ locale = "en" }: Props) {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
     };
   }, [open]);
 
@@ -171,8 +237,8 @@ export function SiteHeader({ locale = "en" }: Props) {
         </div>
       </div>
       {open ? (
-        <nav className="site-gutter flex flex-col gap-4 border-t border-forest/10 bg-cream px-5 py-5 font-mono text-[11px] uppercase tracking-[0.16em] text-forest/80 xl:hidden">
-          <NavItems items={t.nav} solid stacked onNavigate={() => setOpen(false)} />
+        <nav className="site-gutter fixed inset-x-0 top-16 bottom-0 overflow-y-auto border-t border-forest/10 bg-cream pb-10 pt-1 font-mono text-[12px] uppercase tracking-[0.16em] md:top-20 xl:hidden">
+          <MobileNav items={t.nav} onNavigate={() => setOpen(false)} />
         </nav>
       ) : null}
     </header>

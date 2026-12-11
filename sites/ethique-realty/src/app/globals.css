@@ -72,6 +72,18 @@ body {
   background: color-mix(in srgb, var(--cream) 94%, transparent);
   border-bottom: 1px solid color-mix(in srgb, var(--cognac) 18%, transparent);
   color: var(--forest);
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-header--away {
+  pointer-events: none;
+  transform: translate3d(0, -100%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header {
+    transition: none;
+  }
 }
 
 .header-logo-on-dark {
