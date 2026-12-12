@@ -1,0 +1,64 @@
+:root{--paper:#f4f1ea;--ink:#13202b;--saffron:#e0a030;--tidal:#1f4e63;--muted:#5b6770;--rule:#d6d0c2;--card:#fffdf8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,"Noto Sans Devanagari",system-ui,sans-serif}
+h1,h2,h3{line-height:1.25;letter-spacing:-.01em}
+a{color:var(--tidal)}
+.top{position:sticky;top:0;z-index:10;display:flex;gap:16px;align-items:center;padding:10px clamp(16px,4vw,48px);background:var(--paper);border-bottom:1px solid var(--rule)}
+.brand{font-weight:700;text-decoration:none;color:var(--ink);white-space:nowrap}
+#nav{display:flex;gap:16px;overflow-x:auto;flex:1;white-space:nowrap;font-size:14px}
+.btn{background:var(--saffron);color:var(--ink);border:0;border-radius:6px;padding:8px 14px;font:600 14px inherit;cursor:pointer}
+.intro,.topic,.note{max-width:1100px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.intro{padding-top:20px}
+h1{font-size:clamp(26px,3vw,36px);margin:0 0 8px}
+.intro p{max-width:65ch;margin:0 0 16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:4px;padding:2px 8px;border:1px solid var(--ink)}
+.tag.open{background:#1d6b45;border-color:#1d6b45;color:#fff}
+.tag.building{background:var(--saffron);border-color:var(--saffron)}
+.tag.approved{background:var(--tidal);border-color:var(--tidal);color:#fff}
+.tag.proposed{border-style:dashed}
+.tag.place{border-color:var(--rule);color:var(--muted)}
+.mapwrap{display:grid;grid-template-columns:300px 1fr;height:min(78vh,720px);margin:24px clamp(0px,2vw,24px) 8px;border:1px solid var(--rule);background:var(--card)}
+.panel{overflow:auto;padding:16px;border-right:1px solid var(--rule)}
+.panel h2{font-size:14px;margin:0 0 8px}
+.panel label{display:flex;gap:10px;align-items:center;padding:4px 0;cursor:pointer}
+.swatch{width:22px;height:5px;border-radius:2px;margin-left:auto}
+.swatch.dash{height:0;border-top:3px dashed}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{border:1px solid var(--rule);background:var(--paper);border-radius:6px;padding:4px 10px;font:14px inherit;color:var(--ink);cursor:pointer}
+.chip:hover,.chip:focus-visible{border-color:var(--ink)}
+.info{font-size:14px;color:var(--muted);margin:0}
+#map{min-width:0;height:100%}
+.pin{display:flex;align-items:center;gap:5px;background:none;border:0;padding:0;cursor:pointer;font:600 12px Inter,"Noto Sans Devanagari",sans-serif;color:var(--ink)}
+.pin i{width:12px;height:12px;border-radius:50%;background:var(--saffron);border:2px solid var(--ink)}
+.pin span{background:rgba(255,253,248,.92);border-radius:4px;padding:1px 6px;white-space:nowrap}
+.pin.minor span{display:none}
+.pin.minor i{width:9px;height:9px;background:var(--card)}
+.pin.minor:hover span,.pin.minor:focus-visible span,.zoomed .pin.minor span{display:inline}
+.note{font-size:13px;color:var(--muted)}
+.topic{padding-top:40px;scroll-margin-top:60px}
+.topic>h2{border-bottom:2px solid var(--ink);padding-bottom:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:18px}
+.card h3{margin:8px 0;font-size:18px}
+.card ul{padding-left:18px;margin:0 0 10px}
+.src{font-size:12px;color:var(--muted)}
+.risks ul,#concerns ul,#aboutText{max-width:75ch}
+.tag.announced{background:#e7eef1;border-color:var(--tidal);color:var(--tidal)}
+figure{margin:0 0 12px}
+figure img{display:block;width:100%;height:210px;object-fit:cover;border-radius:4px}
+figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+.timeline{list-style:none;padding:0;max-width:75ch}
+.timeline li{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.timeline .src{margin:2px 0 0}
+#sourceList{font-size:14px}
+footer{max-width:1100px;margin:40px auto 0;padding:20px clamp(16px,4vw,48px) 40px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}
+.fail{padding:24px}
+@media (max-width:760px){
+  .mapwrap{display:flex;flex-direction:column;height:auto;margin:16px 0}
+  #map{order:-1;height:64vh}
+  .panel{border-right:0;border-top:1px solid var(--rule)}
+  #nav{display:none}.brand{flex:1}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dholera Atlas: map of Dholera and the area around it</title>
+<meta name="description" content="Roads, railway, airport, Gulf of Khambhat and projects around Dholera, each marked open, being built, approved or proposed.">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#top">Dholera Atlas</a>
+  <nav id="nav"></nav>
+  <button id="lang" class="btn" type="button">हिंदी</button>
+</header>
+<main id="top">
+  <section class="intro">
+    <h1 data-t="h1"></h1>
+    <p data-t="lead"></p>
+    <ul class="legend" id="legend"></ul>
+  </section>
+  <section class="mapwrap" aria-label="Map">
+    <aside class="panel">
+      <h2 data-t="layers"></h2>
+      <div id="layers"></div>
+      <h2 data-t="jump"></h2>
+      <div id="places" class="chips"></div>
+      <p id="info" class="info" aria-live="polite"></p>
+    </aside>
+    <div id="map"></div>
+  </section>
+  <p class="note" data-t="mapnote"></p>
+  <section class="topic" id="about"><h2 data-t="about"></h2><div id="aboutText"></div></section>
+  <section class="topic" id="who"><h2 data-t="who"></h2><div id="whoList" class="cards"></div></section>
+  <section class="topic" id="timeline"><h2 data-t="timeline"></h2><ol id="timeList" class="timeline"></ol></section>
+  <div id="topics"></div>
+  <section class="topic" id="concerns"><h2 data-t="concerns"></h2><ul id="concernList"></ul></section>
+  <section class="topic" id="photos"><h2 data-t="photos"></h2><div id="gallery" class="cards"></div></section>
+  <section class="topic risks" id="risks">
+    <h2 data-t="risks"></h2>
+    <ul id="riskList"></ul>
+  </section>
+  <section class="topic" id="sources">
+    <h2 data-t="sources"></h2>
+    <ol id="sourceList"></ol>
+  </section>
+</main>
+<footer><p data-t="foot"></p></footer>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="data.js"></script>
+<script src="story.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
