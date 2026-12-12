@@ -48,3 +48,83 @@ export type Portfolio = {
   projects: Project[];
   domains: Domain[];
 };
+
+export type ProductionDeploy = {
+  state: string;
+  commitSha: string | null;
+  commitShort: string | null;
+  deployedAt: string | null;
+  deployedAtIst: string | null;
+  url: string | null;
+};
+
+export type PreviewDeploy = {
+  id: string;
+  projectId: string;
+  projectName: string;
+  url: string | null;
+  branch: string | null;
+  prNumber: number | null;
+  prUrl: string | null;
+  state: string;
+  commitSha: string | null;
+  deployedAt: string | null;
+  deployedAtIst: string | null;
+  repo: string | null;
+  source: "vercel" | "snapshot";
+};
+
+export type OpenPull = {
+  repo: string;
+  number: number;
+  title: string;
+  url: string;
+  branch: string;
+  updatedAt: string | null;
+};
+
+export type BoardBot = {
+  id: string;
+  name: string;
+  ownedPhases: number[];
+};
+
+export type BoardProject = Project & {
+  production: ProductionDeploy | null;
+  previews: PreviewDeploy[];
+  pullRequests: OpenPull[];
+};
+
+export type AttentionItem = {
+  kind: "project" | "domain" | "deploy";
+  id: string;
+  name: string;
+  status: string;
+  attention: Attention | null;
+  detail: string;
+};
+
+export type SourceState = {
+  registry: "github" | "snapshot" | "error";
+  vercel: "live" | "off" | "error";
+  pulls: "live" | "off" | "error";
+};
+
+export type BoardFeed = {
+  generatedAt: string;
+  generatedAtIst: string;
+  mode: "live" | "snapshot";
+  sourceLabel: string;
+  sources: SourceState;
+  warnings: string[];
+  updated: string;
+  source: string;
+  godaddy_alert: string;
+  projects: BoardProject[];
+  domains: Domain[];
+  previews: PreviewDeploy[];
+  pulls: OpenPull[];
+  unassignedPulls: OpenPull[];
+  bots: BoardBot[];
+  attention: AttentionItem[];
+};

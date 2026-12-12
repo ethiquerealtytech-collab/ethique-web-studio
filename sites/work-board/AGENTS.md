@@ -1,5 +1,14 @@
 # Agent & developer instructions
 
+## Dholera Work Board
+
+This directory is an internal status board, not a marketing page. Read `DATA.md` before changing data, env vars, the password gate, or `/api/status`.
+
+- The product name is Dholera Work Board. Keep `noindex, nofollow` and `Disallow: /`.
+- The password gate stays off until `WORK_BOARD_PASSWORD` is set. Do not block `/robots.txt` or `/api/status`.
+- Live registry, Vercel, and pull requests fall back to `src/data/portfolio.json` when a token is missing or a request fails.
+- Landing-page skills do not apply. Use the web interface guidelines for links, focus, labels, and the password form.
+
 This file is binding for every human developer and every coding agent working in this repository.
 
 ## Non-negotiable operating standard

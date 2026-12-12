@@ -1,5 +1,5 @@
-import { Board } from "@/components/Board";
+import { BoardPage } from "@/components/BoardPage";
 
-export default function Home() {
-  return <Board attentionOnly={false} />;
+export default function Home({ searchParams }: { searchParams: Promise<{ refresh?: string }> }) {
+  return <BoardPage view="all" searchParams={searchParams} />;
 }

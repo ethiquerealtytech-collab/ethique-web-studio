@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Board } from "@/components/Board";
+import { BoardPage } from "@/components/BoardPage";
 
 export const metadata: Metadata = {
-  title: "Needs attention | Work Board",
+  title: "Needs attention",
   robots: { index: false, follow: false },
 };
 
-export default function AttentionPage() {
-  return <Board attentionOnly={true} />;
+export default function AttentionPage({ searchParams }: { searchParams: Promise<{ refresh?: string }> }) {
+  return <BoardPage view="attention" searchParams={searchParams} />;
 }
