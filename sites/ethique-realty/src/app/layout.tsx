@@ -66,10 +66,6 @@ export const metadata: Metadata = {
   publisher: siteConfig.name,
   category: "real estate",
   keywords: [...siteConfig.keywords],
-  alternates: {
-    canonical: "/",
-    languages: hreflangAlternates,
-  },
   openGraph: {
     type: "website",
     locale: siteConfig.localeDefault,
@@ -135,6 +131,16 @@ export const metadata: Metadata = {
     telephone: true,
     email: true,
     address: false,
+  },
+  alternates: {
+    canonical: "/",
+    languages: hreflangAlternates,
+    types: {
+      "text/markdown": [
+        { url: "/llms.txt", title: "llms.txt" },
+        { url: "/llms-full.txt", title: "llms-full.txt" },
+      ],
+    },
   },
 };
 

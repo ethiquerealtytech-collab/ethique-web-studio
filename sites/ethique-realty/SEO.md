@@ -22,7 +22,8 @@ Canonical host: `https://ethiquerealty.com` (see `DOMAIN.md`).
 - Titles and descriptions for EN + HI (primary) and GU + MR
 - Canonical + hreflang (metadata via `metadataBase`; absolute URLs in sitemap)
 - Open Graph + Twitter cards + `/og-default.jpg`
-- `sitemap.xml` and `robots.txt` (`/experiment` disallowed)
+- `sitemap.xml` and `robots.txt` (`/experiment` disallowed; AI crawlers explicitly allowed for `/`, `/llms.txt`, `/llms-full.txt`)
+- `/llms.txt` and `/llms-full.txt` for LLM agents
 - Host redirects: `www.ethiquerealty.com`, `ethiquerealty.in`, `www.ethiquerealty.in` → `ethiquerealty.com`
 - JSON-LD home: RealEstateAgent, WebSite, WebPage, Service, FAQPage, BreadcrumbList
 - JSON-LD stories: WebPage + Article + BreadcrumbList (linked to org/website ids)
@@ -32,7 +33,7 @@ Canonical host: `https://ethiquerealty.com` (see `DOMAIN.md`).
 - Descriptive image alt text
 - Reveal/stagger hide in the browser until scroll play; copy stays in HTML for crawlers
 - Web app manifest + icons (forest/gold signet seal with E + diamond cue)
-- Security headers (nosniff, referrer, permissions)
+- Security headers (frame options, nosniff, referrer, permissions)
 
 ## After domain points to this deploy
 
