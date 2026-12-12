@@ -1,12 +1,76 @@
-# Work Board data
+# Dholera Work Board data
 
 Checked 12 Dec 2026 against Vercel team `gaiadholerarealestate-7968` and the live hosts.
 
 Internal job, in five words: spot drift and open the site.
 
-## How to update
+The product name is Dholera Work Board. Keep `noindex, nofollow` on the layout. `src/app/robots.ts` stays `Disallow: /` for every listed agent.
 
-Edit `src/data/portfolio.json`. Set `updated` to the day you check. Do not copy status from an old deploy.
+## Live feed
+
+The server merges three sources onto `src/data/portfolio.json`:
+
+1. Canonical registry from `ethiquerealtytech-collab/swan-engine` (`registry/sites.json` and `registry/bots.json` on `main`) through the GitHub API.
+2. Vercel projects and deployments for team `team_oEM3rB74nwIUOF9rN8WjuwZ2`.
+3. Open pull requests in the `ethiquerealtytech-collab` org.
+
+If a token is missing, or a request fails, that part falls back to the local snapshot. The page still renders. The line at the top says `Live: Vercel + GitHub` or `Snapshot mode. Add VERCEL_API_TOKEN and GITHUB_TOKEN in Vercel env vars for the live feed.`
+
+Cache: stale 60 seconds, revalidate 120 seconds, expire 240 seconds. Use Refresh, or open a page with `?refresh=1`, to skip the cache. Refresh also clears the `work-board-feed` cache tag.
+
+When the registry loads, its phase, repo path, and production URL override the matching snapshot row. A registry owner is applied only when the value is exactly `Sunil`, `Vaibhav`, or `bot`. Snapshot notes and an existing attention flag stay. Registry drift can add an attention flag. It does not clear one. The domain table stays on the snapshot.
+
+Previews are the recent non-production deployments from the team list (up to 300), plus one latest production lookup for any project missing from that window. Canceled previews are hidden. Open pull requests link to a project when the preview branch matches, a changed file sits under that project's `code` path, or the repo is used by only one project.
+
+Read env with `readEnv()` in `src/lib/env.ts`. Do not switch those reads to `process.env.NAME`. Next can inline that form at build time, and a token added later would not show up until a rebuild.
+
+## Env vars
+
+Set these on the Vercel project `work-board`. Do not commit the values.
+
+| Name | Required | What it does |
+| --- | --- | --- |
+| `VERCEL_API_TOKEN` | For live deploys | Read-only token that can list team projects and deployments. |
+| `VERCEL_TEAM_ID` | No | Defaults to `team_oEM3rB74nwIUOF9rN8WjuwZ2`. |
+| `GITHUB_TOKEN` | For the registry and pull requests | Read access to `swan-engine` and the other org repos. |
+| `WORK_BOARD_PASSWORD` | No | If set, pages ask for this password. If unset, the board stays open. |
+| `STATUS_API_TOKEN` | No | If set, `GET /api/status` requires `Authorization: Bearer <token>`. If unset, the route is readable without a token. |
+
+The pages stay public until `WORK_BOARD_PASSWORD` is set. `/api/status` stays public until `STATUS_API_TOKEN` is set. Set both if the board should be private.
+
+## GET /api/status
+
+`Websites status` and other bots can read this route. The JSON has `generatedAt`, `mode` (`live` or `snapshot`), `summary`, `projects`, `previews`, and `attention`.
+
+`?refresh=1` skips the cache. Responses send `Cache-Control: no-store`. A wrong bearer token gets `401` and `{ "error": "Unauthorized" }`. The route does not echo tokens or upstream response bodies.
+
+## Password gate
+
+`src/proxy.ts` runs only when `WORK_BOARD_PASSWORD` is non-empty. A matching password sets an httpOnly cookie named `dwb_session` for 14 days. The cookie is `Secure` only on https.
+
+These paths stay open even when the gate is on: `/login`, `/api/login`, `/api/status`, `/robots.txt`, the favicons, and Next static files. `/api/status` uses its own bearer token.
+
+## Builds
+
+Set the Vercel project Root Directory to `sites/work-board` so this app's `package.json` and `vercel.json` are the ones that run.
+
+`vercel.json` sets `ignoreCommand` to `bash scripts/ignore-build.sh`.
+
+Vercel skips the build when that script exits 0. It builds when the script exits 1 (or any other non-zero code).
+
+The script exits 0 when `sites/work-board` is unchanged since `VERCEL_GIT_PREVIOUS_SHA`. It exits 1 when that directory changed, when the previous SHA is missing (first deploy), or when git cannot compare the SHA.
+
+If the Root Directory has to stay the monorepo root, set the project Ignored Build Step to:
+
+```bash
+bash sites/work-board/scripts/ignore-build.sh
+```
+
+The script changes to its own app directory before the diff, so the same command is safe from either root.
+
+## How to update the snapshot
+
+Edit `src/data/portfolio.json`. Set `updated` to the day you check. Do not copy status from an old deploy. The live feed overrides phase, production URL, and previews when the tokens work. The snapshot is what the board shows before that, and what it keeps for domains and notes.
 
 Fields on each project:
 
@@ -15,39 +79,53 @@ Fields on each project:
 | `phase` | `0` to `6`, or `null` when the phase was not confirmed. Internal, legacy, and separate rows stay `null` (the board shows n/a). |
 | `vercelProject` | Vercel project name, or `null`. |
 | `liveUrl` | Host that returned a real page. `null` when there is no live host. |
-| `previewUrl` | Latest preview host, or `null`. |
-| `prUrl` | Open pull request, or `null`. |
+| `previewUrl` | Latest preview host, or `null`. Used when Vercel is not live. |
+| `prUrl` | Open pull request, or `null`. Used when GitHub pull requests are not live. |
 | `owner` | `Sunil`, `Vaibhav`, `bot`, or `null`. Do not guess. |
 | `attention` | `dns`, `legacy`, `missing`, `check`, or `null`. |
 
-`previewUrl` and `prUrl` stay empty until a pull request or preview deploy exists. The column already reads "None yet".
-
 ## Eight Vercel projects
 
-1. `ethique-web-studio`: live, phase 5, `https://ethiquerealty.com`. Not `ethique-realty-seven`.
-2. `swan-engine-1n7m`: live, phase 5, `https://dsirgyan.com`. Repo `swan-engine`.
-3. `swan-engine-dholeraplotsforsale`: live, phase 5, `https://dholeraplotsforsale.com`.
-4. `swan-engine-dholerainvestorsguide`: app is up on its `vercel.app` host. `dholerainvestorsguide.com` is not attached and returns `DEPLOYMENT_NOT_FOUND`. Phase left unset.
-5. `dholera-funnels`: live, phase 6, `https://ethiquegroup.com`.
+1. `ethique-web-studio`: live, phase 5 in the snapshot, `https://ethiquerealty.com`. Not `ethique-realty-seven`.
+2. `swan-engine-1n7m`: live, phase 5 in the snapshot, `https://dsirgyan.com`. Repo `swan-engine`.
+3. `swan-engine-dholeraplotsforsale`: live, phase 5 in the snapshot, `https://dholeraplotsforsale.com`.
+4. `swan-engine-dholerainvestorsguide`: app is up on its `vercel.app` host. `dholerainvestorsguide.com` is not attached and returns `DEPLOYMENT_NOT_FOUND`. Phase left unset in the snapshot.
+5. `dholera-funnels`: live, phase 6 in the snapshot, `https://ethiquegroup.com`.
 6. `sunil-work-tracker`: live internal app, owner Sunil, `https://sunil-work-tracker.vercel.app`.
-7. `work-board`: live internal dashboard, `https://work-board-three-chi.vercel.app`.
+7. `work-board`: live internal dashboard, `https://work-board-three-chi.vercel.app`. The row name is Dholera Work Board.
 8. `ethique-realty-seven`: legacy. Last deploy 6 Dec 2026. Do not point `ethiquerealty.com` here.
+
+The registry can show a different phase. That number wins while GitHub is live. Do not "fix" the snapshot just to match a registry phase you have not checked.
 
 ## Do not
 
 - Do not mark Dholera Atlas as deployed. Sunil manages it separately. It is not one of the eight projects. The row exists so the next edit does not turn it into a live site.
 - Do not point DSIR Gyan at `dholera-sir-gyan.vercel.app` or `dholerasirgyan.com`. The first returns `DEPLOYMENT_NOT_FOUND`. The second does not resolve. The live site is `https://dsirgyan.com`.
-- Do not invent a phase number. Phase 5 and 6 on the rows above were set from the 12 Dec 2026 check.
+- Do not invent a phase number. Phase 5 and 6 on the snapshot rows were set from the 12 Dec 2026 check.
 - Do not invent an owner.
+- Do not log `GITHUB_TOKEN`, `VERCEL_API_TOKEN`, `WORK_BOARD_PASSWORD`, or `STATUS_API_TOKEN`.
+- Do not block `/robots.txt` in the password gate.
 
 ## robots.txt
 
-`src/app/robots.ts` is the right route (`Disallow: /` for all listed agents). Keep `noindex, nofollow` on the layout.
+`src/app/robots.ts` is the right route (`Disallow: /` for all listed agents). Keep `noindex, nofollow` on the layout. The password gate does not apply to `/robots.txt`.
 
-Production `/robots.txt` was 404 on 12 Dec 2026 because Vercel project `work-board` has one production deployment: 1 Dec 2026, commit `ef8f581` (`Add Dholera SIR Gyan site with SEO baseline and session copy.`). That commit has no `robots.ts`. No later push to `main` created a new deployment for this project, including the 12 Dec commit that added the file. There is no `vercel.json` ignore rule in the repo. The project link is not picking up git pushes.
+Production `/robots.txt` was 404 on 12 Dec 2026 because Vercel project `work-board` had one production deployment: 1 Dec 2026, commit `ef8f581` (`Add Dholera SIR Gyan site with SEO baseline and session copy.`). That commit has no `robots.ts`. No later push to `main` created a new deployment for this project, including the 12 Dec commit that added the file.
 
-Merging a change updates the repo. `/robots.txt` on `work-board-three-chi.vercel.app` starts working after that Vercel project deploys again.
+Merging a change under `sites/work-board` should deploy this project once the Root Directory and ignore script above are in place. `/robots.txt` on `work-board-three-chi.vercel.app` starts working after that deploy.
+
+## Checks
+
+From `sites/work-board`:
+
+```bash
+npm test
+npm run lint
+npm run build
+```
+
+`npm test` covers the merger, the snapshot fallback, bearer auth on `/api/status`, and the ignore script exit codes.
 
 ## Skills
 
-This is an internal table, not a marketing page. Use the web interface guidelines for links, focus, the skip link, and `color-scheme: dark`. Do not restyle it with the landing-page taste skill.
+This is an internal table, not a marketing page. Use the web interface guidelines for links, focus, the skip link, labels, and the password form. Do not restyle it with the landing-page taste skill.

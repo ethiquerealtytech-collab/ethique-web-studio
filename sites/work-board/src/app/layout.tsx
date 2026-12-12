@@ -8,10 +8,12 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Work Board | Domains & status",
-  description:
-    "Internal board of Vercel projects, domains, and drift. Not a public marketing site.",
-  applicationName: "Ethique Work Board",
+  title: {
+    default: "Dholera Work Board",
+    template: "%s | Dholera Work Board",
+  },
+  description: "Internal board of Vercel projects, domains, previews, and drift. Not a public marketing site.",
+  applicationName: "Dholera Work Board",
   robots: {
     index: false,
     follow: false,
@@ -31,8 +33,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full">
       <body className="min-h-full">
-        <a className="skip" href="#projects">
-          Skip to projects
+        <a className="skip" href="#content">
+          Skip to the board
         </a>
         {children}
       </body>
