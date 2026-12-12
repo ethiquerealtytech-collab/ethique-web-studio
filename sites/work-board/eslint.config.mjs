@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored skill packs are reference files, not the app.
+    ".agents/**",
+    ".claude/**",
+    "agent/**",
   ]),
 ]);
 
