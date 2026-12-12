@@ -12,7 +12,8 @@ type Props = {
 /**
  * Enquire rests as a dark-brown sliver on the right edge.
  * A tap slides the words out. The words themselves go to the form.
- * On a phone WhatsApp already lives in the bottom bar, so only this tab shows.
+ * WhatsApp is the round green button. On a phone it sits in the bottom-right corner.
+ * The enquire tab stays on the right edge, around the middle of the screen.
  */
 export function ContactDock({ enquire, whatsapp }: Props) {
   const [open, setOpen] = useState(false);

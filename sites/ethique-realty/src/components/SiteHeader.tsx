@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
-import { MobileActionBar } from "@/components/MobileActionBar";
 import { getHomeCopy } from "@/data/homeCopy";
 import { localePath, type Locale } from "@/lib/locale";
 import { siteConfig } from "@/lib/site";
@@ -304,7 +303,6 @@ export function SiteHeader({ locale = "en" }: Props) {
           </nav>
         </div>
       </header>
-      <MobileActionBar call={t.call} whatsapp={t.whatsapp} />
     </>
   );
 }

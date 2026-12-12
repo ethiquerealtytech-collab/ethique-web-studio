@@ -3,8 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
-import { MobileActionBar } from "@/components/MobileActionBar";
 import { SkipToContent } from "@/components/SkipToContent";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { getStory, stories } from "@/data/stories";
 import { placeSlides } from "@/data/places";
 import { siteConfig } from "@/lib/site";
@@ -213,7 +213,15 @@ export default async function StoryPage({
           ) : null}
         </div>
       </article>
-      <MobileActionBar call="Call" whatsapp="WhatsApp" />
+      <a
+        href={siteConfig.whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="WhatsApp"
+        className="wa-fab"
+      >
+        <WhatsAppIcon className="h-7 w-7" />
+      </a>
     </>
   );
 }
