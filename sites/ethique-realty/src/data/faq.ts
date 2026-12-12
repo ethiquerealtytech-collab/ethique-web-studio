@@ -15,7 +15,7 @@ export const faqByLocale: Record<Locale, FaqItem[]> = {
     {
       question: "Do you force a sale or push inventory?",
       answer:
-        "No. We do not run brochure pressure. We shortlist only after budget, timeline, and paperwork comfort are clear. If a parcel is not a fit, we say so.",
+        "No, we shortlist only after budget, timeline, and papers are clear. If a parcel is not a fit, we say so.",
     },
     {
       question: "Can you arrange a site visit?",
@@ -25,7 +25,7 @@ export const faqByLocale: Record<Locale, FaqItem[]> = {
     {
       question: "Is Dholera SIR a finished city today?",
       answer:
-        "No. Dholera is a greenfield smart-city corridor still building its spine: expressway, airport works, civic anchors, industry, and logistics. We separate what is active on ground from what is planned.",
+        "No. Dholera is a greenfield smart-city corridor still being built: expressway, airport works, civic anchors, industry, and logistics. We separate what is active on ground from what is planned.",
     },
     {
       question: "Do you support NRI buyers?",
@@ -47,7 +47,7 @@ export const faqByLocale: Record<Locale, FaqItem[]> = {
     {
       question: "क्या आप बिक्री का दबाव डालते हैं?",
       answer:
-        "नहीं। ब्रॉशर दबाव नहीं चलाते। बजट, टाइमलाइन और कागज़ात की सहमति साफ़ होने के बाद ही शॉर्टलिस्ट करते हैं। पार्सल सही न हो तो साफ़ कहते हैं।",
+        "नहीं, हम बजट, टाइमलाइन और कागज़ात साफ़ होने के बाद ही शॉर्टलिस्ट करते हैं। पार्सल सही न हो तो साफ़ कहते हैं।",
     },
     {
       question: "साइट विज़िट हो सकती है?",
@@ -79,7 +79,7 @@ export const faqByLocale: Record<Locale, FaqItem[]> = {
     {
       question: "શું તમે વેચાણનું દબાણ કરો છો?",
       answer:
-        "ના. બ્રોશર દબાણ નથી ચલાવતા. બજેટ, ટાઇમલાઇન અને કાગળોની સહમતિ સ્પષ્ટ થયા પછી જ શોર્ટલિસ્ટ કરીએ છીએ. પાર્સલ સાચું ન હોય તો સ્પષ્ટ કહીએ છીએ.",
+        "ના, અમે બજેટ, ટાઇમલાઇન અને કાગળો સ્પષ્ટ થયા પછી જ શોર્ટલિસ્ટ કરીએ છીએ. પાર્સલ સાચું ન હોય તો સ્પષ્ટ કહીએ છીએ.",
     },
     {
       question: "સાઇટ વિઝિટ થઈ શકે?",
@@ -111,7 +111,7 @@ export const faqByLocale: Record<Locale, FaqItem[]> = {
     {
       question: "तुम्ही विक्रीचा दबाव टाकता का?",
       answer:
-        "नाही. ब्रॉशर दबाव चालवत नाही. बजेट, टाइमलाइन आणि कागदपत्रांची सहमती स्पष्ट झाल्यानंतरच शॉर्टलिस्ट करतो. पार्सल योग्य नसेल तर स्पष्ट सांगतो.",
+        "नाही, आम्ही बजेट, टाइमलाइन आणि कागदपत्रे स्पष्ट झाल्यानंतरच शॉर्टलिस्ट करतो. पार्सल योग्य नसेल तर स्पष्ट सांगतो.",
     },
     {
       question: "साइट व्हिजिट होऊ शकते का?",

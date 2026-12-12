@@ -8,58 +8,24 @@ export type HeroMediaSlide =
   | {
       type: "video";
       src: string;
+      srcMobile?: string;
+      srcWebm?: string;
       poster: string;
       /** Safety advance if ended never fires */
       durationMs: number;
     };
 
 /**
- * Video-forward hero: Gujarat aerial clips with short place stills between.
- * Videos: Pexels (Vijay Kothare / Vikash Singh), free license.
+ * One aerial film of Dholera: the ABCD building, then works around it.
+ * Desktop, mobile, and WebM are compressed cuts of the same clip. It loops.
  */
 export const heroMediaSlides: HeroMediaSlide[] = [
   {
     type: "video",
-    src: "/hero/gujarat-canal.mp4",
-    poster: "/hero/gujarat-canal-poster.jpg",
-    durationMs: 14000,
-  },
-  {
-    type: "image",
-    src: "/place-expressway.jpg",
-    durationMs: 2500,
-  },
-  {
-    type: "video",
-    src: "/hero/canal-bridge.mp4",
-    poster: "/hero/canal-bridge-poster.jpg",
-    durationMs: 16000,
-  },
-  {
-    type: "image",
-    src: "/place-airport.jpg",
-    durationMs: 2500,
-  },
-  {
-    type: "video",
-    src: "/hero/salt-road.mp4",
-    poster: "/hero/salt-road-poster.jpg",
+    src: "/hero/dholera-hero.mp4",
+    srcMobile: "/hero/dholera-hero-mobile.mp4",
+    srcWebm: "/hero/dholera-hero.webm",
+    poster: "/hero/dholera-hero-poster.jpg",
     durationMs: 26000,
-  },
-  {
-    type: "image",
-    src: "/place-industry.jpg",
-    durationMs: 2500,
-  },
-  {
-    type: "video",
-    src: "/hero/kutch-road.mp4",
-    poster: "/hero/kutch-road-poster.jpg",
-    durationMs: 20000,
-  },
-  {
-    type: "image",
-    src: "/place-port.jpg",
-    durationMs: 2500,
   },
 ];

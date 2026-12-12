@@ -6,7 +6,9 @@ export type PlaceSlide = {
   titleHi: string;
   titleGu: string;
   titleMr: string;
-  image: string;
+  image: string | null;
+  /** live: already on the ground in the cue. plan: the cue still puts it on the map or the layout. */
+  state: "live" | "plan";
   /** Quiet infra cue: not a hard sell */
   cue: string;
   cueHi: string;
@@ -27,10 +29,11 @@ export const placeSlides: PlaceSlide[] = [
     titleGu: "ડાયમંડ સર્કલ",
     titleMr: "डायमंड सर्कल",
     image: "/place-diamond-circle.jpg",
-    cue: "Pipli junction on the expressway",
-    cueHi: "एक्सप्रेसवे पर पिप्ली जंक्शन",
-    cueGu: "એક્સપ્રેસવે પર પિપ્લી જંક્શન",
-    cueMr: "एक्सप्रेसवेवरील पिप्ली जंक्शन",
+    state: "live",
+    cue: "Connects the major junctions",
+    cueHi: "बड़े जंक्शन जोड़ता है",
+    cueGu: "મોટા જંક્શન જોડે છે",
+    cueMr: "मोठे जंक्शन जोडतो",
     alt: "Diamond Circle at Pipli junction on the Ahmedabad-Dholera expressway",
     altHi: "अहमदाबाद-धोलेरा एक्सप्रेसवे पर पिप्ली जंक्शन, डायमंड सर्कल",
     altGu: "અમદાવાદ-ધોલેરા એક્સપ્રેસવે પર પિપ્લી જંક્શન, ડાયમંડ સર્કલ",
@@ -43,6 +46,7 @@ export const placeSlides: PlaceSlide[] = [
     titleGu: "અમદાવાદ-ધોલેરા એક્સપ્રેસવે",
     titleMr: "अहमदाबाद-धोलेरा एक्सप्रेसवे",
     image: "/place-expressway.jpg",
+    state: "live",
     cue: "Road access tightening the corridor",
     cueHi: "कॉरिडोर की सड़क पहुँच मजबूत हो रही है",
     cueGu: "કોરિડોરની રોડ પહોંચ મજબૂત થઈ રહી છે",
@@ -59,6 +63,7 @@ export const placeSlides: PlaceSlide[] = [
     titleGu: "ધોલેરા ઇન્ટરનેશનલ એરપોર્ટ",
     titleMr: "धोलेरा इंटरनॅशनल एअरपोर्ट",
     image: "/place-airport.jpg",
+    state: "plan",
     cue: "Air connectivity on the map",
     cueHi: "हवाई कनेक्टिविटी नक्शे पर",
     cueGu: "હવાઈ કનેક્ટિવિટી નકશા પર",
@@ -75,6 +80,7 @@ export const placeSlides: PlaceSlide[] = [
     titleGu: "DSIR અંદર ઇન્ડસ્ટ્રીઝ",
     titleMr: "DSIR आतील इंडस्ट्रीज",
     image: "/place-industry.jpg",
+    state: "live",
     cue: "Manufacturing floor already active",
     cueHi: "मैन्युफैक्चरिंग ज़मीन पर सक्रिय",
     cueGu: "મેન્યુફેક્ચરિંગ જમીન પર સક્રિય",
@@ -90,12 +96,13 @@ export const placeSlides: PlaceSlide[] = [
     titleHi: "धोलेरा मास्टर प्लान",
     titleGu: "ધોલેરા માસ્ટર પ્લાન",
     titleMr: "धोलेरा मास्टर प्लॅन",
-    image: "/place-plan.jpg",
-    cue: "The long framework for growth",
-    cueHi: "विकास का लंबा ढाँचा",
-    cueGu: "વિકાસનું લાંબું માળખું",
-    cueMr: "विकासाचा दीर्घ आराखडा",
-    alt: "Dholera master plan map showing town planning framework",
+    image: "/v2/dholera-smart-plan-clean.webp",
+    state: "plan",
+    cue: "How the city is being laid out",
+    cueHi: "शहर कैसे बिछाया जा रहा है",
+    cueGu: "શહેર કેવી રીતે ગોઠવાઈ રહ્યું છે",
+    cueMr: "शहर कसे मांडले जात आहे",
+    alt: "Dholera SIR town planning scheme map",
     altHi: "धोलेरा मास्टर प्लान मैप: टाउन प्लानिंग ढाँचा",
     altGu: "ધોલેરા માસ્ટર પ્લાન મેપ: ટાઉન પ્લાનિંગ માળખું",
     altMr: "धोलेरा मास्टर प्लॅन मॅप: टाउन प्लॅनिंग आराखडा",
@@ -107,6 +114,7 @@ export const placeSlides: PlaceSlide[] = [
     titleGu: "રિવર ફ્રન્ટ",
     titleMr: "रिव्हर फ्रंट",
     image: "/place-river.jpg",
+    state: "plan",
     cue: "Landscape and civic edge",
     cueHi: "लैंडस्केप और सिविक एज",
     cueGu: "લેન્ડસ્કેપ અને સિવિક એજ",
@@ -123,6 +131,7 @@ export const placeSlides: PlaceSlide[] = [
     titleGu: "ભાવનગર પોર્ટ",
     titleMr: "भावनगर पोर्ट",
     image: "/place-port.jpg",
+    state: "live",
     cue: "Sea access for the Gujarat belt",
     cueHi: "गुजरात बेल्ट के लिए समुद्री पहुँच",
     cueGu: "ગુજરાત બેલ્ટ માટે દરિયાઈ પહોંચ",
@@ -132,18 +141,35 @@ export const placeSlides: PlaceSlide[] = [
     altGu: "ગુજરાત લોજિસ્ટિક્સ બેલ્ટ માટે ભાવનગર પોર્ટ દરિયાઈ પહોંચ",
     altMr: "गुजरात लॉजिस्टिक्स बेल्टसाठी भावनगर पोर्ट समुद्री पोहोच",
   },
+  {
+    slug: "national-maritime-heritage-complex-lothal",
+    title: "Lothal",
+    titleHi: "लोथल",
+    titleGu: "લોથલ",
+    titleMr: "लोथल",
+    image: "/place-lothal.jpg",
+    state: "live",
+    cue: "Heritage beside the industrial belt",
+    cueHi: "इंडस्ट्रियल बेल्ट के बगल में विरासत",
+    cueGu: "ઇન્ડસ્ટ્રિયલ બેલ્ટની બાજુમાં વારસો",
+    cueMr: "इंडस्ट्रियल बेल्टच्या शेजारी वारसा",
+    alt: "Lothal, the maritime heritage site near Dholera",
+    altHi: "लोथल, धोलेरा के पास समुद्री विरासत",
+    altGu: "લોથલ, ધોલેરા પાસે દરિયાઈ વારસો",
+    altMr: "लोथल, धोलेराजवळ सागरी वारसा",
+  },
 ];
 
 export function placeCopy(place: PlaceSlide, locale: Locale) {
   switch (locale) {
     case "hi":
-      return { title: place.titleHi, cue: place.cueHi, alt: place.altHi };
+      return { title: place.titleHi, cue: place.cueHi, alt: place.altHi, state: place.state };
     case "gu":
-      return { title: place.titleGu, cue: place.cueGu, alt: place.altGu };
+      return { title: place.titleGu, cue: place.cueGu, alt: place.altGu, state: place.state };
     case "mr":
-      return { title: place.titleMr, cue: place.cueMr, alt: place.altMr };
+      return { title: place.titleMr, cue: place.cueMr, alt: place.altMr, state: place.state };
     default:
-      return { title: place.title, cue: place.cue, alt: place.alt };
+      return { title: place.title, cue: place.cue, alt: place.alt, state: place.state };
   }
 }
 
@@ -155,4 +181,5 @@ export const placeGridSpans = [
   "",
   "",
   "md:col-span-2",
+  "",
 ] as const;

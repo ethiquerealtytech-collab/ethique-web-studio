@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { SkipToContent } from "@/components/SkipToContent";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { getStory, stories } from "@/data/stories";
 import { placeSlides } from "@/data/places";
 import { siteConfig } from "@/lib/site";
@@ -95,35 +96,66 @@ export default async function StoryPage({
               priority
             />
           </Link>
-          <Link
-            href="/#places"
-            className="font-mono text-[11px] uppercase tracking-[0.16em] text-cream/70 hover:text-cognac-soft"
-          >
-            All places
-          </Link>
+          <div className="flex items-center gap-4">
+            <a
+              href={`tel:${siteConfig.phoneE164}`}
+              className="inline-flex min-h-11 items-center font-mono text-[11px] uppercase tracking-[0.14em] text-cognac-soft hover:text-cream"
+            >
+              Call
+            </a>
+            <Link
+              href="/#places"
+              className="inline-flex min-h-11 items-center font-mono text-[11px] uppercase tracking-[0.16em] text-cream/70 hover:text-cognac-soft"
+            >
+              All places
+            </Link>
+          </div>
         </div>
       </header>
 
       <article id="main" className="bg-cream text-ink">
-        <div className="relative h-[42vh] min-h-[260px] w-full overflow-hidden bg-forest md:h-[48vh]">
-          <Image
-            src={story.image}
-            alt={`${story.title} in the Dholera corridor`}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-forest/85 via-forest/30 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 mx-auto max-w-3xl px-5 pb-10 md:px-8">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-cognac-soft">
-              Corridor note
-            </p>
-            <h1 className="mt-3 font-display text-4xl leading-tight text-cream md:text-5xl">
-              {story.title}
-            </h1>
+        {story.image.includes("dholera-smart-plan") ? (
+          <div className="bg-cream pt-10">
+            <div className="mx-auto max-w-5xl px-5 md:px-8">
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-cognac">
+                Corridor note
+              </p>
+              <h1 className="mt-3 max-w-3xl font-display text-4xl leading-tight text-forest md:text-5xl">
+                {story.title}
+              </h1>
+              <div className="relative mt-8 aspect-[1376/768] w-full border border-cognac/20 bg-[#f7f3ea]">
+                <Image
+                  src={story.image}
+                  alt={`${story.title} in the Dholera corridor`}
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 64rem, 100vw"
+                  className="object-contain p-3 md:p-6"
+                />
+              </div>
+            </div>
           </div>
-        </div>
+        ) : (
+          <div className="relative h-[42vh] min-h-[260px] w-full overflow-hidden bg-[var(--forest-mid)] md:h-[48vh]">
+            <Image
+              src={story.image}
+              alt={`${story.title} in the Dholera corridor`}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-forest/85 via-forest/30 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 mx-auto max-w-3xl px-5 pb-10 md:px-8">
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-cognac-soft">
+                Corridor note
+              </p>
+              <h1 className="mt-3 font-display text-4xl leading-tight text-cream md:text-5xl">
+                {story.title}
+              </h1>
+            </div>
+          </div>
+        )}
 
         <div className="mx-auto max-w-3xl px-5 py-14 md:px-8 md:py-20">
           <p className="text-lg leading-relaxed text-forest/75">{story.excerpt}</p>
@@ -150,7 +182,7 @@ export default async function StoryPage({
                 Enquire
               </Link>
               <a
-                href="https://wa.me/918595111222"
+                href={siteConfig.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="border border-forest/30 px-6 py-3.5 text-sm font-semibold tracking-[0.08em] text-forest uppercase transition hover:border-cognac hover:text-cognac"
@@ -181,6 +213,15 @@ export default async function StoryPage({
           ) : null}
         </div>
       </article>
+      <a
+        href={siteConfig.whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="WhatsApp"
+        className="wa-fab"
+      >
+        <WhatsAppIcon className="h-7 w-7" />
+      </a>
     </>
   );
 }

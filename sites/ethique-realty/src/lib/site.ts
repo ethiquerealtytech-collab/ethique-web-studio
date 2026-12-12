@@ -35,10 +35,10 @@ export const siteConfig = {
     mr: "धोलेरा लँड अॅडव्हायझरी | Ethique Realty",
   },
   description: {
-    en: "Ethique Realty helps buyers and investors in Dholera Smart City with clear paperwork checks, guided site visits, and honest land advice. No brochure pressure.",
-    hi: "Ethique Realty धोलेरा स्मार्ट सिटी में खरीदारों और इन्वेस्टर्स की मदद करता है: साफ़ कागज़ात जाँच, गाइडेड साइट विज़िट, और ईमानदार लैंड सलाह। कोई ब्रॉशर दबाव नहीं।",
-    gu: "Ethique Realty ધોલેરા સ્માર્ટ સિટીમાં ખરીદદારો અને ઇન્વેસ્ટર્સને મદદ કરે છે: સ્પષ્ટ કાગળો તપાસ, ગાઇડેડ સાઇટ વિઝિટ, અને પ્રમાણિક લેન્ડ સલાહ. કોઈ બ્રોશર દબાણ નહીં.",
-    mr: "Ethique Realty धोलेरा स्मार्ट सिटीमध्ये खरेदीदार आणि इन्व्हेस्टर्सना मदत करते: स्पष्ट कागदपत्र तपासणी, गाइडेड साइट व्हिजिट, आणि प्रामाणिक लँड सल्ला. कुठलाही ब्रॉशर दबाव नाही.",
+    en: "Ethique Realty helps buyers and investors in Dholera Smart City with clear paperwork checks, guided site visits, and honest land advice. Papers first, investment next.",
+    hi: "Ethique Realty धोलेरा स्मार्ट सिटी में खरीदारों और इन्वेस्टर्स की मदद करता है: साफ़ कागज़ात जाँच, गाइडेड साइट विज़िट, और ईमानदार लैंड सलाह। पहले कागज़ात. फिर निवेश।",
+    gu: "Ethique Realty ધોલેરા સ્માર્ટ સિટીમાં ખરીદદારો અને ઇન્વેસ્ટર્સને મદદ કરે છે: સ્પષ્ટ કાગળો તપાસ, ગાઇડેડ સાઇટ વિઝિટ, અને પ્રમાણિક લેન્ડ સલાહ. પહેલાં કાગળો. પછી રોકાણ.",
+    mr: "Ethique Realty धोलेरा स्मार्ट सिटीमध्ये खरेदीदार आणि इन्व्हेस्टर्सना मदत करते: स्पष्ट कागदपत्र तपासणी, गाइडेड साइट व्हिजिट, आणि प्रामाणिक लँड सल्ला. आधी कागदपत्रे. नंतर गुंतवणूक.",
   },
   keywords: [
     "Dholera land advisory",

@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { getHomeCopy } from "@/data/homeCopy";
 import type { Locale } from "@/lib/locale";
 
@@ -36,11 +35,10 @@ export function HeroBrand({ locale = "en" }: Props) {
             return;
           }
 
-          // Opacity + y only. Filter blur painted a giant soft logo bloom across the hero.
-          gsap.set(items, { autoAlpha: 0, y: 22 });
+          gsap.set(".hero-enter-logo, .hero-enter-line", { autoAlpha: 0, y: 18 });
 
           const tl = gsap.timeline({
-            defaults: { ease: "power3.out" },
+            defaults: { ease: "power2.out" },
             onComplete: () => {
               gsap.set(items, { clearProps: "transform" });
             },
@@ -49,26 +47,16 @@ export function HeroBrand({ locale = "en" }: Props) {
           tl.to(".hero-enter-logo", {
             autoAlpha: 1,
             y: 0,
-            duration: 0.95,
-          })
-            .to(
-              ".hero-enter-line",
-              {
-                autoAlpha: 1,
-                y: 0,
-                duration: 0.8,
-              },
-              "-=0.5",
-            )
-            .to(
-              ".hero-enter-cta",
-              {
-                autoAlpha: 1,
-                y: 0,
-                duration: 0.7,
-              },
-              "-=0.45",
-            );
+            duration: 1.05,
+          }).to(
+            ".hero-enter-line",
+            {
+              autoAlpha: 1,
+              y: 0,
+              duration: 0.95,
+            },
+            "-=0.62",
+          );
         },
       );
 
@@ -80,16 +68,16 @@ export function HeroBrand({ locale = "en" }: Props) {
   return (
     <div
       ref={rootRef}
-      className="site-gutter relative z-10 mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-end pb-20 pt-28 md:pb-24"
+      className="section-wrap pointer-events-none relative z-10 flex min-h-[100svh] flex-col justify-end pb-32 pt-28 xl:pb-24"
     >
-      <div className="max-w-xl">
+      <div className="pointer-events-auto max-w-xl">
         <h1 className="sr-only">{t.h1}</h1>
-        <div className="hero-enter hero-enter-logo relative mb-8 h-24 w-64 md:h-28 md:w-80">
+        <div className="hero-enter hero-enter-logo relative mb-8 h-28 w-72 md:h-36 md:w-[28rem]">
           <Image
-            src="/logo-dark.png"
+            src="/logo-hero.png"
             alt={t.logoAlt}
             fill
-            sizes="320px"
+            sizes="448px"
             className="object-contain object-left"
             priority
           />
@@ -97,20 +85,6 @@ export function HeroBrand({ locale = "en" }: Props) {
         <p className="hero-enter hero-enter-line max-w-md font-sans text-base leading-relaxed text-cream/90 md:text-lg">
           {t.heroLine}
         </p>
-        <div className="hero-enter hero-enter-cta mt-8 flex flex-wrap gap-3">
-          <a href="#enquire" className="btn-cta cursor-pointer">
-            {t.enquire}
-          </a>
-          <a
-            href="https://wa.me/918595111222"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-ghost cursor-pointer gap-2"
-          >
-            <WhatsAppIcon className="h-4 w-4" />
-            {t.whatsapp}
-          </a>
-        </div>
       </div>
     </div>
   );

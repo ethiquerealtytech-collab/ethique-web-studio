@@ -1,5 +1,6 @@
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { getHomeCopy } from "@/data/homeCopy";
+import { getV2Copy } from "@/data/v2Copy";
 import type { Locale } from "@/lib/locale";
 import { siteConfig } from "@/lib/site";
 
@@ -9,10 +10,11 @@ type Props = {
 
 export function SiteFooter({ locale = "en" }: Props) {
   const t = getHomeCopy(locale);
+  const v2 = getV2Copy(locale);
 
   return (
-    <footer className="border-t border-cognac/20 bg-ink px-5 py-12 text-cream/60 md:px-8">
-      <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[1.2fr_1fr_1fr]">
+    <footer className="border-t border-cognac/20 bg-ink py-12 text-cream/60">
+      <div className="section-wrap grid gap-10 md:grid-cols-[1.2fr_1fr_1fr]">
         <div>
           <p className="font-display text-2xl tracking-wide text-cream">
             {siteConfig.name}
@@ -35,7 +37,7 @@ export function SiteFooter({ locale = "en" }: Props) {
           <ul className="mt-3 space-y-2 text-sm">
             {t.footerNav.map((item) => (
               <li key={item.href}>
-                <a className="hover:text-cognac-soft" href={item.href}>
+                <a className="inline-flex min-h-11 items-center hover:text-cognac-soft" href={item.href}>
                   {item.label}
                 </a>
               </li>
@@ -88,10 +90,29 @@ export function SiteFooter({ locale = "en" }: Props) {
         </div>
       </div>
 
-      <div className="mx-auto mt-10 flex max-w-6xl flex-col gap-2 border-t border-cream/10 pt-6 text-xs text-cream/45 md:flex-row md:items-center md:justify-between">
+      <div className="section-wrap mt-10 flex flex-col gap-2 border-t border-cream/10 pt-6 text-xs text-cream/45 md:flex-row md:items-center md:justify-between">
         <p>© 2026 Ethique Realty</p>
         <p>{siteConfig.areaServed}</p>
       </div>
+      <p className="section-wrap mt-3 text-[11px] leading-relaxed text-cream/35">
+        Lothal dockyard photograph by{" "}
+        <a
+          className="underline underline-offset-2 hover:text-cognac-soft"
+          href="https://commons.wikimedia.org/wiki/File:Lothal_Dockyard_N-GJ-60.jpg"
+        >
+          Jashjashjash
+        </a>
+        ,{" "}
+        <a
+          className="underline underline-offset-2 hover:text-cognac-soft"
+          href="https://creativecommons.org/licenses/by-sa/4.0/"
+        >
+          CC BY-SA 4.0
+        </a>
+      </p>
+      <p className="section-wrap mt-4 max-w-4xl text-[11px] leading-relaxed text-cream/40">
+        {v2.disclaimer}
+      </p>
     </footer>
   );
 }

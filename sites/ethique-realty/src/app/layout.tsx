@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { MotionFlag } from "@/components/MotionFlag";
 import {
   Cormorant_Garamond,
   Manrope,
@@ -150,7 +151,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en-IN"
       className={`${display.variable} ${sans.variable} ${mono.variable} ${gujarati.variable} ${devanagari.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-cream text-ink">{children}</body>
+      <body className="min-h-full flex flex-col bg-cream text-ink">
+        <MotionFlag />
+        {children}
+      </body>
     </html>
   );
 }

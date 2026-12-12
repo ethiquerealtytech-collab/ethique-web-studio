@@ -7,25 +7,52 @@ export type HomeCopy = {
   logoAlt: string;
   enquire: string;
   whatsapp: string;
+  menu: string;
+  menuClose: string;
   trustLabel: string;
   trust: { label: string; value: string }[];
-  nav: { href: string; label: string }[];
+  nav: {
+    href: string;
+    label: string;
+    children?: {
+      href: string;
+      label: string;
+      children?: { href: string; label: string }[];
+    }[];
+  }[];
   call: string;
+  pause: string;
+  play: string;
+  pauseFilm: string;
+  playFilm: string;
   aboutMark: string;
+  workTitle: string;
   aboutTitle: string;
   aboutP1: string;
   aboutP2: string;
   aboutAside: string;
   aboutAsideSub: string;
+  policiesLabel: string;
+  policiesBody: string;
+  works: { title: string; copy: string }[];
+  industriesMark: string;
+  industriesTitle: string;
+  industriesLead: string;
+  industries: { title: string; copy: string }[];
+  industryHighlights: { value: string; label: string }[];
   placesMark: string;
   placesTitle: string;
   placesLead: string;
+  placeLive: string;
+  placePlan: string;
   readNote: string;
+  placeNext: string;
+  placePrev: string;
   groundMark: string;
   groundTitle: string;
   groundLead: string;
   whyDholera: string[];
-  locationPoints: { title: string; copy: string }[];
+  locationPoints: { id?: string; title: string; copy: string }[];
   cargoMark: string;
   cargoTitle: string;
   cargoLead: string;
@@ -43,6 +70,7 @@ export type HomeCopy = {
   offerings: { title: string; copy: string }[];
   pathMark: string;
   pathTitle: string;
+  pathLead: string;
   steps: { title: string; copy: string }[];
   faqMark: string;
   faqTitle: string;
@@ -77,36 +105,117 @@ const en: HomeCopy = {
   logoAlt: "Ethique Realty - Your Ethical Partner",
   enquire: "Enquire now",
   whatsapp: "WhatsApp",
-  trustLabel: "Our promise",
+  menu: "Menu",
+  menuClose: "Close",
+  trustLabel: "Dholera at a glance",
   trust: [
-    { label: "Location", value: "DSIR, Gujarat" },
-    { label: "Site visits", value: "Personally guided" },
-    { label: "Promise", value: "Verified papers" },
-    { label: "Reply", value: "Within 24 hours" },
+    { label: "sir", value: "Government Approved SIR" },
+    { label: "rera", value: "RERA Guided Advisory" },
+    { label: "dmic", value: "DMIC: Delhi-Mumbai Industrial Corridor" },
+    { label: "city", value: "920 sq km Smart City" },
   ],
   nav: [
     { href: "#about", label: "About" },
-    { href: "#corridor", label: "Corridor" },
-    { href: "#places", label: "Places" },
+    {
+      href: "#sir",
+      label: "Dholera SIR - General Information",
+      children: [
+        {
+          href: "#policies",
+          label: "Policies",
+          children: [{ href: "#authority", label: "Which Authority" }],
+        },
+        { href: "#master-plan", label: "Master Plan" },
+      ],
+    },
+    { href: "#projects", label: "Projects" },
+    { href: "#services", label: "Services" },
     { href: "#faq", label: "FAQ" },
-    { href: "#path", label: "Path" },
+    { href: "#enquire", label: "Contact Us" },
   ],
   call: "Call",
-  aboutMark: "How we work",
-  aboutTitle: "Understand Dholera before you buy. Papers first, ground next.",
+  pause: "Pause",
+  play: "Play",
+  pauseFilm: "Pause film",
+  playFilm: "Play film",
+  aboutMark: "What we do",
+  workTitle: "What Do We Do",
+  aboutTitle: "Understand Dholera before you buy. Paper first, investment next.",
   aboutP1:
     "Ethique Realty advises buyers and investors around Dholera SIR with a simple standard: verified documentation, a site visit before commitment, and no pressure theatre. We explain the corridor as it is: what is live, what is planned, and what still needs a walk on ground.",
   aboutP2:
     "From the first WhatsApp note through registration support, one team owns the thread. That is how we work in Dholera.",
-  aboutAside: "Clear advice. No brochure pressure.",
+  aboutAside: "Paper first, investment next.",
   aboutAsideSub: "Dholera Smart City, Gujarat",
+  policiesLabel: "Policies",
+  policiesBody:
+    "We read the papers before we talk money. We do not promise returns. We repeat a figure only when you can read the source.",
+  works: [
+    {
+      title: "Consulting",
+      copy: "We read the papers and walk the land before you decide.",
+    },
+    {
+      title: "Development",
+      copy: "Survey, token, NA conversion, registry, and plan pass stay with one team.",
+    },
+    {
+      title: "Marketing",
+      copy: "Print marketing and digital marketing when the plot is ready to go out.",
+    },
+  ],
+  industriesMark: "Industries",
+  industriesTitle: "What is coming up around Dholera.",
+  industriesLead: "These are the industries buyers ask about on a visit.",
+  industries: [
+    {
+      title: "Semiconductor",
+      copy: "The Tata semiconductor plant is the one people name first.",
+    },
+    {
+      title: "Windmill",
+      copy: "Wind power is part of the Gujarat coast story around this belt.",
+    },
+    {
+      title: "Solar Energy",
+      copy: "Solar is planned into the green-city idea, not a side poster.",
+    },
+    {
+      title: "Green Energy",
+      copy: "Clean power sits next to manufacturing in the same plan.",
+    },
+    {
+      title: "Hydromobile",
+      copy: "Water-based power is part of the wider Gujarat grid people ask about.",
+    },
+    {
+      title: "Datacenter",
+      copy: "Data centres are being talked about as a coming use inside the region.",
+    },
+  ],
+  industryHighlights: [
+    {
+      value: "₹20 lakh crore",
+      label:
+        "Projected investment scale named for the Dholera corridor. Not a return promise.",
+    },
+    {
+      value: "₹1 lakh crore",
+      label:
+        "Tata semiconductor figure quoted for the plant. On a visit we show what is live.",
+    },
+  ],
   placesMark: "Key places",
   placesTitle: "Places that matter around Dholera.",
   placesLead:
-    "Expressway, airport, civic works, industry, heritage, and the port. Tap a place for a short note on what is already live versus still planned.",
+    "The plan aims to grow Dholera into a manufacturing hub that can stand with cities such as Shanghai and Dubai. Diamond Circle connects the major junctions.",
+  placeLive: "Live",
+  placePlan: "On the plan",
   readNote: "Read note",
+  placeNext: "Next",
+  placePrev: "Previous",
   groundMark: "The ground",
-  groundTitle: "A greenfield city still building its spine.",
+  groundTitle: "A greenfield city still being built.",
   groundLead:
     "Dholera SIR is planned for industry and living at scale. Activation is unfolding, not a finished metro suburb.",
   whyDholera: [
@@ -123,8 +232,9 @@ const en: HomeCopy = {
       copy: "Dholera SIR sits in Gujarat with road links toward Ahmedabad, Bhavnagar, Vadodara, and Rajkot - a logistics-friendly belt, not a remote plot story.",
     },
     {
-      title: "How the city is run",
-      copy: "Development is steered through DICDL - a SPV between the Centre (NICDIT) and Gujarat (DSIRDA) - with town-planning schemes shaping industrial and residential land.",
+      id: "authority",
+      title: "Which authority",
+      copy: "Development is steered through DICDL, a joint body of the Centre (NICDIT) and Gujarat (DSIRDA). Town-planning schemes shape industrial and residential land.",
     },
     {
       title: "What is activating first",
@@ -152,34 +262,35 @@ const en: HomeCopy = {
     "Warehouses and logistics capacity are coming up in TP-3C. For holdings nearby, that is part of why location and timing matter, not a side note in a brochure.",
   logisticsP2:
     "On a site visit we map what is already active versus what is still on the plan, so cargo stories stay grounded.",
-  ethiqueMark: "Why Ethique",
-  ethiqueTitle: "Your ethical partner, not another brochure factory.",
+  ethiqueMark: "Services",
+  ethiqueTitle: "Guided, from the first paper to plan pass.",
   whyEthique: [
     "Straight talk on title, paperwork, and risk - before any parcel shortlist",
     "Guided site visits so infrastructure claims meet the ground",
-    "Investor-first advice, not inventory pressure",
+    "Clear advice, no brochure pressure",
     "One point of contact owns your thread from WhatsApp to registration",
     "WhatsApp-first support for NRI and local buyers",
     "Built for long-term Dholera relationships, not one-off brochure closes",
   ],
-  acquireMark: "Acquire",
-  acquireTitle: "What we help you secure",
+  acquireMark: "Projects",
+  acquireTitle: "Plots we help you secure",
   offerings: [
     {
       title: "Residential plots",
-      copy: "Township-adjacent parcels for home builders and patient holders who want living infrastructure - not just a pin on a map.",
+      copy: "House plots for people who want to build and live, checked against the plan before you commit.",
     },
     {
-      title: "Investment parcels",
-      copy: "Larger holdings near growth and logistics corridors, sized for portfolio allocation with clear paperwork discipline.",
+      title: "Commercial plots",
+      copy: "Shop and business plots where the plan allows commercial use. The use on paper has to match the use you want.",
     },
     {
-      title: "Guided acquisition",
-      copy: "From first enquiry through verification and registration - one team, one thread, no hand-off fog.",
+      title: "Bulk land",
+      copy: "Larger holdings for developers and patient investors. Size and use come from the survey and the plan.",
     },
   ],
   pathMark: "The path",
-  pathTitle: "From first note to registration",
+  pathTitle: "End-to-end solutioning",
+  pathLead: "Right from the first step, this is end-to-end solutioning.",
   steps: [
     {
       title: "Enquire",
@@ -187,19 +298,31 @@ const en: HomeCopy = {
     },
     {
       title: "Site visit",
-      copy: "Walk the land and the infra context with our team on ground.",
+      copy: "Walk the land and the infra around it with our team.",
     },
     {
-      title: "Verify",
-      copy: "Review title papers and project documentation before you commit.",
+      title: "Survey",
+      copy: "Survey the plot on the ground and match it to the papers.",
     },
     {
-      title: "Plan",
-      copy: "Lock a payment structure that fits your cash flow.",
+      title: "Token",
+      copy: "Pay the token to hold the plot while the next papers move.",
     },
     {
-      title: "Register",
-      copy: "Complete registration with guided support through the finish.",
+      title: "NA conversion",
+      copy: "Non-agriculture use conversion, where the law requires it.",
+    },
+    {
+      title: "Registry",
+      copy: "Complete the registry with guided support.",
+    },
+    {
+      title: "Plan pass",
+      copy: "Take the building plan through approval for the use you want.",
+    },
+    {
+      title: "Events and marketing support",
+      copy: "Print marketing and digital marketing when the plot is ready to go out.",
     },
   ],
   faqMark: "FAQ",
@@ -211,16 +334,17 @@ const en: HomeCopy = {
     "Tell us what you're looking for. We reply on WhatsApp and help you plan the next step, including which infra is live near the parcels you shortlist.",
   footerTagline: "Your Ethical Partner",
   footerBlurb:
-    "Land advisory for Dholera SIR: papers first, site visits, clear advice.",
+    "Land advisory for Dholera SIR: papers first, investment next.",
   footerNavLabel: "Footer",
   footerPagesLabel: "On this page",
   footerContactLabel: "Contact",
   footerNav: [
     { href: "#about", label: "About" },
-    { href: "#corridor", label: "Corridor" },
-    { href: "#places", label: "Places" },
+    { href: "#sir", label: "Dholera SIR" },
+    { href: "#projects", label: "Projects" },
+    { href: "#services", label: "Services" },
     { href: "#faq", label: "FAQ" },
-    { href: "#enquire", label: "Enquire" },
+    { href: "#enquire", label: "Contact Us" },
   ],
   form: {
     name: "Full name",
@@ -243,36 +367,100 @@ const hi: HomeCopy = {
   logoAlt: "Ethique Realty - आपका नैतिक साथी",
   enquire: "अभी पूछें",
   whatsapp: "WhatsApp",
-  trustLabel: "हमारा वादा",
+  menu: "मेनू",
+  menuClose: "बंद",
+  trustLabel: "धोलेरा एक नज़र में",
   trust: [
-    { label: "लोकेशन", value: "DSIR, गुजरात" },
-    { label: "साइट विज़िट", value: "पर्सनल गाइडेड" },
-    { label: "वादा", value: "वेरिफाइड पेपर्स" },
-    { label: "जवाब", value: "24 घंटे में" },
+    { label: "sir", value: "सरकारी मंज़ूरी वाला SIR" },
+    { label: "rera", value: "RERA गाइडेड सलाह" },
+    { label: "dmic", value: "DMIC: दिल्ली-मुंबई इंडस्ट्रियल कॉरिडोर" },
+    { label: "city", value: "920 वर्ग किमी स्मार्ट सिटी" },
   ],
   nav: [
     { href: "#about", label: "परिचय" },
-    { href: "#corridor", label: "कॉरिडोर" },
-    { href: "#places", label: "जगहें" },
+    {
+      href: "#sir",
+      label: "धोलेरा SIR - सामान्य जानकारी",
+      children: [
+        {
+          href: "#policies",
+          label: "नीतियाँ",
+          children: [{ href: "#authority", label: "कौन सी अथॉरिटी" }],
+        },
+        { href: "#master-plan", label: "मास्टर प्लान" },
+      ],
+    },
+    { href: "#projects", label: "प्रोजेक्ट" },
+    { href: "#services", label: "सेवाएँ" },
     { href: "#faq", label: "सवाल" },
-    { href: "#path", label: "रास्ता" },
+    { href: "#enquire", label: "संपर्क" },
   ],
   call: "कॉल",
-  aboutMark: "हम कैसे काम करते हैं",
-  aboutTitle: "खरीदने से पहले धोलेरा समझें. पहले कागज़ात, फिर ज़मीन।",
+  pause: "रोकें",
+  play: "चलाएँ",
+  pauseFilm: "फिल्म रोकें",
+  playFilm: "फिल्म चलाएँ",
+  aboutMark: "हम क्या करते हैं",
+  workTitle: "हम क्या करते हैं",
+  aboutTitle: "खरीदने से पहले धोलेरा समझें. पहले कागज़ात, फिर निवेश।",
   aboutP1:
     "Ethique Realty धोलेरा SIR के आसपास खरीदारों और इन्वेस्टर्स को सलाह देता है। नियम सीधा है: वेरिफाइड कागज़ात, कमिटमेंट से पहले साइट विज़िट, और कोई दबाव वाली सेलिंग नहीं।",
   aboutP2:
     "कॉरिडोर जैसी है वैसी समझाते हैं: क्या लाइव है, क्या प्लान पर है, और क्या अभी ग्राउंड पर चेक करना बाकी है।",
-  aboutAside: "साफ़ सलाह. कोई ब्रॉशर दबाव नहीं।",
+  aboutAside: "पहले कागज़, फिर निवेश.",
   aboutAsideSub: "धोलेरा स्मार्ट सिटी, गुजरात",
+  policiesLabel: "नीतियाँ",
+  policiesBody:
+    "पैसे की बात से पहले कागज़ पढ़ते हैं. रिटर्न का वादा नहीं करते. आँकड़ा तभी दोहराते हैं जब आप स्रोत पढ़ सकें.",
+  works: [
+    {
+      title: "Consulting",
+      copy: "फैसला करने से पहले कागज़ और ज़मीन दोनों देखते हैं।",
+    },
+    {
+      title: "Development",
+      copy: "सर्वे, टोकन, NA कन्वर्जन, रजिस्ट्री और प्लान पास एक टीम के साथ।",
+    },
+    {
+      title: "Marketing",
+      copy: "प्लॉट बाहर लाना हो तो प्रिंट मार्केटिंग और डिजिटल मार्केटिंग।",
+    },
+  ],
+  industriesMark: "इंडस्ट्री",
+  industriesTitle: "धोलेरा के आसपास क्या आ रहा है।",
+  industriesLead:
+    "विज़िट पर खरीदार इन्हीं इंडस्ट्रीज़ के बारे में पूछते हैं.",
+  industries: [
+    { title: "सेमीकंडक्टर", copy: "लोग सबसे पहले Tata के सेमीकंडक्टर प्लांट का नाम लेते हैं।" },
+    { title: "विंडमिल", copy: "इस बेल्ट की हवा से बिजली गुजरात कोस्ट की कहानी का हिस्सा है।" },
+    { title: "सोलर एनर्जी", copy: "सोलर ग्रीन-सिटी प्लान का हिस्सा है, अलग पोस्टर नहीं।" },
+    { title: "ग्रीन एनर्जी", copy: "साफ बिजली और मैन्युफैक्चरिंग एक ही प्लान में साथ बैठते हैं।" },
+    { title: "हाइड्रोमोबाइल", copy: "पानी से बिजली, जिसके बारे में लोग गुजरात ग्रिड पर पूछते हैं।" },
+    { title: "डेटा सेंटर", copy: "डेटा सेंटर को इस इलाके के आने वाले इस्तेमाल के रूप में बात की जा रही है।" },
+  ],
+  industryHighlights: [
+    {
+      value: "₹20 लाख करोड़",
+      label:
+        "धोलेरा कॉरिडोर के लिए बताया गया अनुमानित निवेश. यह रिटर्न का वादा नहीं है.",
+    },
+    {
+      value: "₹1 लाख करोड़",
+      label:
+        "Tata सेमीकंडक्टर प्लांट के लिए बताया गया आँकड़ा. विज़िट पर जो लाइव है वही दिखाते हैं.",
+    },
+  ],
   placesMark: "महत्वपूर्ण जगहें",
   placesTitle: "धोलेरा के आसपास ये जगहें मायने रखती हैं।",
   placesLead:
-    "एक्सप्रेसवे, एयरपोर्ट, सिविक वर्क्स, इंडस्ट्री, हेरिटेज और पोर्ट। किसी जगह पर टैप करें - छोटा नोट खुलेगा कि क्या पहले से लाइव है और क्या अभी प्लान पर है।",
+    "प्लान का मकसद धोलेरा को एक मैन्युफैक्चरिंग हब बनाना है, जो शंघाई और दुबई जैसे शहरों के साथ खड़ा हो सके. डायमंड सर्कल बड़े जंक्शन जोड़ता है.",
+  placeLive: "लाइव",
+  placePlan: "प्लान पर",
   readNote: "नोट पढ़ें",
+  placeNext: "आगे",
+  placePrev: "पीछे",
   groundMark: "ज़मीन",
-  groundTitle: "ग्रीनफील्ड शहर. स्पाइन अभी बन रही है।",
+  groundTitle: "ग्रीनफील्ड शहर. अभी बन रहा है.",
   groundLead:
     "धोलेरा SIR इंडस्ट्री और रहने के लिए बड़े स्केल पर प्लान हुआ है। एक्टिवेशन चल रहा है, यह पूरा मेट्रो सबर्ब नहीं है।",
   whyDholera: [
@@ -289,8 +477,9 @@ const hi: HomeCopy = {
       copy: "धोलेरा SIR गुजरात में है - अहमदाबाद, भावनगर, वडोदरा और राजकोट की ओर सड़क लिंक के साथ। यह लॉजिस्टिक्स-फ्रेंडली बेल्ट है, कोई दूर-दराज़ प्लॉट कहानी नहीं।",
     },
     {
-      title: "शहर कैसे चलता है",
-      copy: "विकास DICDL के ज़रिए चलता है - केंद्र (NICDIT) और गुजरात (DSIRDA) की SPV। टाउन-प्लानिंग स्कीमें इंडस्ट्रियल और रेसिडेंशियल ज़मीन तय करती हैं।",
+      id: "authority",
+      title: "कौन सी अथॉरिटी",
+      copy: "विकास DICDL के ज़रिए चलता है, केंद्र (NICDIT) और गुजरात (DSIRDA) की साझा संस्था। टाउन-प्लानिंग स्कीमें इंडस्ट्रियल और रेसिडेंशियल ज़मीन तय करती हैं।",
     },
     {
       title: "पहले क्या एक्टिवेट हो रहा है",
@@ -318,8 +507,8 @@ const hi: HomeCopy = {
     "TP-3C में वेयरहाउस और लॉजिस्टिक्स कैपेसिटी बन रही है। आसपास की होल्डिंग्स के लिए यह साइड नोट नहीं, लोकेशन और टाइमिंग का हिस्सा है।",
   logisticsP2:
     "साइट विज़िट पर हम मैप करते हैं क्या पहले से एक्टिव है और क्या अभी प्लान पर है।",
-  ethiqueMark: "Ethique क्यों",
-  ethiqueTitle: "आपका नैतिक साथी, कोई ब्रॉशर फैक्ट्री नहीं।",
+  ethiqueMark: "सेवाएँ",
+  ethiqueTitle: "गाइडेड, पहले कागज़ से प्लान पास तक।",
   whyEthique: [
     "टाइटल, कागज़ात और रिस्क पर सीधी बात - पार्सल शॉर्टलिस्ट से पहले",
     "गाइडेड साइट विज़िट ताकि इन्फ्रा दावे ज़मीन से मिलें",
@@ -328,30 +517,40 @@ const hi: HomeCopy = {
     "NRI और लोकल खरीदारों के लिए WhatsApp-फर्स्ट सपोर्ट",
     "धोलेरा में लंबी-अवधि रिश्ते - एक बार की ब्रॉशर सेल नहीं",
   ],
-  acquireMark: "अधिग्रहण",
-  acquireTitle: "हम क्या सुरक्षित करने में मदद करते हैं",
+  acquireMark: "प्रोजेक्ट",
+  acquireTitle: "जो प्लॉट हम सुरक्षित करने में मदद करते हैं",
   offerings: [
     {
       title: "रेसिडेंशियल प्लॉट",
-      copy: "टाउनशिप के पास के पार्सल - घर बनाने वाले और धैर्य वाले होल्डर्स के लिए, सिर्फ़ मैप पर पिन नहीं।",
+      copy: "घर बनाने और रहने के प्लॉट। कमिटमेंट से पहले प्लान से मिलाकर देखते हैं।",
     },
     {
-      title: "इन्वेस्टमेंट पार्सल",
-      copy: "ग्रोथ और लॉजिस्टिक्स कॉरिडोर के पास बड़े होल्डिंग्स - साफ़ कागज़ात डिसिप्लिन के साथ।",
+      title: "कमर्शियल प्लॉट",
+      copy: "दुकान और बिज़नेस के प्लॉट, जहाँ प्लान कमर्शियल इस्तेमाल की इजाज़त देता है।",
     },
     {
-      title: "गाइडेड एक्विज़िशन",
-      copy: "पहली पूछताछ से वेरिफिकेशन और रजिस्ट्रेशन तक - एक टीम, एक थ्रेड।",
+      title: "बल्क लैंड",
+      copy: "डेवलपर्स और धैर्य वाले निवेशकों के लिए बड़ी ज़मीन। साइज़ और इस्तेमाल सर्वे और प्लान से तय होता है।",
     },
   ],
   pathMark: "पथ",
-  pathTitle: "पहली नोट से रजिस्ट्रेशन तक",
+  pathTitle: "एंड-टू-एंड सॉल्यूशन",
+  pathLead: "पहले कदम से आखिर तक, यही एंड-टू-एंड सॉल्यूशन है.",
   steps: [
     { title: "पूछताछ", copy: "बजट, टाइमलाइन और प्लॉट साइज़ WhatsApp पर बताएँ।" },
-    { title: "साइट विज़िट", copy: "ज़मीन और इन्फ्रा कॉन्टेक्स्ट टीम के साथ घूमें।" },
-    { title: "वेरिफाई", copy: "कमिटमेंट से पहले टाइटल पेपर और डॉक्यूमेंट देखें।" },
-    { title: "प्लान", copy: "कैश फ्लो के हिसाब से पेमेंट स्ट्रक्चर लॉक करें।" },
-    { title: "रजिस्टर", copy: "गाइडेड सपोर्ट के साथ रजिस्ट्रेशन पूरा करें।" },
+    { title: "साइट विज़िट", copy: "ज़मीन और आसपास का इन्फ्रा टीम के साथ देखें।" },
+    { title: "सर्वे", copy: "प्लॉट का ज़मीन पर सर्वे करें और कागज़ों से मिलाएँ।" },
+    { title: "टोकन", copy: "अगले कागज़ पूरे होने तक प्लॉट होल्ड करने के लिए टोकन दें।" },
+    {
+      title: "NA कन्वर्जन",
+      copy: "जहाँ कानून माँगे, ज़मीन को गैर-कृषि इस्तेमाल के लिए कन्वर्ट करें।",
+    },
+    { title: "रजिस्ट्री", copy: "गाइडेड सपोर्ट के साथ रजिस्ट्री पूरी करें।" },
+    { title: "प्लान पास", copy: "जो इस्तेमाल आप चाहते हैं, उसके लिए बिल्डिंग प्लान पास करवाएँ।" },
+    {
+      title: "मार्केटिंग सपोर्ट",
+      copy: "प्लॉट बाज़ार में लाना हो तो प्रिंट मार्केटिंग और डिजिटल मार्केटिंग।",
+    },
   ],
   faqMark: "सवाल",
   faqTitle: "खरीद से पहले साफ़ जवाब",
@@ -362,16 +561,17 @@ const hi: HomeCopy = {
     "बताएँ आप क्या ढूँढ रहे हैं। हम WhatsApp पर जवाब देते हैं, और शॉर्टलिस्ट पार्सल के पास कौन-सा इन्फ्रा लाइव है, वह भी साफ़ करते हैं।",
   footerTagline: "आपका नैतिक साथी",
   footerBlurb:
-    "धोलेरा SIR में लैंड एडवाइज़री: कागज़ात पहले, साइट विज़िट, साफ़ सलाह।",
+    "धोलेरा SIR में लैंड एडवाइज़री: पहले कागज़ात, फिर निवेश।",
   footerNavLabel: "फुटर नेव",
   footerPagesLabel: "पेज",
   footerContactLabel: "संपर्क",
   footerNav: [
     { href: "#about", label: "परिचय" },
-    { href: "#corridor", label: "कॉरिडोर" },
-    { href: "#places", label: "जगहें" },
+    { href: "#sir", label: "धोलेरा SIR" },
+    { href: "#projects", label: "प्रोजेक्ट" },
+    { href: "#services", label: "सेवाएँ" },
     { href: "#faq", label: "सवाल" },
-    { href: "#enquire", label: "पूछताछ" },
+    { href: "#enquire", label: "संपर्क" },
   ],
   form: {
     name: "पूरा नाम",
@@ -394,36 +594,97 @@ const gu: HomeCopy = {
   logoAlt: "Ethique Realty - તમારો નૈતિક ભાગીદાર",
   enquire: "હમણાં પૂછો",
   whatsapp: "WhatsApp",
-  trustLabel: "અમારું વચન",
+  menu: "મેનૂ",
+  menuClose: "બંધ",
+  trustLabel: "ધોલેરા એક નજરમાં",
   trust: [
-    { label: "લોકેશન", value: "DSIR, ગુજરાત" },
-    { label: "સાઇટ વિઝિટ", value: "પર્સનલ ગાઇડેડ" },
-    { label: "વચન", value: "વેરિફાઇડ પેપર્સ" },
-    { label: "જવાબ", value: "24 કલાકમાં" },
+    { label: "sir", value: "સરકારમંજૂર SIR" },
+    { label: "rera", value: "RERA માર્ગદર્શિત સલાહ" },
+    { label: "dmic", value: "DMIC: દિલ્હી-મુંબઈ ઇન્ડસ્ટ્રિયલ કોરિડોર" },
+    { label: "city", value: "920 ચો. કિમી સ્માર્ટ સિટી" },
   ],
   nav: [
     { href: "#about", label: "પરિચય" },
-    { href: "#corridor", label: "કોરિડોર" },
-    { href: "#places", label: "સ્થાનો" },
+    {
+      href: "#sir",
+      label: "ધોલેરા SIR - સામાન્ય માહિતી",
+      children: [
+        {
+          href: "#policies",
+          label: "નીતિઓ",
+          children: [{ href: "#authority", label: "કઈ ઑથોરિટી" }],
+        },
+        { href: "#master-plan", label: "માસ્ટર પ્લાન" },
+      ],
+    },
+    { href: "#projects", label: "પ્રોજેક્ટ" },
+    { href: "#services", label: "સેવાઓ" },
     { href: "#faq", label: "પ્રશ્નો" },
-    { href: "#path", label: "માર્ગ" },
+    { href: "#enquire", label: "સંપર્ક" },
   ],
   call: "કૉલ",
-  aboutMark: "અમે કેવી રીતે કામ કરીએ છીએ",
-  aboutTitle: "ખરીદતા પહેલાં ધોલેરા સમજો. પહેલાં કાગળો, પછી જમીન.",
+  pause: "અટકાવો",
+  play: "ચલાવો",
+  pauseFilm: "ફિલ્મ અટકાવો",
+  playFilm: "ફિલ્મ ચલાવો",
+  aboutMark: "અમે શું કરીએ છીએ",
+  workTitle: "અમે શું કરીએ છીએ",
+  aboutTitle: "ખરીદતા પહેલાં ધોલેરા સમજો. પહેલાં કાગળો, પછી રોકાણ.",
   aboutP1:
     "Ethique Realty ધોલેરા SIR આસપાસ ખરીદદારો અને ઇન્વેસ્ટર્સને સલાહ આપે છે. નિયમ સાદો છે: વેરિફાઇડ કાગળો, કમિટમેન્ટ પહેલાં સાઇટ વિઝિટ, અને દબાણવાળી સેલિંગ નહીં.",
   aboutP2:
     "કોરિડોર જેવો છે તેવો સમજાવીએ છીએ: શું લાઇવ છે, શું પ્લાન પર છે, અને શું હજુ જમીન પર ચેક કરવાનું બાકી છે.",
-  aboutAside: "સ્પષ્ટ સલાહ. કોઈ બ્રોશર દબાણ નહીં.",
+  aboutAside: "પહેલાં કાગળ, પછી રોકાણ.",
   aboutAsideSub: "ધોલેરા સ્માર્ટ સિટી, ગુજરાત",
+  policiesLabel: "નીતિઓ",
+  policiesBody:
+    "પૈસાની વાત પહેલાં કાગળ વાંચીએ છીએ. વળતરનું વચન નથી આપતા. આંકડો ત્યારે જ કહીએ છીએ જ્યારે તમે સ્ત્રોત વાંચી શકો.",
+  works: [
+    { title: "Consulting", copy: "નિર્ણય પહેલાં કાગળ અને જમીન બંને જોઈએ છીએ." },
+    {
+      title: "Development",
+      copy: "સર્વે, ટોકન, NA કન્વર્ઝન, રજિસ્ટ્રી અને પ્લાન પાસ એક ટીમ સાથે.",
+    },
+    {
+      title: "Marketing",
+      copy: "પ્લોટ બહાર લાવવો હોય તો પ્રિન્ટ અને ડિજિટલ માર્કેટિંગ.",
+    },
+  ],
+  industriesMark: "ઇન્ડસ્ટ્રી",
+  industriesTitle: "ધોલેરા આસપાસ શું આવી રહ્યું છે.",
+  industriesLead:
+    "વિઝિટ પર ખરીદદારો આ જ ઇન્ડસ્ટ્રીઝ વિશે પૂછે છે.",
+  industries: [
+    { title: "સેમિકન્ડક્ટર", copy: "લોકો સૌથી પહેલાં Tata સેમિકન્ડક્ટર પ્લાન્ટનું નામ લે છે." },
+    { title: "વિન્ડમિલ", copy: "પવન ઊર્જા આ બેલ્ટની ગુજરાત કોસ્ટ વાતનો ભાગ છે." },
+    { title: "સોલર એનર્જી", copy: "સોલર ગ્રીન-સિટી પ્લાનનો ભાગ છે, અલગ પોસ્ટર નહીં." },
+    { title: "ગ્રીન એનર્જી", copy: "સ્વચ્છ વીજળી અને મેન્યુફેક્ચરિંગ એક જ પ્લાનમાં સાથે છે." },
+    { title: "હાઇડ્રોમોબાઇલ", copy: "પાણીથી વીજળી, જેના વિશે લોકો ગુજરાત ગ્રિડ પર પૂછે છે." },
+    { title: "ડેટા સેન્ટર", copy: "ડેટા સેન્ટરને આ વિસ્તારના આગામી ઉપયોગ તરીકે વાત થઈ રહી છે." },
+  ],
+  industryHighlights: [
+    {
+      value: "₹20 લાખ કરોડ",
+      label:
+        "ધોલેરા કોરિડોર માટે કહેવાયેલું અંદાજિત રોકાણ. આ વળતરનું વચન નથી.",
+    },
+    {
+      value: "₹1 લાખ કરોડ",
+      label:
+        "Tata સેમિકન્ડક્ટર પ્લાન્ટ માટે કહેવાયેલો આંકડો. વિઝિટ પર જે લાઇવ છે તે જ બતાવીએ છીએ.",
+    },
+  ],
   placesMark: "મહત્વની જગ્યાઓ",
   placesTitle: "ધોલેરા આસપાસ આ જગ્યાઓ મહત્વની છે.",
   placesLead:
-    "એક્સપ્રેસવે, એરપોર્ટ, સિવિક વર્ક્સ, ઇન્ડસ્ટ્રી, હેરિટેજ અને પોર્ટ. કોઈ જગ્યા પર ટૅપ કરો - ટૂંકી નોંધ ખુલશે કે શું પહેલેથી લાઇવ છે અને શું હજુ પ્લાન પર છે.",
+    "પ્લાનનો મકસદ ધોલેરાને મેન્યુફેક્ચરિંગ હબ બનાવવાનો છે, જે શંઘાઈ અને દુબઈ જેવા શહેરો સાથે ઊભું રહી શકે. ડાયમંડ સર્કલ મોટા જંક્શન જોડે છે.",
+  placeLive: "લાઇવ",
+  placePlan: "પ્લાન પર",
   readNote: "નોંધ વાંચો",
+  placeNext: "આગળ",
+  placePrev: "પાછળ",
   groundMark: "જમીન",
-  groundTitle: "ગ્રીનફીલ્ડ શહેર. સ્પાઇન હજુ બની રહી છે.",
+  groundTitle: "ગ્રીનફીલ્ડ શહેર. હજુ બની રહ્યું છે.",
   groundLead:
     "ધોલેરા SIR ઇન્ડસ્ટ્રી અને રહેવા માટે મોટા સ્કેલ પર પ્લાન થયું છે. એક્ટિવેશન ચાલુ છે, આ પૂરું મેટ્રો સબર્બ નથી.",
   whyDholera: [
@@ -440,8 +701,9 @@ const gu: HomeCopy = {
       copy: "ધોલેરા SIR ગુજરાતમાં છે - અમદાવાદ, ભાવનગર, વડોદરા અને રાજકોટ તરફ રોડ લિંક સાથે. આ લોજિસ્ટિક્સ-ફ્રેન્ડલી બેલ્ટ છે, દૂરના પ્લોટની વાત નહીં.",
     },
     {
-      title: "શહેર કેવી રીતે ચાલે છે",
-      copy: "વિકાસ DICDL દ્વારા ચાલે છે - કેન્દ્ર (NICDIT) અને ગુજરાત (DSIRDA)ની SPV. ટાઉન-પ્લાનિંગ સ્કીમો ઇન્ડસ્ટ્રિયલ અને રેસિડેન્શિયલ જમીન નક્કી કરે છે.",
+      id: "authority",
+      title: "કઈ ઑથોરિટી",
+      copy: "વિકાસ DICDL દ્વારા ચાલે છે, કેન્દ્ર (NICDIT) અને ગુજરાત (DSIRDA)ની સંયુક્ત સંસ્થા. ટાઉન-પ્લાનિંગ સ્કીમો ઇન્ડસ્ટ્રિયલ અને રેસિડેન્શિયલ જમીન નક્કી કરે છે.",
     },
     {
       title: "પહેલાં શું એક્ટિવેટ થઈ રહ્યું છે",
@@ -469,8 +731,8 @@ const gu: HomeCopy = {
     "TP-3Cમાં વેરહાઉસ અને લોજિસ્ટિક્સ ક્ષમતા બની રહી છે. આસપાસની હોલ્ડિંગ્સ માટે આ સાઇડ નોંધ નથી, લોકેશન અને ટાઇમિંગનો ભાગ છે.",
   logisticsP2:
     "સાઇટ વિઝિટ પર અમે મેપ કરીએ છીએ શું પહેલેથી એક્ટિવ છે અને શું હજુ પ્લાન પર છે.",
-  ethiqueMark: "Ethique શા માટે",
-  ethiqueTitle: "તમારો નૈતિક ભાગીદાર, બ્રોશર ફેક્ટરી નહીં.",
+  ethiqueMark: "સેવાઓ",
+  ethiqueTitle: "ગાઇડેડ, પહેલા કાગળથી પ્લાન પાસ સુધી.",
   whyEthique: [
     "ટાઇટલ, કાગળો અને રિસ્ક પર સીધી વાત - પાર્સલ શોર્ટલિસ્ટ પહેલાં",
     "ગાઇડેડ સાઇટ વિઝિટ જેથી ઇન્ફ્રા દાવા જમીન સાથે મળે",
@@ -479,24 +741,25 @@ const gu: HomeCopy = {
     "NRI અને લોકલ ખરીદદારો માટે WhatsApp-ફર્સ્ટ સપોર્ટ",
     "ધોલેરામાં લાંબા ગાળાના સંબંધો - એક વખતની બ્રોશર સેલ નહીં",
   ],
-  acquireMark: "હસ્તગત",
-  acquireTitle: "અમે શું સુરક્ષિત કરવામાં મદદ કરીએ છીએ",
+  acquireMark: "પ્રોજેક્ટ",
+  acquireTitle: "જે પ્લોટ અમે સુરક્ષિત કરવામાં મદદ કરીએ છીએ",
   offerings: [
     {
       title: "રેસિડેન્શિયલ પ્લોટ",
-      copy: "ટાઉનશિપ પાસેના પાર્સલ - ઘર બનાવનારા અને ધીરજવાળા હોલ્ડર્સ માટે, ફક્ત મેપ પર પિન નહીં.",
+      copy: "ઘર બનાવવા અને રહેવા માટેના પ્લોટ. કમિટમેન્ટ પહેલાં પ્લાન સાથે મેળવીએ છીએ.",
     },
     {
-      title: "ઇન્વેસ્ટમેન્ટ પાર્સલ",
-      copy: "ગ્રોથ અને લોજિસ્ટિક્સ કોરિડોર પાસે મોટી હોલ્ડિંગ્સ - સ્પષ્ટ કાગળોની ડિસિપ્લિન સાથે.",
+      title: "કમર્શિયલ પ્લોટ",
+      copy: "દુકાન અને બિઝનેસના પ્લોટ, જ્યાં પ્લાન કમર્શિયલ ઉપયોગની છૂટ આપે છે.",
     },
     {
-      title: "ગાઇડેડ એક્વિઝિશન",
-      copy: "પહેલી પૂછપરછથી વેરિફિકેશન અને રજિસ્ટ્રેશન સુધી - એક ટીમ, એક થ્રેડ.",
+      title: "બલ્ક લેન્ડ",
+      copy: "ડેવલપર્સ અને ધીરજવાળા રોકાણકારો માટે મોટી જમીન. સાઇઝ અને ઉપયોગ સર્વે અને પ્લાનથી નક્કી થાય છે.",
     },
   ],
   pathMark: "માર્ગ",
-  pathTitle: "પહેલી નોંધથી રજિસ્ટ્રેશન સુધી",
+  pathTitle: "એન્ડ-ટુ-એન્ડ સોલ્યુશન",
+  pathLead: "પહેલા પગલાથી અંત સુધી, આ એન્ડ-ટુ-એન્ડ સોલ્યુશન છે.",
   steps: [
     {
       title: "પૂછપરછ",
@@ -504,19 +767,31 @@ const gu: HomeCopy = {
     },
     {
       title: "સાઇટ વિઝિટ",
-      copy: "જમીન અને ઇન્ફ્રા કોન્ટેક્સ્ટ ટીમ સાથે ફરો.",
+      copy: "જમીન અને આસપાસનું ઇન્ફ્રા ટીમ સાથે જુઓ.",
     },
     {
-      title: "વેરિફાઇ",
-      copy: "કમિટમેન્ટ પહેલાં ટાઇટલ પેપર અને ડોક્યુમેન્ટ જુઓ.",
+      title: "સર્વે",
+      copy: "પ્લોટનું જમીન પર સર્વે કરો અને કાગળો સાથે મેળવો.",
     },
     {
-      title: "પ્લાન",
-      copy: "કેશ ફ્લો પ્રમાણે પેમેન્ટ સ્ટ્રક્ચર લોક કરો.",
+      title: "ટોકન",
+      copy: "આગળના કાગળ પૂરા થાય ત્યાં સુધી પ્લોટ હોલ્ડ કરવા ટોકન આપો.",
     },
     {
-      title: "રજિસ્ટર",
-      copy: "ગાઇડેડ સપોર્ટ સાથે રજિસ્ટ્રેશન પૂરું કરો.",
+      title: "NA કન્વર્ઝન",
+      copy: "જ્યાં કાયદો માગે, જમીનને બિન-ખેતી ઉપયોગ માટે કન્વર્ટ કરો.",
+    },
+    {
+      title: "રજિસ્ટ્રી",
+      copy: "ગાઇડેડ સપોર્ટ સાથે રજિસ્ટ્રી પૂરી કરો.",
+    },
+    {
+      title: "પ્લાન પાસ",
+      copy: "જે ઉપયોગ તમે ઇચ્છો છો, તેના માટે બિલ્ડિંગ પ્લાન પાસ કરાવો.",
+    },
+    {
+      title: "માર્કેટિંગ સપોર્ટ",
+      copy: "પ્લોટ બજારમાં લાવવો હોય તો પ્રિન્ટ માર્કેટિંગ અને ડિજિટલ માર્કેટિંગ.",
     },
   ],
   faqMark: "પ્રશ્નો",
@@ -528,16 +803,17 @@ const gu: HomeCopy = {
     "કહો તમે શું શોધો છો. અમે WhatsApp પર જવાબ આપીએ છીએ, અને શોર્ટલિસ્ટ પાર્સલ પાસે કયું ઇન્ફ્રા લાઇવ છે તે પણ સ્પષ્ટ કરીએ છીએ.",
   footerTagline: "તમારો નૈતિક ભાગીદાર",
   footerBlurb:
-    "ધોલેરા SIRમાં લેન્ડ એડવાઇઝરી: કાગળો પહેલાં, સાઇટ વિઝિટ, સ્પષ્ટ સલાહ.",
+    "ધોલેરા SIRમાં લેન્ડ એડવાઇઝરી: પહેલાં કાગળો, પછી રોકાણ.",
   footerNavLabel: "ફુટર નેવ",
   footerPagesLabel: "પેજ",
   footerContactLabel: "સંપર્ક",
   footerNav: [
     { href: "#about", label: "પરિચય" },
-    { href: "#corridor", label: "કોરિડોર" },
-    { href: "#places", label: "સ્થાનો" },
+    { href: "#sir", label: "ધોલેરા SIR" },
+    { href: "#projects", label: "પ્રોજેક્ટ" },
+    { href: "#services", label: "સેવાઓ" },
     { href: "#faq", label: "પ્રશ્નો" },
-    { href: "#enquire", label: "પૂછપરછ" },
+    { href: "#enquire", label: "સંપર્ક" },
   ],
   form: {
     name: "પૂરું નામ",
@@ -560,36 +836,97 @@ const mr: HomeCopy = {
   logoAlt: "Ethique Realty - तुमचा नैतिक भागीदार",
   enquire: "आत्ता विचारा",
   whatsapp: "WhatsApp",
-  trustLabel: "आमचे वचन",
+  menu: "मेनू",
+  menuClose: "बंद",
+  trustLabel: "धोलेरा एका नजरेत",
   trust: [
-    { label: "लोकेशन", value: "DSIR, गुजरात" },
-    { label: "साइट व्हिजिट", value: "पर्सनल गाइडेड" },
-    { label: "वचन", value: "व्हेरिफाइड पेपर्स" },
-    { label: "उत्तर", value: "24 तासांत" },
+    { label: "sir", value: "सरकारमान्य SIR" },
+    { label: "rera", value: "RERA मार्गदर्शित सल्ला" },
+    { label: "dmic", value: "DMIC: दिल्ली-मुंबई इंडस्ट्रियल कॉरिडॉर" },
+    { label: "city", value: "920 चौ. किमी स्मार्ट सिटी" },
   ],
   nav: [
     { href: "#about", label: "परिचय" },
-    { href: "#corridor", label: "कॉरिडॉर" },
-    { href: "#places", label: "ठिकाणे" },
+    {
+      href: "#sir",
+      label: "धोलेरा SIR - सामान्य माहिती",
+      children: [
+        {
+          href: "#policies",
+          label: "धोरणे",
+          children: [{ href: "#authority", label: "कोणती अथॉरिटी" }],
+        },
+        { href: "#master-plan", label: "मास्टर प्लॅन" },
+      ],
+    },
+    { href: "#projects", label: "प्रोजेक्ट" },
+    { href: "#services", label: "सेवा" },
     { href: "#faq", label: "प्रश्न" },
-    { href: "#path", label: "मार्ग" },
+    { href: "#enquire", label: "संपर्क" },
   ],
   call: "कॉल",
-  aboutMark: "आम्ही कसे काम करतो",
-  aboutTitle: "खरेदीपूर्वी धोलेरा समजून घ्या. आधी कागदपत्रे, नंतर जमीन.",
+  pause: "थांबवा",
+  play: "चालू",
+  pauseFilm: "फिल्म थांबवा",
+  playFilm: "फिल्म चालू",
+  aboutMark: "आम्ही काय करतो",
+  workTitle: "आम्ही काय करतो",
+  aboutTitle: "खरेदीपूर्वी धोलेरा समजून घ्या. आधी कागदपत्रे, नंतर गुंतवणूक.",
   aboutP1:
     "Ethique Realty धोलेरा SIR भोवती खरेदीदार आणि इन्व्हेस्टर्सना सल्ला देते. नियम सोपा आहे: व्हेरिफाइड कागदपत्रे, कमिटमेंटपूर्वी साइट व्हिजिट, आणि दबाव असलेली सेलिंग नाही.",
   aboutP2:
     "कॉरिडॉर जसा आहे तसा समजावतो: काय लाइव्ह आहे, काय प्लॅनवर आहे, आणि काय अजून जमिनीवर तपासायचे आहे.",
-  aboutAside: "स्पष्ट सल्ला. कुठलाही ब्रॉशर दबाव नाही.",
+  aboutAside: "आधी कागद, नंतर गुंतवणूक.",
   aboutAsideSub: "धोलेरा स्मार्ट सिटी, गुजरात",
+  policiesLabel: "धोरणे",
+  policiesBody:
+    "पैशाची गोष्ट करण्यापूर्वी कागदपत्रे वाचतो. परताव्याचे वचन देत नाही. आकडा तेव्हाच सांगतो जेव्हा तुम्ही स्रोत वाचू शकता.",
+  works: [
+    { title: "Consulting", copy: "निर्णयापूर्वी कागदपत्रे आणि जमीन दोन्ही पाहतो." },
+    {
+      title: "Development",
+      copy: "सर्व्हे, टोकन, NA कन्व्हर्जन, रजिस्ट्री आणि प्लॅन पास एका टीमसोबत.",
+    },
+    {
+      title: "Marketing",
+      copy: "प्लॉट बाहेर आणायचा असेल तर प्रिंट आणि डिजिटल मार्केटिंग.",
+    },
+  ],
+  industriesMark: "इंडस्ट्री",
+  industriesTitle: "धोलेराभोवती काय येत आहे.",
+  industriesLead:
+    "व्हिजिटवर खरेदीदार याच इंडस्ट्रींबद्दल विचारतात.",
+  industries: [
+    { title: "सेमिकंडक्टर", copy: "लोक सगळ्यात आधी Tata सेमिकंडक्टर प्लांटचे नाव घेतात." },
+    { title: "विंडमिल", copy: "वारा वीज या बेल्टच्या गुजरात कोस्ट कथेचा भाग आहे." },
+    { title: "सोलर एनर्जी", copy: "सोलर ग्रीन-सिटी प्लॅनचा भाग आहे, वेगळे पोस्टर नाही." },
+    { title: "ग्रीन एनर्जी", copy: "स्वच्छ वीज आणि मॅन्युफॅक्चरिंग एकाच प्लॅनमध्ये सोबत आहेत." },
+    { title: "हायड्रोमोबाइल", copy: "पाण्यापासून वीज, ज्याबद्दल लोक गुजरात ग्रिडवर विचारतात." },
+    { title: "डेटा सेंटर", copy: "डेटा सेंटर या भागातील येणाऱ्या वापराबद्दल बोलले जात आहे." },
+  ],
+  industryHighlights: [
+    {
+      value: "₹20 लाख कोटी",
+      label:
+        "धोलेरा कॉरिडॉरसाठी सांगितलेली अंदाजित गुंतवणूक. हे परताव्याचे वचन नाही.",
+    },
+    {
+      value: "₹1 लाख कोटी",
+      label:
+        "Tata सेमिकंडक्टर प्लांटसाठी सांगितलेला आकडा. व्हिजिटवर जे लाइव्ह आहे तेच दाखवतो.",
+    },
+  ],
   placesMark: "महत्त्वाच्या जागा",
   placesTitle: "धोलेराभोवती या जागा महत्त्वाच्या आहेत.",
   placesLead:
-    "एक्सप्रेसवे, एअरपोर्ट, सिविक वर्क्स, इंडस्ट्री, हेरिटेज आणि पोर्ट. कुठल्याही जागेवर टॅप करा - छोटी नोंद उघडेल की काय आधीच लाइव्ह आहे आणि काय अजून प्लॅनवर आहे.",
+    "प्लॅनचा हेतू धोलेराला मॅन्युफॅक्चरिंग हब बनवणे आहे, जे शांघाय आणि दुबईसारख्या शहरांसोबत उभे राहू शकेल. डायमंड सर्कल मोठे जंक्शन जोडतो.",
+  placeLive: "लाइव्ह",
+  placePlan: "प्लॅनवर",
   readNote: "नोंद वाचा",
+  placeNext: "पुढे",
+  placePrev: "मागे",
   groundMark: "जमीन",
-  groundTitle: "ग्रीनफिल्ड शहर. स्पाइन अजून तयार होत आहे.",
+  groundTitle: "ग्रीनफिल्ड शहर. अजून बांधले जात आहे.",
   groundLead:
     "धोलेरा SIR इंडस्ट्री आणि राहण्यासाठी मोठ्या स्केलवर प्लॅन झाले आहे. अॅक्टिव्हेशन सुरू आहे, हे पूर्ण मेट्रो सबर्ब नाही.",
   whyDholera: [
@@ -606,8 +943,9 @@ const mr: HomeCopy = {
       copy: "धोलेरा SIR गुजरातमध्ये आहे - अहमदाबाद, भावनगर, वडोदरा आणि राजकोट कडे रोड लिंकसह. हे लॉजिस्टिक्स-फ्रेंडली बेल्ट आहे, दूरच्या प्लॉटची कहाणी नाही.",
     },
     {
-      title: "शहर कसे चालते",
-      copy: "विकास DICDL मार्फत चालतो - केंद्र (NICDIT) आणि गुजरात (DSIRDA) ची SPV. टाउन-प्लॅनिंग स्कीम्स इंडस्ट्रियल आणि रेसिडेन्शियल जमीन ठरवतात.",
+      id: "authority",
+      title: "कोणती अथॉरिटी",
+      copy: "विकास DICDL मार्फत चालतो, केंद्र (NICDIT) आणि गुजरात (DSIRDA) ची संयुक्त संस्था. टाउन-प्लॅनिंग स्कीम्स इंडस्ट्रियल आणि रेसिडेन्शियल जमीन ठरवतात.",
     },
     {
       title: "आधी काय अॅक्टिव्हेट होत आहे",
@@ -635,8 +973,8 @@ const mr: HomeCopy = {
     "TP-3C मध्ये वेअरहाऊस आणि लॉजिस्टिक्स क्षमता तयार होत आहे. जवळच्या होल्डिंग्ससाठी ही साइड नोट नाही, लोकेशन आणि टायमिंगचा भाग आहे.",
   logisticsP2:
     "साइट व्हिजिटवर आम्ही मॅप करतो काय आधीच अॅक्टिव्ह आहे आणि काय अजून प्लॅनवर आहे.",
-  ethiqueMark: "Ethique का",
-  ethiqueTitle: "तुमचा नैतिक भागीदार, ब्रॉशर फॅक्टरी नाही.",
+  ethiqueMark: "सेवा",
+  ethiqueTitle: "गाइडेड, पहिल्या कागदापासून प्लॅन पासपर्यंत.",
   whyEthique: [
     "टायटल, कागदपत्रे आणि रिस्कवर सरळ बोलणे - पार्सल शॉर्टलिस्टपूर्वी",
     "गाइडेड साइट व्हिजिट जेणेकरून इन्फ्रा दावे जमिनीशी जुळतील",
@@ -645,24 +983,25 @@ const mr: HomeCopy = {
     "NRI आणि लोकल खरेदीदारांसाठी WhatsApp-फर्स्ट सपोर्ट",
     "धोलेरामध्ये दीर्घकालीन नाते - एकदाची ब्रॉशर सेल नाही",
   ],
-  acquireMark: "संपादन",
-  acquireTitle: "आम्ही काय सुरक्षित करायला मदत करतो",
+  acquireMark: "प्रोजेक्ट",
+  acquireTitle: "जे प्लॉट आम्ही सुरक्षित करायला मदत करतो",
   offerings: [
     {
       title: "रेसिडेन्शियल प्लॉट",
-      copy: "टाउनशिपजवळचे पार्सल - घर बांधणाऱ्या आणि धीर असलेल्या होल्डर्ससाठी, फक्त मॅपवरील पिन नाही.",
+      copy: "घर बांधण्यासाठी आणि राहण्यासाठी प्लॉट. कमिटमेंटपूर्वी प्लॅनशी जुळवतो.",
     },
     {
-      title: "इन्व्हेस्टमेंट पार्सल",
-      copy: "ग्रोथ आणि लॉजिस्टिक्स कॉरिडॉरजवळ मोठ्या होल्डिंग्स - स्पष्ट कागदपत्रांच्या शिस्तीसह.",
+      title: "कमर्शियल प्लॉट",
+      copy: "दुकान आणि बिझनेसचे प्लॉट, जिथे प्लॅन कमर्शियल वापराला परवानगी देतो.",
     },
     {
-      title: "गाइडेड अॅक्विझिशन",
-      copy: "पहिल्या चौकशीपासून व्हेरिफिकेशन आणि रजिस्ट्रेशनपर्यंत - एक टीम, एक थ्रेड.",
+      title: "बल्क लँड",
+      copy: "डेव्हलपर्स आणि धीर असलेल्या गुंतवणूकदारांसाठी मोठी जमीन. आकार आणि वापर सर्व्हे आणि प्लॅनवरून ठरतो.",
     },
   ],
   pathMark: "मार्ग",
-  pathTitle: "पहिल्या नोटपासून रजिस्ट्रेशनपर्यंत",
+  pathTitle: "एंड-टू-एंड सोल्यूशन",
+  pathLead: "पहिल्या पावलापासून शेवटपर्यंत, हे एंड-टू-एंड सोल्यूशन आहे.",
   steps: [
     {
       title: "चौकशी",
@@ -670,19 +1009,31 @@ const mr: HomeCopy = {
     },
     {
       title: "साइट व्हिजिट",
-      copy: "जमीन आणि इन्फ्रा कॉन्टेक्स्ट टीमसोबत फिरून पहा.",
+      copy: "जमीन आणि आजूबाजूचे इन्फ्रा टीमसोबत पहा.",
     },
     {
-      title: "व्हेरिफाय",
-      copy: "कमिटमेंटपूर्वी टायटल पेपर आणि डॉक्युमेंट्स पहा.",
+      title: "सर्व्हे",
+      copy: "प्लॉटचा जमिनीवर सर्व्हे करा आणि कागदपत्रांशी जुळवा.",
     },
     {
-      title: "प्लॅन",
-      copy: "कॅश फ्लोनुसार पेमेंट स्ट्रक्चर लॉक करा.",
+      title: "टोकन",
+      copy: "पुढची कागदपत्रे पूर्ण होईपर्यंत प्लॉट होल्ड करण्यासाठी टोकन द्या.",
     },
     {
-      title: "रजिस्टर",
-      copy: "गाइडेड सपोर्टसह रजिस्ट्रेशन पूर्ण करा.",
+      title: "NA कन्व्हर्जन",
+      copy: "जिथे कायदा मागतो, जमीन बिगरशेती वापरासाठी कन्व्हर्ट करा.",
+    },
+    {
+      title: "रजिस्ट्री",
+      copy: "गाइडेड सपोर्टसह रजिस्ट्री पूर्ण करा.",
+    },
+    {
+      title: "प्लॅन पास",
+      copy: "तुम्हाला हवा असलेला वापर त्यासाठी बिल्डिंग प्लॅन पास करून घ्या.",
+    },
+    {
+      title: "मार्केटिंग सपोर्ट",
+      copy: "प्लॉट बाजारात आणायचा असेल तर प्रिंट मार्केटिंग आणि डिजिटल मार्केटिंग.",
     },
   ],
   faqMark: "प्रश्न",
@@ -694,16 +1045,17 @@ const mr: HomeCopy = {
     "सांगा तुम्ही काय शोधत आहात. आम्ही WhatsApp वर उत्तर देतो, आणि शॉर्टलिस्ट पार्सलजवळ कोणते इन्फ्रा लाइव्ह आहे तेही स्पष्ट करतो.",
   footerTagline: "तुमचा नैतिक भागीदार",
   footerBlurb:
-    "धोलेरा SIR मध्ये लँड अॅडव्हायझरी: कागदपत्रे आधी, साइट व्हिजिट, स्पष्ट सल्ला.",
+    "धोलेरा SIR मध्ये लँड अॅडव्हायझरी: आधी कागदपत्रे, नंतर गुंतवणूक.",
   footerNavLabel: "फुटर नेव्ह",
   footerPagesLabel: "पेज",
   footerContactLabel: "संपर्क",
   footerNav: [
     { href: "#about", label: "परिचय" },
-    { href: "#corridor", label: "कॉरिडॉर" },
-    { href: "#places", label: "ठिकाणे" },
+    { href: "#sir", label: "धोलेरा SIR" },
+    { href: "#projects", label: "प्रोजेक्ट" },
+    { href: "#services", label: "सेवा" },
     { href: "#faq", label: "प्रश्न" },
-    { href: "#enquire", label: "चौकशी" },
+    { href: "#enquire", label: "संपर्क" },
   ],
   form: {
     name: "पूर्ण नाव",
