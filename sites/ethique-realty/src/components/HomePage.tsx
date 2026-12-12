@@ -17,11 +17,13 @@ import { MasterPlan } from "@/components/MasterPlan";
 import { CivicFilm } from "@/components/CivicFilm";
 import { VisionBanner } from "@/components/VisionBanner";
 import { HandBullet } from "@/components/HandBullet";
+import { WebinarRegisterForm } from "@/components/WebinarRegisterForm";
 import { getHomeCopy } from "@/data/homeCopy";
 import { getV2Copy } from "@/data/v2Copy";
 import { placeCopy, placeSlides } from "@/data/places";
 import type { Locale } from "@/lib/locale";
 import { getLocaleMeta } from "@/lib/locale";
+import { SESSION } from "@/lib/session";
 import { buildHomeJsonLd } from "@/lib/structuredData";
 
 type Props = {
@@ -373,6 +375,26 @@ export function HomePage({ locale }: Props) {
         <FaqSection locale={locale} />
 
         <VisionBanner copy={v2} enquire={t.enquire} />
+
+        <section id="webinar" className="section bg-beige text-forest">
+          <div className="section-wrap grid gap-12 md:grid-cols-2 md:items-start md:gap-16">
+            <Reveal variant="rise">
+              <p className="chapter-mark">Live session</p>
+              <h2 className="mt-5 font-display text-4xl leading-tight md:text-5xl">
+                Join the {SESSION.title}
+              </h2>
+              <p className="mt-5 max-w-md text-base leading-relaxed text-forest/75">
+                Register with your WhatsApp number. We will send the Zoom link
+                and a reminder 12 hours before {SESSION.displayDateTime}.
+              </p>
+            </Reveal>
+            <Reveal delayMs={120} variant="soft-scale">
+              <div className="border border-cognac/35 bg-forest p-6 text-cream md:p-8">
+                <WebinarRegisterForm />
+              </div>
+            </Reveal>
+          </div>
+        </section>
 
         <section
           id="enquire"

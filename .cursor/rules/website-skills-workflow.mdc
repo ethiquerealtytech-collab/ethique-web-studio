@@ -1,0 +1,48 @@
+---
+description: Skills-first website workflow for all Dholera / Ethique repos
+alwaysApply: true
+---
+
+# Website skills workflow (required)
+
+When building or redesigning visitor-facing pages, landings, funnels, or motion-heavy UI in any repo under `~/Desktop/dholera`, follow this order. Do not skip to code.
+
+## 1. Skills before code
+
+Load and follow installed project skills under `.agents/skills/` (and app-local copies). Minimum set for UI work:
+
+- **Designer:** `frontend-design`, `design-taste-frontend`, `ui-ux-pro-max` (direction), `impeccable` / anti-slop review when available
+- **Copy:** load `antislop` (core) + `antislop-copywriting` + `antislop-copywriting-dxiiren` for headlines, body, CTAs, emails, WhatsApp, ads (kill generic AI marketing speak)
+- **Animator:** GSAP skills (`gsap-*`), Emil Kowalski motion skills when touching micro-interactions
+- **Optional 3D:** Three.js skills / ThreeUI only when the brief truly needs 3D
+
+Also keep Ethique / Dholera hard rules: simple Indian English, no em dashes, conversion job first (`CONVERSION.md`), relevant imagery only, Gaia commit identity.
+
+## 2. Design plan gate (before any UI code)
+
+Show a short design plan and wait for human OK unless the user already approved one in this session:
+
+- One display font + one body font
+- 4 to 6 brand-fit colours (no purple-gradient AI default)
+- Section layout outline
+- The ONE special moment on the page (motion or visual)
+
+If a reference site is given, study feel (type, colour, spacing, motion). Do not copy its content or brand.
+
+## 3. Build rules
+
+- Real images or clear placeholders; no fake logos, numbers, or reviews
+- Animation only where it adds value; respect `prefers-reduced-motion`
+- Must work on phone
+- Conversion / ethics beat decoration when they conflict
+- Visitor-facing copy must pass `antislop` + `antislop-copywriting` + `antislop-copywriting-dxiiren` (concrete, human, no AI marketing mush; never invent facts or fake social proof)
+
+## 4. Before calling UI work done
+
+1. Check desktop and phone
+2. Check with reduced motion on
+3. Run Impeccable / visual anti-slop when that skill is installed
+4. Run `antislop` + `antislop-copywriting` + `antislop-copywriting-dxiiren` on new or rewritten marketing copy
+5. Leave `AGENTS.md` / `WEBSITE-WORKFLOW.md` / skills notes better if you learned something
+
+Install skills **per git repo** (and per app directory opened as a project). See each repo’s `WEBSITE-WORKFLOW.md`.

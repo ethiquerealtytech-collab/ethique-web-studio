@@ -108,19 +108,30 @@ When rewriting a weak page, run the critique checklist in `CONVERSION.md` and fi
 
 Project skills live under `.agents/skills/` (and agent copies). They exist to raise the bar. Use them.
 
-- **Before UI / motion / landing work:** load and follow relevant skills (`design-taste-frontend`, `web-design-guidelines`, GSAP skills as applicable).
+**Full website workflow (install order, design-plan gate, starter prompt shape, pre-share checks) lives in `WEBSITE-WORKFLOW.md`. Follow it for any new page or major redesign.**
+
+- **Before UI / motion / landing / copy work:** load and follow relevant skills (`frontend-design`, `design-taste-frontend`, `web-design-guidelines`, `antislop-copywriting` + `antislop-copywriting-dxiiren` for visitor-facing text, GSAP / Emil / Three.js as applicable; Impeccable for visual review).
+- **Design plan gate:** for new pages or major redesigns, show fonts, colours, section layout, and the one special moment, then wait for human OK before coding (unless already approved this session).
 - **Suggest skill usage** when a request would benefit from a skill that is installed but unused. Do not silently ignore them.
-- **Propose skill / prompt improvements** when you hit a gap, ambiguity, or repeated failure mode. Prefer updating skill docs or this AGENTS.md over tribal knowledge in chat.
+- **Propose skill / prompt improvements** when you hit a gap, ambiguity, or repeated failure mode. Prefer updating skill docs, `WEBSITE-WORKFLOW.md`, or this AGENTS.md over tribal knowledge in chat.
 - **Never treat skills as optional decoration.** If a skill conflicts with a hard product constraint, call out the conflict explicitly and resolve it deliberately.
 
 ### Install skills per repo (not shared)
 
-Skills are **not** shared across repos. Install them separately inside each git repo (and each site app directory you open as a project):
+Skills are **not** shared across repos. Install them separately inside each git repo (and each site app directory you open as a project). Canonical command list: `WEBSITE-WORKFLOW.md`.
 
 ```bash
-npx skills add https://github.com/greensock/gsap-skills --all
-npx skills add vercel-labs/agent-skills@web-design-guidelines --all
+npx skills add anthropics/skills --skill frontend-design --all
 npx skills add Leonxlnx/taste-skill@design-taste-frontend --all
+npx impeccable install
+npx skills add miqdadbadjuber/anti-slop --skill antislop-copywriting --all
+# antislop-copywriting-dxiiren: already installed under .agents/skills/ (from dxiiren optional pack; do not bare-add project-skeleton --all)
+npx skills add nextlevelbuilder/ui-ux-pro-max-skill --all
+npx skills add https://github.com/greensock/gsap-skills --all
+npx skills@latest add emilkowalski/skills --all
+npx skills add cloudai-x/threejs-skills --all
+npx skills add vercel-labs/agent-skills@web-design-guidelines --all
+npx skills add MengTo/Skills --all
 ```
 
 Do not copy `.agents/` between repos as a substitute for `npx skills add` in that repo.
