@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const viewport: Viewport = {
-  themeColor: "#0f3326",
+  themeColor: "#0f1216",
   width: "device-width",
   initialScale: 1,
 };
@@ -10,7 +10,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "Work Board | Domains & status",
   description:
-    "Internal living board of GoDaddy domains and site status. Not a public marketing site.",
+    "Internal board of Vercel projects, domains, and drift. Not a public marketing site.",
   applicationName: "Ethique Work Board",
   robots: {
     index: false,
@@ -30,7 +30,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full">
-      <body className="min-h-full">{children}</body>
+      <body className="min-h-full">
+        <a className="skip" href="#projects">
+          Skip to projects
+        </a>
+        {children}
+      </body>
     </html>
   );
 }
