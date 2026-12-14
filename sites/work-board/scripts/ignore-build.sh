@@ -4,6 +4,11 @@
 set -u
 cd "$(dirname "$0")/.."
 
+# Set WORK_BOARD_FORCE_BUILD=1 on Vercel to rebuild after an env var change.
+if [ "${WORK_BOARD_FORCE_BUILD:-}" = "1" ]; then
+  exit 1
+fi
+
 if [ -z "${VERCEL_GIT_PREVIOUS_SHA:-}" ]; then
   exit 1
 fi

@@ -129,3 +129,7 @@ npm run build
 ## Skills
 
 This is an internal table, not a marketing page. Use the web interface guidelines for links, focus, the skip link, labels, and the password form. Do not restyle it with the landing-page taste skill.
+
+## Rebuild after an env var change
+
+The build is skipped when nothing in `sites/work-board` changed (`scripts/ignore-build.sh`). A redeploy after adding a token is skipped too. To force one, set `WORK_BOARD_FORCE_BUILD=1` on the Vercel project, redeploy, then remove it. The Vercel project Root Directory must be `sites/work-board` (set on 2026-12-14).
