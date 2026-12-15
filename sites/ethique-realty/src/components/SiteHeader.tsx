@@ -236,6 +236,9 @@ export function SiteHeader({ locale = "en" }: Props) {
             <a href={`tel:${siteConfig.phoneE164}`} className={actionClass}>
               {t.call}
             </a>
+            <a href="#enquire" onClick={closeMenuAndGo} className={actionClass}>
+              {t.enquire}
+            </a>
             <button
               type="button"
               aria-expanded={open}

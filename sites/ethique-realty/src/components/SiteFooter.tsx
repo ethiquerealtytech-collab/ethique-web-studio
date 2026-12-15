@@ -110,9 +110,6 @@ export function SiteFooter({ locale = "en" }: Props) {
           CC BY-SA 4.0
         </a>
       </p>
-      <p className="section-wrap mt-4 max-w-4xl text-[11px] leading-relaxed text-cream/40">
-        {v2.disclaimer}
-      </p>
     </footer>
   );
 }
