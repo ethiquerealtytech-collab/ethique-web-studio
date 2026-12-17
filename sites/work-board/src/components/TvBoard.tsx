@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { TvCard, TvSummary } from "@/lib/tv";
 
 const ROTATE_MS = 10_000;
 const REFRESH_MS = 120_000;
+const TAU = Math.PI * 2;
 
 const uptimeText: Record<TvCard["uptime"]["state"], string> = {
   up: "Up",
@@ -39,15 +40,61 @@ function domainText(card: TvCard) {
   return `${card.domain}, expires in ${card.domainDaysLeft} days`;
 }
 
+const isAlarm = (c: TvCard) => c.uptime.state === "down" || c.lastDeploy?.state === "ERROR";
+
+/**
+ * The orbit angle eases toward the selected site, always the short way round.
+ * The globe keeps a slow spin of its own. Both stop when motion is off.
+ */
+function useOrbit(index: number, count: number, still: boolean) {
+  const [turn, setTurn] = useState(0); // orbit position, in sites
+  const [spin, setSpin] = useState(0); // globe spin, in radians
+  const target = useRef(0);
+  const current = useRef(0);
+
+  useEffect(() => {
+    if (!count) return;
+    // Pick the target closest to where the orbit is now, so it never spins the long way.
+    const base = Math.round((current.current - index) / count) * count + index;
+    target.current = base;
+    if (still) {
+      current.current = base;
+      setTurn(base);
+    }
+  }, [index, count, still]);
+
+  useEffect(() => {
+    if (still) return;
+    let raf = 0;
+    let last = performance.now();
+    const tick = (t: number) => {
+      const dt = Math.min(64, t - last);
+      last = t;
+      const diff = target.current - current.current;
+      current.current += Math.abs(diff) < 0.001 ? diff : diff * Math.min(1, dt / 260);
+      setTurn(current.current);
+      setSpin((s) => (s + dt * 0.00012) % TAU);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [still]);
+
+  return { turn, spin };
+}
+
 export function TvBoard({ cards, summary, checkedAtIst }: { cards: TvCard[]; summary: TvSummary; checkedAtIst: string }) {
   const router = useRouter();
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [reduced, setReduced] = useState(false);
   const count = cards.length;
 
-  // People who ask for less motion start paused. They can still press Play.
+  // People who ask for less motion get a still globe and start paused. Play still works.
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPaused(true);
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReduced(mq.matches);
+    if (mq.matches) setPaused(true);
   }, []);
 
   const step = useCallback((by: number) => setIndex((i) => (count ? (i + by + count) % count : 0)), [count]);
@@ -58,7 +105,6 @@ export function TvBoard({ cards, summary, checkedAtIst }: { cards: TvCard[]; sum
     return () => clearInterval(t);
   }, [paused, count, step]);
 
-  // Fresh data every 2 minutes, without a full page reload.
   useEffect(() => {
     const t = setInterval(() => router.refresh(), REFRESH_MS);
     return () => clearInterval(t);
@@ -78,92 +124,149 @@ export function TvBoard({ cards, summary, checkedAtIst }: { cards: TvCard[]; sum
     return () => window.removeEventListener("keydown", onKey);
   }, [step]);
 
+  const { turn, spin } = useOrbit(index, count, reduced || paused);
   const card = cards.at(index % Math.max(count, 1));
-  const alarm = card ? card.uptime.state === "down" || card.lastDeploy?.state === "ERROR" : false;
+  const alarm = card ? isAlarm(card) : false;
+
+  // Globe drawing: a sphere with meridians and parallels in a 400 x 400 box.
+  const R = 150;
+  const meridians = [0, 1, 2, 3, 4, 5].map((k) => Math.abs(Math.cos(spin + (k * Math.PI) / 6)) * R);
+  const parallels = [-0.66, -0.33, 0, 0.33, 0.66].map((f) => ({ y: 200 + f * R, rx: Math.sqrt(1 - f * f) * R }));
 
   return (
     <main id="content" className="tv">
+      <div className="tv-sky" aria-hidden="true" />
+
       <header className="tv-top">
         <div className="tv-title">
           <h1>Company websites</h1>
-          <p className="muted">
+          <p>
             Checked {checkedAtIst}. {summary.mode === "live" ? "Live data from Vercel and GitHub." : "Snapshot data. Add the API tokens for live data."}
           </p>
         </div>
         <dl className="tv-totals">
-          <div><dt>Sites</dt><dd>{summary.total}</dd></div>
-          <div><dt>Live</dt><dd>{summary.live}</dd></div>
-          <div><dt>Preview</dt><dd>{summary.preview}</dd></div>
-          <div className={summary.down ? "tv-bad" : undefined}><dt>Down</dt><dd>{summary.down}</dd></div>
-          <div className="tv-off"><dt>Visitors today</dt><dd>Not set up</dd></div>
-          <div className="tv-off"><dt>Leads today</dt><dd>Not connected</dd></div>
+          <div className="tv-glass"><dt>Sites</dt><dd>{summary.total}</dd></div>
+          <div className="tv-glass"><dt>Live</dt><dd className="tv-ok">{summary.live}</dd></div>
+          <div className="tv-glass"><dt>Preview</dt><dd>{summary.preview}</dd></div>
+          <div className={`tv-glass${summary.down ? " tv-glass-bad" : ""}`}><dt>Down</dt><dd className={summary.down ? "tv-bad" : undefined}>{summary.down}</dd></div>
+          <div className="tv-glass tv-off"><dt>Visitors today</dt><dd>Not set up</dd></div>
+          <div className="tv-glass tv-off"><dt>Leads today</dt><dd>Not connected</dd></div>
         </dl>
       </header>
 
-      {card ? (
-        <section className={`tv-card${alarm ? " tv-card-alarm" : ""}`} aria-labelledby="tv-card-name">
-          <p className="tv-pos">
-            {index + 1} of {count}
-            {alarm ? <span className="tv-flag">Needs action now</span> : null}
-          </p>
-          <h2 id="tv-card-name">{card.name}</h2>
-          <p className="tv-host">
-            {card.url ? (
-              <a href={card.url} target="_blank" rel="noreferrer noopener">
-                {host(card.url)}
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            ) : (
-              host(card.url)
-            )}
-          </p>
-          <dl className="tv-facts">
-            <div>
-              <dt>Status</dt>
-              <dd className={`tv-up tv-up-${card.uptime.state}`}>
-                {uptimeText[card.uptime.state]}
-                {card.uptime.ms !== null ? <span className="muted"> ({card.uptime.ms} ms)</span> : null}
-              </dd>
+      <div className="tv-body">
+        <div className="tv-stage">
+          <svg className="tv-globe" viewBox="0 0 400 400" aria-hidden="true">
+            <defs>
+              <radialGradient id="tv-globe-fill" cx="38%" cy="32%" r="75%">
+                <stop offset="0" stopColor="#bfe3ff" stopOpacity="0.28" />
+                <stop offset="0.55" stopColor="#5b8cff" stopOpacity="0.10" />
+                <stop offset="1" stopColor="#0b1020" stopOpacity="0.05" />
+              </radialGradient>
+              <radialGradient id="tv-globe-glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0.6" stopColor={alarm ? "#ff5d63" : "#6fa8ff"} stopOpacity="0" />
+                <stop offset="1" stopColor={alarm ? "#ff5d63" : "#6fa8ff"} stopOpacity="0.22" />
+              </radialGradient>
+            </defs>
+            <circle cx="200" cy="200" r={R + 26} fill="url(#tv-globe-glow)" />
+            <circle cx="200" cy="200" r={R} fill="url(#tv-globe-fill)" stroke="rgba(190,220,255,0.35)" strokeWidth="1.2" />
+            <g fill="none" stroke="rgba(190,220,255,0.22)" strokeWidth="1">
+              {meridians.map((rx, k) => (
+                <ellipse key={`m${k}`} cx="200" cy="200" rx={Math.max(rx, 0.5)} ry={R} />
+              ))}
+              {parallels.map((p, k) => (
+                <ellipse key={`p${k}`} cx="200" cy={p.y} rx={p.rx} ry={p.rx * 0.18} />
+              ))}
+            </g>
+            <ellipse cx="160" cy="140" rx="46" ry="26" fill="rgba(255,255,255,0.10)" transform="rotate(-28 160 140)" />
+            <text x="200" y="196" textAnchor="middle" className="tv-globe-num">{summary.total}</text>
+            <text x="200" y="226" textAnchor="middle" className="tv-globe-cap">websites</text>
+          </svg>
+
+          <svg className="tv-ring" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">
+            <ellipse cx="500" cy="200" rx="498" ry="198" fill="none" stroke="rgba(190,220,255,0.25)" strokeWidth="1.2" strokeDasharray="2 7" />
+          </svg>
+
+          <ol className="tv-orbit" aria-label="All websites">
+            {cards.map((c, i) => {
+              const a = (TAU * (i - turn)) / Math.max(count, 1);
+              const depth = (Math.cos(a) + 1) / 2; // 1 at the front, 0 at the back
+              const style = {
+                left: `${50 + Math.sin(a) * 40}%`,
+                top: `${50 + Math.cos(a) * 30}%`,
+                transform: `translate(-50%, -50%) scale(${0.62 + depth * 0.48})`,
+                opacity: 0.28 + depth * 0.72,
+                zIndex: Math.round(depth * 100) + (depth > 0.5 ? 200 : 0),
+              };
+              return (
+                <li key={c.id} style={style} className="tv-node-wrap">
+                  <button
+                    type="button"
+                    className={`tv-node tv-node-${c.uptime.state}${isAlarm(c) ? " tv-node-alarm" : ""}${i === index ? " tv-node-on" : ""}`}
+                    aria-current={i === index ? "true" : undefined}
+                    onClick={() => setIndex(i)}
+                  >
+                    <span className="tv-dot" aria-hidden="true" />
+                    <span className="tv-node-label">{c.name}</span>
+                    <span className="sr-only">, {uptimeText[c.uptime.state]}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+
+        {card ? (
+          <section className={`tv-card tv-glass${alarm ? " tv-card-alarm" : ""}`} aria-labelledby="tv-card-name" key={card.id}>
+            <p className="tv-pos">
+              {index + 1} of {count}
+              {alarm ? <span className="tv-flag">Needs action now</span> : null}
+            </p>
+            <h2 id="tv-card-name">{card.name}</h2>
+            <p className="tv-host">
+              {card.url ? (
+                <a href={card.url} target="_blank" rel="noreferrer noopener">
+                  {host(card.url)}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              ) : (
+                host(card.url)
+              )}
+            </p>
+            <dl className="tv-facts">
+              <div>
+                <dt>Status</dt>
+                <dd className={`tv-up tv-up-${card.uptime.state}`}>
+                  {uptimeText[card.uptime.state]}
+                  {card.uptime.ms !== null ? <span className="tv-ms"> {card.uptime.ms} ms</span> : null}
+                </dd>
+              </div>
+              <div><dt>Stage</dt><dd>{stageText[card.stage]}{card.phase !== null ? `, phase ${card.phase}` : ""}</dd></div>
+              <div className="tv-wide"><dt>Last deploy</dt><dd className={card.lastDeploy?.state === "ERROR" ? "tv-bad" : undefined}>{deployText(card)}</dd></div>
+              <div className="tv-wide">
+                <dt>Domain</dt>
+                <dd className={card.domainDaysLeft !== null && card.domainDaysLeft < 30 ? "tv-bad" : undefined}>{domainText(card)}</dd>
+              </div>
+              <div><dt>Open pull requests</dt><dd>{card.openPulls}</dd></div>
+              <div><dt>Visitors and leads</dt><dd className="tv-dim">Not set up yet</dd></div>
+            </dl>
+            <div className="tv-progress" aria-hidden="true">
+              <span key={`${index}-${paused}`} className={paused ? "tv-progress-paused" : undefined} />
             </div>
-            <div><dt>Stage</dt><dd>{stageText[card.stage]}{card.phase !== null ? `, phase ${card.phase}` : ""}</dd></div>
-            <div><dt>Last deploy</dt><dd className={card.lastDeploy?.state === "ERROR" ? "tv-bad" : undefined}>{deployText(card)}</dd></div>
-            <div>
-              <dt>Domain</dt>
-              <dd className={card.domainDaysLeft !== null && card.domainDaysLeft < 30 ? "tv-bad" : undefined}>{domainText(card)}</dd>
-            </div>
-            <div><dt>Open pull requests</dt><dd>{card.openPulls}</dd></div>
-            <div><dt>Visitors and leads</dt><dd className="muted">Not set up yet</dd></div>
-          </dl>
-        </section>
-      ) : (
-        <p className="muted">No company websites found in the feed.</p>
-      )}
+          </section>
+        ) : (
+          <p className="tv-card tv-glass">No company websites found in the feed.</p>
+        )}
+      </div>
 
       <nav className="tv-controls" aria-label="Wall screen controls">
-        <button type="button" onClick={() => step(-1)}>Previous</button>
-        <button type="button" onClick={() => setPaused((p) => !p)} aria-pressed={paused}>
+        <button type="button" className="tv-glass" onClick={() => step(-1)}>Previous</button>
+        <button type="button" className="tv-glass" onClick={() => setPaused((p) => !p)} aria-pressed={paused}>
           {paused ? "Play" : "Pause"}
         </button>
-        <button type="button" onClick={() => step(1)}>Next</button>
-        <Link href="/">Back to the board</Link>
+        <button type="button" className="tv-glass" onClick={() => step(1)}>Next</button>
+        <Link className="tv-glass" href="/">Back to the board</Link>
       </nav>
-
-      <ol className="tv-rail" aria-label="All websites">
-        {cards.map((c, i) => (
-          <li key={c.id}>
-            <button
-              type="button"
-              className={`tv-chip tv-chip-${c.uptime.state}${i === index ? " tv-chip-on" : ""}`}
-              aria-current={i === index ? "true" : undefined}
-              onClick={() => setIndex(i)}
-            >
-              <span className="tv-dot" aria-hidden="true" />
-              {c.name}
-              <span className="sr-only">, {uptimeText[c.uptime.state]}</span>
-            </button>
-          </li>
-        ))}
-      </ol>
     </main>
   );
 }

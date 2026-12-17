@@ -174,40 +174,81 @@ h3 { font-size: 16px; margin: 0 0 8px; font-weight: 600; }
   .attention-list li { grid-template-columns: 1fr; }
 }
 
-/* Wall screen (/tv). Big type for a TV across the room; the red frame is the only loud colour. */
-.tv { min-height: 100vh; padding: clamp(16px, 3vw, 40px); display: grid; gap: clamp(16px, 2.5vw, 32px); grid-template-rows: auto 1fr auto auto; }
-.tv-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 32px; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
-.tv-title h1 { margin: 0 0 4px; font-size: clamp(24px, 3vw, 40px); }
-.tv-title p { margin: 0; }
-.tv-totals { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; }
-.tv-totals div { display: grid; }
-.tv-totals dt { color: var(--muted); font-size: 13px; }
-.tv-totals dd { margin: 0; font-size: clamp(24px, 3.2vw, 44px); font-weight: 700; font-variant-numeric: tabular-nums; }
-.tv-totals .tv-off dd { font-size: 16px; font-weight: 500; color: var(--muted); padding-top: 10px; }
-.tv-card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: clamp(20px, 3vw, 48px); align-self: start; }
-.tv-card-alarm { border: 3px solid #e5484d; box-shadow: inset 0 0 0 1px #e5484d; }
-.tv-pos { display: flex; gap: 16px; align-items: center; margin: 0; color: var(--muted); font-size: 15px; }
-.tv-flag { background: #e5484d; color: #fff; font-weight: 700; padding: 4px 10px; border-radius: 6px; }
-.tv-card h2 { font-size: clamp(32px, 5vw, 72px); letter-spacing: -0.03em; line-height: 1.05; margin: 12px 0 6px; overflow-wrap: anywhere; }
-.tv-host { margin: 0 0 clamp(20px, 3vw, 40px); font-size: clamp(16px, 1.8vw, 24px); color: var(--muted); overflow-wrap: anywhere; }
-.tv-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px 40px; margin: 0; }
-.tv-facts dt { color: var(--muted); font-size: 14px; }
-.tv-facts dd { margin: 4px 0 0; font-size: clamp(18px, 2vw, 28px); font-weight: 600; }
-.tv-up-up { color: #6fd3a0; }
-.tv-up-down { color: #ff8b8e; }
-.tv-up-protected { color: #e8c46a; }
-.tv-up-unknown { color: var(--muted); }
-.tv-bad { color: #ff8b8e; }
+/* Wall screen (/tv). A see-through globe with every website on a ring around it, glass panels on a deep
+   night sky. Glass and glow are the identity of this one internal screen (asked for on 17 Dec 2026);
+   red is kept for sites that need action. */
+.tv { position: relative; isolation: isolate; min-height: 100vh; padding: clamp(16px, 2.6vw, 40px); display: grid; gap: clamp(14px, 2vw, 28px); grid-template-rows: auto 1fr auto; overflow: hidden; background: #070b16; color: #eef3ff; }
+.tv-sky { position: absolute; inset: 0; z-index: -1; background:
+  radial-gradient(60% 55% at 30% 45%, rgba(70, 110, 255, 0.22), transparent 70%),
+  radial-gradient(40% 40% at 85% 20%, rgba(120, 80, 255, 0.14), transparent 70%),
+  radial-gradient(50% 45% at 80% 90%, rgba(0, 190, 200, 0.10), transparent 70%); }
+.tv-glass { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 18px; -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 20px 50px -30px rgba(0, 0, 0, 0.8); }
+.tv-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 28px; }
+.tv-title h1 { margin: 0 0 4px; font-size: clamp(24px, 2.6vw, 38px); letter-spacing: -0.02em; }
+.tv-title p { margin: 0; color: #b4bfd6; }
+.tv-totals { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+.tv-totals > div { display: grid; padding: 10px 18px; min-width: 96px; border-radius: 14px; }
+.tv-totals dt { color: #b4bfd6; font-size: 13px; }
+.tv-totals dd { margin: 0; font-size: clamp(24px, 2.8vw, 40px); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.tv-totals .tv-off dd { font-size: 15px; font-weight: 500; color: #b4bfd6; padding-top: 8px; }
+.tv-glass-bad { border-color: rgba(255, 93, 99, 0.6); }
+.tv-ok { color: #7fe0ae; }
+.tv-bad { color: #ff9a9e; }
+.tv-dim { color: #b4bfd6; }
+.tv-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(340px, 1fr); gap: clamp(16px, 2.5vw, 40px); align-items: center; min-height: 0; }
+.tv-stage { position: relative; height: min(64vh, 640px); min-height: 360px; }
+.tv-globe { position: absolute; left: 50%; top: 50%; width: min(62%, 58vh); aspect-ratio: 1; transform: translate(-50%, -50%); overflow: visible; filter: drop-shadow(0 30px 60px rgba(40, 90, 255, 0.25)); }
+.tv-globe-num { fill: #ffffff; font-size: 64px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tv-globe-cap { fill: #c9d6f2; font-size: 18px; letter-spacing: 0.04em; }
+.tv-ring { position: absolute; left: 10%; top: 20%; width: 80%; height: 60%; overflow: visible; pointer-events: none; }
+.tv-orbit { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
+.tv-node-wrap { position: absolute; will-change: transform, left, top; }
+.tv-node { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; border-radius: 999px; white-space: nowrap; font: inherit; font-size: 15px; font-weight: 600; color: #eef3ff; cursor: pointer;
+  background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.tv-node:hover { border-color: rgba(160, 200, 255, 0.8); color: #fff; }
+.tv-node:active { background: rgba(255, 255, 255, 0.14); }
+.tv-node:focus-visible { outline: 2px solid #9cc7ff; outline-offset: 3px; }
+.tv-node-on { background: rgba(120, 170, 255, 0.22); border-color: rgba(170, 205, 255, 0.9); box-shadow: 0 0 0 4px rgba(120, 170, 255, 0.15); }
+.tv-node-alarm { border-color: rgba(255, 93, 99, 0.9); }
+.tv-dot { width: 10px; height: 10px; border-radius: 50%; background: #8a94a8; flex: none; }
+.tv-node-up .tv-dot { background: #4fd18b; box-shadow: 0 0 10px #4fd18b; }
+.tv-node-down .tv-dot { background: #ff5d63; box-shadow: 0 0 10px #ff5d63; }
+.tv-node-protected .tv-dot { background: #f0c24f; }
+.tv-card { padding: clamp(20px, 2.6vw, 40px); border-radius: 24px; animation: tv-in 600ms ease both; }
+.tv-card-alarm { border-color: rgba(255, 93, 99, 0.85); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 0 0 1px rgba(255, 93, 99, 0.5), 0 0 60px -10px rgba(255, 93, 99, 0.45); }
+.tv-pos { display: flex; gap: 14px; align-items: center; margin: 0; color: #b4bfd6; font-size: 15px; }
+.tv-flag { background: #e5484d; color: #fff; font-weight: 700; padding: 4px 10px; border-radius: 8px; }
+.tv-card h2 { font-size: clamp(30px, 3.6vw, 60px); letter-spacing: -0.03em; line-height: 1.05; margin: 10px 0 6px; overflow-wrap: anywhere; }
+.tv-host { margin: 0 0 clamp(18px, 2.4vw, 32px); font-size: clamp(15px, 1.4vw, 20px); color: #b4bfd6; overflow-wrap: anywhere; }
+.tv-host a:hover { color: #fff; }
+.tv-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; margin: 0; }
+.tv-facts .tv-wide { grid-column: 1 / -1; }
+.tv-facts dt { color: #b4bfd6; font-size: 13px; }
+.tv-facts dd { margin: 4px 0 0; font-size: clamp(17px, 1.6vw, 24px); font-weight: 600; }
+.tv-ms { color: #b4bfd6; font-weight: 500; font-size: 0.75em; }
+.tv-up-up { color: #7fe0ae; }
+.tv-up-down { color: #ff9a9e; }
+.tv-up-protected { color: #f3d27a; }
+.tv-up-unknown { color: #b4bfd6; }
+.tv-progress { margin-top: clamp(18px, 2.4vw, 32px); height: 3px; border-radius: 3px; background: rgba(255, 255, 255, 0.10); overflow: hidden; }
+.tv-progress span { display: block; height: 100%; width: 100%; transform-origin: left; background: linear-gradient(90deg, #6fa8ff, #b38bff); animation: tv-bar 10s linear both; }
+.tv-progress .tv-progress-paused { animation: none; transform: scaleX(0); }
 .tv-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-.tv-controls button, .tv-controls a, .tv-chip { min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--text); font: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
-.tv-controls button:hover, .tv-controls a:hover, .tv-chip:hover { border-color: #8ec8ff; color: var(--text); }
-.tv-controls button:active, .tv-chip:active { background: var(--panel); }
-.tv-controls button:focus-visible, .tv-chip:focus-visible { outline: 2px solid #8ec8ff; outline-offset: 2px; }
-.tv-controls button[aria-pressed="true"] { background: var(--panel); border-color: #8ec8ff; }
-.tv-rail { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.tv-chip { font-size: 14px; }
-.tv-chip-on { background: var(--panel); border-color: #8ec8ff; }
-.tv-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--idle); flex: none; }
-.tv-chip-up .tv-dot { background: #3d9a6a; }
-.tv-chip-down .tv-dot { background: #e5484d; }
-.tv-chip-protected .tv-dot { background: #c4a035; }
+.tv-controls button, .tv-controls a { min-height: 44px; padding: 0 18px; border-radius: 12px; color: #eef3ff; font: inherit; cursor: pointer; display: inline-flex; align-items: center; text-decoration: none; }
+.tv-controls button:hover, .tv-controls a:hover { border-color: rgba(160, 200, 255, 0.8); color: #fff; }
+.tv-controls button:active { background: rgba(255, 255, 255, 0.14); }
+.tv-controls button:focus-visible, .tv-controls a:focus-visible { outline: 2px solid #9cc7ff; outline-offset: 2px; }
+.tv-controls button[aria-pressed="true"] { border-color: rgba(170, 205, 255, 0.9); }
+@keyframes tv-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes tv-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (max-width: 900px) {
+  .tv-body { grid-template-columns: 1fr; }
+  .tv-stage { height: 52vh; min-height: 300px; }
+  .tv-node { font-size: 13px; padding: 0 12px; }
+  /* On a phone only the current site keeps its name on the ring; the others are dots you can tap. */
+  .tv-node:not(.tv-node-on) { width: 44px; padding: 0; justify-content: center; }
+  .tv-node:not(.tv-node-on) .tv-node-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tv-card, .tv-progress span { animation: none; }
+}

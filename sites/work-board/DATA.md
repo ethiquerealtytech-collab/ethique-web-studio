@@ -132,7 +132,7 @@ This is an internal table, not a marketing page. Use the web interface guideline
 
 ## Wall screen (/tv)
 
-`/tv` shows one company website at a time, big enough for a TV across the room. It moves to the next site every 10 seconds and gets fresh data every 2 minutes without a page reload. Pause, Previous and Next sit under the card; Space and the arrow keys do the same. People who ask their system for less motion start paused.
+`/tv` shows every company website as a dot on a ring around a see-through globe, with one site at a time in a glass panel, big enough for a TV across the room. The ring turns to bring the next site to the front, and the globe glows red while a site needs action. It moves to the next site every 10 seconds and gets fresh data every 2 minutes without a page reload. Pause, Previous and Next sit under the card; Space and the arrow keys do the same. People who ask their system for less motion get a still globe and start paused. On a phone the ring shows dots, and only the current site keeps its name.
 
 - Which sites: every public project, plus every `swan-engine-*` Vercel project. Internal tools (`work-board`, `sunil-work-tracker`) and legacy rows are left out. See `isCompanyWebsite` in `src/lib/tv.ts`.
 - Which URL is checked: the live URL if there is one, otherwise the newest READY preview.
