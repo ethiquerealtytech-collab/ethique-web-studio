@@ -173,3 +173,41 @@ h3 { font-size: 16px; margin: 0 0 8px; font-weight: 600; }
   h1 { font-size: 28px; }
   .attention-list li { grid-template-columns: 1fr; }
 }
+
+/* Wall screen (/tv). Big type for a TV across the room; the red frame is the only loud colour. */
+.tv { min-height: 100vh; padding: clamp(16px, 3vw, 40px); display: grid; gap: clamp(16px, 2.5vw, 32px); grid-template-rows: auto 1fr auto auto; }
+.tv-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 32px; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+.tv-title h1 { margin: 0 0 4px; font-size: clamp(24px, 3vw, 40px); }
+.tv-title p { margin: 0; }
+.tv-totals { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; }
+.tv-totals div { display: grid; }
+.tv-totals dt { color: var(--muted); font-size: 13px; }
+.tv-totals dd { margin: 0; font-size: clamp(24px, 3.2vw, 44px); font-weight: 700; font-variant-numeric: tabular-nums; }
+.tv-totals .tv-off dd { font-size: 16px; font-weight: 500; color: var(--muted); padding-top: 10px; }
+.tv-card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: clamp(20px, 3vw, 48px); align-self: start; }
+.tv-card-alarm { border: 3px solid #e5484d; box-shadow: inset 0 0 0 1px #e5484d; }
+.tv-pos { display: flex; gap: 16px; align-items: center; margin: 0; color: var(--muted); font-size: 15px; }
+.tv-flag { background: #e5484d; color: #fff; font-weight: 700; padding: 4px 10px; border-radius: 6px; }
+.tv-card h2 { font-size: clamp(32px, 5vw, 72px); letter-spacing: -0.03em; line-height: 1.05; margin: 12px 0 6px; overflow-wrap: anywhere; }
+.tv-host { margin: 0 0 clamp(20px, 3vw, 40px); font-size: clamp(16px, 1.8vw, 24px); color: var(--muted); overflow-wrap: anywhere; }
+.tv-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px 40px; margin: 0; }
+.tv-facts dt { color: var(--muted); font-size: 14px; }
+.tv-facts dd { margin: 4px 0 0; font-size: clamp(18px, 2vw, 28px); font-weight: 600; }
+.tv-up-up { color: #6fd3a0; }
+.tv-up-down { color: #ff8b8e; }
+.tv-up-protected { color: #e8c46a; }
+.tv-up-unknown { color: var(--muted); }
+.tv-bad { color: #ff8b8e; }
+.tv-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.tv-controls button, .tv-controls a, .tv-chip { min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--text); font: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+.tv-controls button:hover, .tv-controls a:hover, .tv-chip:hover { border-color: #8ec8ff; color: var(--text); }
+.tv-controls button:active, .tv-chip:active { background: var(--panel); }
+.tv-controls button:focus-visible, .tv-chip:focus-visible { outline: 2px solid #8ec8ff; outline-offset: 2px; }
+.tv-controls button[aria-pressed="true"] { background: var(--panel); border-color: #8ec8ff; }
+.tv-rail { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tv-chip { font-size: 14px; }
+.tv-chip-on { background: var(--panel); border-color: #8ec8ff; }
+.tv-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--idle); flex: none; }
+.tv-chip-up .tv-dot { background: #3d9a6a; }
+.tv-chip-down .tv-dot { background: #e5484d; }
+.tv-chip-protected .tv-dot { background: #c4a035; }

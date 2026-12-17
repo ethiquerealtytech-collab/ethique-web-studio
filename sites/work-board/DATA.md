@@ -129,3 +129,16 @@ npm run build
 ## Skills
 
 This is an internal table, not a marketing page. Use the web interface guidelines for links, focus, the skip link, labels, and the password form. Do not restyle it with the landing-page taste skill.
+
+## Wall screen (/tv)
+
+`/tv` shows one company website at a time, big enough for a TV across the room. It moves to the next site every 10 seconds and gets fresh data every 2 minutes without a page reload. Pause, Previous and Next sit under the card; Space and the arrow keys do the same. People who ask their system for less motion start paused.
+
+- Which sites: every public project, plus every `swan-engine-*` Vercel project. Internal tools (`work-board`, `sunil-work-tracker`) and legacy rows are left out. See `isCompanyWebsite` in `src/lib/tv.ts`.
+- Which URL is checked: the live URL if there is one, otherwise the newest READY preview.
+- Up or down: one HEAD request per URL (GET if HEAD is refused), 6 second timeout, cached for about a minute. 2xx and 3xx are Up. 401 and 403 are "Behind login" (Vercel protection), not Down. 404, 5xx, a timeout or a network error are Down.
+- Order: Down first, then a failed last deploy, then a domain that expires within 30 days, then live sites, then previews. Down sites and failed deploys get a red frame.
+- Domain expiry comes from the domain table in `portfolio.json`.
+- Visitors and leads show "Not set up" and "Not connected" on purpose. They need Vercel Web Analytics on each site and the AiSensy lead count by site tag (steps 2 and 4 of the live tracker plan). Do not fill them with guesses.
+
+`/tv` sits behind the password gate when `WORK_BOARD_PASSWORD` is set. Tests: `src/lib/tv.test.ts`.
