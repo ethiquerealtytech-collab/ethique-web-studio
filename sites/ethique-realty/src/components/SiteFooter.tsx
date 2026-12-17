@@ -42,6 +42,11 @@ export function SiteFooter({ locale = "en" }: Props) {
                 </a>
               </li>
             ))}
+            <li>
+              <a className="inline-flex min-h-11 items-center hover:text-cognac-soft" href="/research">
+                Dholera research
+              </a>
+            </li>
           </ul>
         </nav>
 

@@ -30,5 +30,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...core, ...storyEntries];
+  const research: MetadataRoute.Sitemap = [
+    {
+      url: `${siteConfig.url}/research`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+  ];
+
+  return [...core, ...research, ...storyEntries];
 }
