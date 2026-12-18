@@ -239,6 +239,7 @@ export function Board({
               Previews
               <span className="count">{feed.previews.length}</span>
             </Link>
+            <Link href="/tv">Wall screen</Link>
           </nav>
           <form action="/refresh" method="get">
             <input type="hidden" name="next" value={paths[view]} />

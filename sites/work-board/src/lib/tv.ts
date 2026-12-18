@@ -1,0 +1,156 @@
+import type { BoardFeed, BoardProject, Domain, PreviewDeploy } from "../data/types";
+
+/**
+ * Data for the /tv wall screen: one card per company website, with the
+ * worst news first. Pure functions only, so they can be tested without
+ * the network. The uptime check lives in uptime.ts.
+ */
+
+export type Uptime = {
+  state: "up" | "down" | "protected" | "unknown";
+  httpStatus: number | null;
+  ms: number | null;
+};
+
+export type TvCard = {
+  id: string;
+  name: string;
+  /** "live" has a production URL, "preview" only a preview URL, "none" neither. */
+  stage: "live" | "preview" | "none";
+  url: string | null;
+  uptime: Uptime;
+  phase: number | null;
+  lastDeploy: { state: string; when: string | null; branch: string | null } | null;
+  domain: string | null;
+  domainExpires: string | null;
+  /** Days until the domain expires. Negative means it already passed. */
+  domainDaysLeft: number | null;
+  openPulls: number;
+  attention: string | null;
+};
+
+export type TvSummary = {
+  total: number;
+  live: number;
+  preview: number;
+  down: number;
+  generatedAtIst: string;
+  mode: "live" | "snapshot";
+};
+
+/** Internal tools and legacy rows are not company websites. */
+const NOT_A_WEBSITE = new Set(["work-board", "sunil-work-tracker", "ethique-realty-seven"]);
+
+export function isCompanyWebsite(project: BoardProject): boolean {
+  if (NOT_A_WEBSITE.has(project.id) || (project.vercelProject && NOT_A_WEBSITE.has(project.vercelProject))) return false;
+  if (project.scope === "legacy" || project.scope === "separate") return false;
+  if (project.scope === "public") return true;
+  // New sites show up from Vercel before the registry knows them.
+  return Boolean(project.vercelProject?.startsWith("swan-engine-"));
+}
+
+function latestReadyPreview(previews: PreviewDeploy[]): PreviewDeploy | null {
+  const ready = previews.filter((p) => p.state === "READY" && p.url);
+  ready.sort((a, b) => (b.deployedAt ?? "").localeCompare(a.deployedAt ?? ""));
+  return ready.at(0) ?? null;
+}
+
+function withHttps(url: string): string {
+  return /^https?:\/\//.test(url) ? url : `https://${url}`;
+}
+
+export function checkUrlFor(project: BoardProject): { url: string | null; stage: TvCard["stage"] } {
+  if (project.liveUrl) return { url: withHttps(project.liveUrl), stage: "live" };
+  const preview = latestReadyPreview(project.previews);
+  if (preview?.url) return { url: withHttps(preview.url), stage: "preview" };
+  if (project.previewUrl) return { url: withHttps(project.previewUrl), stage: "preview" };
+  return { url: null, stage: "none" };
+}
+
+function hostOf(url: string | null): string | null {
+  if (!url) return null;
+  return url.replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+}
+
+function findDomain(project: BoardProject, domains: Domain[]): Domain | null {
+  const hosts = [project.customDomain, hostOf(project.liveUrl)].filter(Boolean) as string[];
+  for (const host of hosts) {
+    const bare = host.replace(/^www\./, "");
+    const hit = domains.find((d) => d.domain === bare);
+    if (hit) return hit;
+  }
+  return domains.find((d) => d.vercelProject && d.vercelProject === project.vercelProject) ?? null;
+}
+
+export function daysUntil(isoDate: string | null, now: number): number | null {
+  if (!isoDate) return null;
+  const t = Date.parse(isoDate);
+  if (!Number.isFinite(t)) return null;
+  return Math.floor((t - now) / 86_400_000);
+}
+
+/** "swan-engine-dholera-lothal-trip" reads as "Dholera lothal trip" on a TV. Domains stay as they are. */
+export function displayName(name: string): string {
+  if (!name.startsWith("swan-engine-")) return name;
+  const words = name.slice("swan-engine-".length).split("-").filter(Boolean).join(" ");
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
+const UNKNOWN: Uptime = { state: "unknown", httpStatus: null, ms: null };
+
+export function buildTvCards(feed: BoardFeed, uptime: Map<string, Uptime>, now: number): TvCard[] {
+  const cards = feed.projects.filter(isCompanyWebsite).map((project): TvCard => {
+    const { url, stage } = checkUrlFor(project);
+    const domain = findDomain(project, feed.domains);
+    const deploy = project.production
+      ? { state: project.production.state, when: project.production.deployedAtIst, branch: "main" }
+      : (() => {
+          const p = latestReadyPreview(project.previews) ?? project.previews.at(0) ?? null;
+          return p ? { state: p.state, when: p.deployedAtIst, branch: p.branch } : null;
+        })();
+    return {
+      id: project.id,
+      name: displayName(project.name),
+      stage,
+      url,
+      uptime: (url && uptime.get(url)) || UNKNOWN,
+      phase: project.phase,
+      lastDeploy: deploy,
+      domain: domain?.domain ?? project.customDomain ?? null,
+      domainExpires: domain?.expires ?? null,
+      domainDaysLeft: daysUntil(domain?.expires ?? null, now),
+      openPulls: project.pullRequests.length,
+      attention: project.attention,
+    };
+  });
+  return sortCards(cards);
+}
+
+/** Down first, then sites that need a look, then live, then preview. */
+export function sortCards(cards: TvCard[]): TvCard[] {
+  const rank = (c: TvCard) => {
+    if (c.uptime.state === "down") return 0;
+    if (c.lastDeploy?.state === "ERROR") return 1;
+    if (c.domainDaysLeft !== null && c.domainDaysLeft < 30) return 2;
+    if (c.stage === "live") return 3;
+    if (c.stage === "preview") return 4;
+    return 5;
+  };
+  return [...cards].sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
+}
+
+export function summarize(cards: TvCard[], feed: BoardFeed): TvSummary {
+  return {
+    total: cards.length,
+    live: cards.filter((c) => c.stage === "live").length,
+    preview: cards.filter((c) => c.stage === "preview").length,
+    down: cards.filter((c) => c.uptime.state === "down").length,
+    generatedAtIst: feed.generatedAtIst,
+    mode: feed.mode,
+  };
+}
+
+/** A card needs a red mark when the site is down or its last deploy failed. */
+export function isAlarm(card: TvCard): boolean {
+  return card.uptime.state === "down" || card.lastDeploy?.state === "ERROR";
+}
