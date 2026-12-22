@@ -11,8 +11,6 @@ import {
   readSupabaseConfig,
 } from "@/lib/supabase-auth";
 
-export const dynamic = "force-dynamic";
-
 export async function GET(request: Request) {
   const config = readSupabaseConfig();
   if (!config) return NextResponse.redirect(new URL("/login", request.url), 303);

@@ -15,8 +15,6 @@ import {
   unpackPkce,
 } from "@/lib/supabase-auth";
 
-export const dynamic = "force-dynamic";
-
 function toLogin(request: NextRequest, error: string, next = "/") {
   const url = new URL("/login", request.url);
   url.searchParams.set("error", error);
