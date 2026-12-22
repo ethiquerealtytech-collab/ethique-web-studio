@@ -128,6 +128,8 @@ function applyRegistry(projects: BoardProject[], sites: RegistrySite[]) {
   }
 }
 
+const UNKNOWN_PROJECT = "This Vercel project is not in the local snapshot or the canonical registry.";
+
 function projectFromVercel(project: NormalizedProject): BoardProject {
   return blankProject({
     id: project.name,
@@ -146,7 +148,7 @@ function projectFromVercel(project: NormalizedProject): BoardProject {
     previewNote: null,
     owner: null,
     attention: "check",
-    happening: "This Vercel project is not in the local snapshot or the canonical registry.",
+    happening: UNKNOWN_PROJECT,
   });
 }
 
@@ -289,6 +291,35 @@ function pushWarning(warnings: string[], message: string) {
   if (!warnings.includes(message)) warnings.push(message);
 }
 
+/** A domain attached in Vercel is the live address, whatever the snapshot says. */
+function applyVercelDomains(projects: BoardProject[], vercelProjects: NormalizedProject[]) {
+  const byName = new Map(vercelProjects.map((project) => [project.name, project]));
+  for (const project of projects) {
+    const vercel = project.vercelProject ? byName.get(project.vercelProject) : undefined;
+    if (!vercel) continue;
+    const domain = vercel.domains?.[0];
+    const unknown = project.attention === "check" && project.happening === UNKNOWN_PROJECT;
+    if (!domain) {
+      // A swan-engine site with no domain is a normal preview, not a problem.
+      if (unknown && vercel.name.startsWith("swan-engine-")) {
+        project.attention = null;
+        project.status = "check";
+        project.happening = "Preview on Vercel. No domain yet.";
+      }
+      continue;
+    }
+    project.liveUrl = `https://${domain}`;
+    project.customDomain = domain;
+    if (project.attention === "dns") project.attention = null;
+    if (unknown) {
+      project.attention = null;
+      project.status = "live";
+      project.scope = "public";
+      project.happening = `Live on ${domain}.`;
+    }
+  }
+}
+
 export function buildFeed(input: {
   snapshot: Portfolio;
   registry: RegistryFetch;
@@ -321,6 +352,7 @@ export function buildFeed(input: {
       }
     }
     previews = attachDeployments(projects, input.vercel.deployments);
+    applyVercelDomains(projects, input.vercel.projects);
     for (const warning of input.vercel.warnings) pushWarning(warnings, warning);
   } else if (input.vercel.status === "error") {
     sources.vercel = "error";

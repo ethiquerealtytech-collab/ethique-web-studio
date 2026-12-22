@@ -59,8 +59,13 @@ function withHttps(url: string): string {
   return /^https?:\/\//.test(url) ? url : `https://${url}`;
 }
 
+/** Only a real domain counts as live. A *.vercel.app address is still a preview for the team. */
+export function isVercelHost(url: string): boolean {
+  return /^(https?:\/\/)?[^/]+\.vercel\.app(\/|$)/i.test(url);
+}
+
 export function checkUrlFor(project: BoardProject): { url: string | null; stage: TvCard["stage"] } {
-  if (project.liveUrl) return { url: withHttps(project.liveUrl), stage: "live" };
+  if (project.liveUrl) return { url: withHttps(project.liveUrl), stage: isVercelHost(project.liveUrl) ? "preview" : "live" };
   const preview = latestReadyPreview(project.previews);
   if (preview?.url) return { url: withHttps(preview.url), stage: "preview" };
   if (project.previewUrl) return { url: withHttps(project.previewUrl), stage: "preview" };

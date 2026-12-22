@@ -45,7 +45,9 @@ async function LoginForm({ searchParams }: { searchParams: Promise<{ error?: str
   const error = params.error ? ERRORS[params.error] : undefined;
 
   if (readSupabaseConfig()) {
-    const start = next === "/" ? "/auth/google" : `/auth/google?next=${encodeURIComponent(next)}`;
+    // The wall screen is what most people open, so a plain sign-in lands there.
+    const landing = next === "/" ? "/tv" : next;
+    const start = `/auth/google?next=${encodeURIComponent(landing)}`;
     return (
       <main id="content" className="login">
         <p className="kicker">Ethique Work Board</p>

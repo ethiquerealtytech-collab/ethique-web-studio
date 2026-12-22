@@ -19,6 +19,8 @@ export type NormalizedDeployment = {
 export type NormalizedProject = {
   id: string;
   name: string;
+  /** Custom production domains (not *.vercel.app), apex first. */
+  domains: string[];
 };
 
 function asRecord(value: unknown): Record<string, unknown> | null {
@@ -66,6 +68,32 @@ export function paginationCursor(body: unknown): string | null {
   return asString(next);
 }
 
+function hostName(value: unknown): string | null {
+  const raw = typeof value === "string" ? value : asString(asRecord(value)?.domain);
+  if (!raw) return null;
+  const host = raw.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+  return host || null;
+}
+
+/** Production aliases that are real domains. Vercel's own *.vercel.app hosts are not a domain. */
+export function customDomains(project: Record<string, unknown> | null): string[] {
+  if (!project) return [];
+  const production = asRecord(asRecord(project.targets)?.production);
+  const lists = [production?.alias, project.alias];
+  const found = new Set<string>();
+  for (const list of lists) {
+    if (!Array.isArray(list)) continue;
+    for (const entry of list) {
+      const host = hostName(entry);
+      if (!host || host.endsWith(".vercel.app") || !host.includes(".")) continue;
+      found.add(host);
+    }
+  }
+  const all = [...found];
+  // Drop www.x when x is there too, then put shorter (apex) names first.
+  return all.filter((host) => !(host.startsWith("www.") && found.has(host.slice(4)))).sort((a, b) => a.length - b.length || a.localeCompare(b));
+}
+
 export function parseProjects(body: unknown): NormalizedProject[] {
   const root = asRecord(body);
   if (!root || !Array.isArray(root.projects)) return [];
@@ -75,7 +103,7 @@ export function parseProjects(body: unknown): NormalizedProject[] {
     const id = asString(project?.id);
     const name = asString(project?.name);
     if (!id || !name) continue;
-    projects.push({ id, name });
+    projects.push({ id, name, domains: customDomains(project) });
   }
   return projects;
 }
