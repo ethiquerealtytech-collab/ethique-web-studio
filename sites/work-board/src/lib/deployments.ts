@@ -20,7 +20,7 @@ export type NormalizedProject = {
   id: string;
   name: string;
   /** Custom production domains (not *.vercel.app), apex first. */
-  domains: string[];
+  domains?: string[];
 };
 
 function asRecord(value: unknown): Record<string, unknown> | null {
