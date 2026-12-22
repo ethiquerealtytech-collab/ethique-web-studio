@@ -13,4 +13,6 @@ No custom domain. Internal hosts only:
 
 Keep `noindex, nofollow`. Do not add this host to a public sitemap.
 
+Planned: `board.ethiquerealty.com`. Add it only after Google sign-in is tested on a preview, because Vercel login does not cover custom domains.
+
 When a custom domain is assigned, update this file and root `DOMAINS.md` in the same change.

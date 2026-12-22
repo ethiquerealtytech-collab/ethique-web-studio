@@ -5,7 +5,9 @@
 This directory is an internal status board, not a marketing page. Read `DATA.md` before changing data, env vars, the password gate, or `/api/status`.
 
 - The product name is Dholera Work Board. Keep `noindex, nofollow` and `Disallow: /`.
-- The password gate stays off until `WORK_BOARD_PASSWORD` is set. Do not block `/robots.txt` or `/api/status`.
+- Sign-in is Google through Supabase (project `work-board`, ref `xpnupzhsqmnsykpjmhjw`, Mumbai). Only emails in `public.board_members` with `active = true` get in. Code: `src/lib/supabase-auth.ts`, `src/proxy.ts`, `src/app/auth/*`. It fails closed: if Supabase cannot be reached, the board shows the sign-in page.
+- Add or remove a person by editing `public.board_members` (roles: admin, team, screen). Never put the Supabase secret key, the Google client secret or a database password in code, chat or git.
+- `BOARD_AUTH=password` switches back to the old `WORK_BOARD_PASSWORD` gate. Do not block `/robots.txt` or `/api/status`.
 - Live registry, Vercel, and pull requests fall back to `src/data/portfolio.json` when a token is missing or a request fails.
 - Landing-page skills do not apply. Use the web interface guidelines for links, focus, labels, and the password form.
 

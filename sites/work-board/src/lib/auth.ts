@@ -45,6 +45,7 @@ export async function authorizeBearer(header: string | null, token: string | nul
 export function isPublicBoardPath(pathname: string): boolean {
   if (pathname === "/login" || pathname.startsWith("/login/")) return true;
   if (pathname === "/api/login" || pathname.startsWith("/api/login/")) return true;
+  if (pathname === "/auth/google" || pathname === "/auth/callback") return true;
   if (pathname === "/api/status" || pathname.startsWith("/api/status/")) return true;
   if (pathname === "/robots.txt") return true;
   if (pathname === "/favicon.ico" || pathname === "/favicon.svg" || pathname === "/apple-touch-icon.png") return true;

@@ -169,6 +169,23 @@ h3 { font-size: 16px; margin: 0 0 8px; font-weight: 600; }
 }
 .login input:focus-visible { outline: 2px solid #8ec8ff; outline-offset: 2px; }
 .login .alert { margin-top: 12px; }
+.google-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #eef3ff;
+  color: #0b1220;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.google-button:hover { background: #ffffff; }
+.google-button:active { background: #dfe7f7; }
+.google-button:focus-visible { outline: 2px solid #8ec8ff; outline-offset: 2px; }
 @media (max-width: 720px) {
   h1 { font-size: 28px; }
   .attention-list li { grid-template-columns: 1fr; }
