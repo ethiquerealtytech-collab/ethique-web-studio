@@ -4,7 +4,7 @@
   "owners": [
     {
       "owner": "Claude",
-      "doing": "Corridor Living redesign, then Plot Care"
+      "doing": "Live preview on the wall screen, then Plot Care"
     },
     {
       "owner": "Grok",
@@ -54,10 +54,10 @@
       "match": [
         "swan-engine-semicon-corridor-living"
       ],
-      "state": "doing",
+      "state": "calm",
       "owner": "Claude",
-      "now": "Distance strip design, being drawn",
-      "next": "Preview for Sunil to check",
+      "now": "New distance strip design is live",
+      "next": "Watch for feedback",
       "waitingOn": null
     },
     {
@@ -66,9 +66,9 @@
       ],
       "state": "waiting",
       "owner": "Claude and Sunil",
-      "now": "Field report design, fifth in line",
+      "now": "Field report design, last of the five",
       "next": "Build with real visit photos",
-      "waitingOn": "Visit photos from Sunil, and Corridor Living going live"
+      "waitingOn": "Visit photos from Sunil"
     },
     {
       "match": [
