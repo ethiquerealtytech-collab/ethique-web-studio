@@ -9,8 +9,8 @@ import type { OwnerLine, PlanState } from "@/lib/plans";
 const ROTATE_MS = 10_000;
 const REFRESH_MS = 120_000;
 const TAU = Math.PI * 2;
-/** Ring positions behind this depth (0 back, 1 front) are hidden. */
-const VISIBLE_DEPTH = 0.62;
+/** How many site names the ring shows at once, spread evenly round it. */
+const RING_SLOTS = 7;
 
 const uptimeText: Record<TvCard["uptime"]["state"], string> = {
   up: "Up",
@@ -206,15 +206,19 @@ export function TvBoard({ cards, summary, checkedAtIst, owners }: { cards: TvCar
 
           <ol className="tv-orbit" aria-label="All websites">
             {cards.map((c, i) => {
-              const a = (TAU * (i - turn)) / Math.max(count, 1);
+              // Seven names at most, spread evenly round the whole ring, so labels never sit on each other.
+              const half = Math.max(count, 1) / 2;
+              let d = i - turn;
+              d = ((((d + half) % count) + count) % count) - half;
+              const shown = Math.abs(d) < RING_SLOTS / 2;
+              const a = (TAU * d) / RING_SLOTS;
               const depth = (Math.cos(a) + 1) / 2; // 1 at the front, 0 at the back
-              // Only the front of the ring shows names, so labels never pile on each other.
-              const shown = depth > VISIBLE_DEPTH;
+              const fade = shown ? Math.min(1, (RING_SLOTS / 2 - Math.abs(d)) * 1.6) : 0;
               const style = {
-                left: `${50 + Math.sin(a) * 46}%`,
-                top: `${50 + Math.cos(a) * 34}%`,
-                transform: `translate(-50%, -50%) scale(${0.7 + depth * 0.35})`,
-                opacity: shown ? (depth - VISIBLE_DEPTH) / (1 - VISIBLE_DEPTH) * 0.75 + 0.25 : 0,
+                left: `${50 + Math.sin(a) * 44}%`,
+                top: `${50 + Math.cos(a) * 38}%`,
+                transform: `translate(-50%, -50%) scale(${0.78 + depth * 0.27})`,
+                opacity: fade * (0.45 + depth * 0.55),
                 zIndex: Math.round(depth * 100),
                 visibility: shown ? ("visible" as const) : ("hidden" as const),
               };
