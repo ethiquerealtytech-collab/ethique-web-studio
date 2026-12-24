@@ -252,6 +252,12 @@ h3 { font-size: 16px; margin: 0 0 8px; font-weight: 600; }
 .tv-plan dt { color: #b4bfd6; font-size: 13px; }
 .tv-plan dd { margin: 4px 0 0; font-size: clamp(18px, 1.8vw, 28px); font-weight: 600; line-height: 1.25; }
 .tv-wait { color: #f3d27a; }
+.tv-lower { display: grid; gap: 18px 28px; align-items: start; }
+@media (min-width: 1200px) { .tv-lower { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } .tv-lower .tv-facts { grid-template-columns: 1fr; gap: 12px; } }
+.tv-preview { margin: 0; }
+.tv-preview-box { position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.18); background: #f4f4f4; }
+.tv-preview-box iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; pointer-events: none; background: #fff; }
+.tv-preview figcaption { margin-top: 6px; font-size: 12px; color: #b4bfd6; }
 .tv-open { margin: -10px 0 clamp(16px, 2vw, 26px); }
 .tv-open-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 12px; background: #eef3ff; color: #0b1020; font-weight: 700; text-decoration: none; cursor: pointer; }
 .tv-open-btn:hover { background: #ffffff; }

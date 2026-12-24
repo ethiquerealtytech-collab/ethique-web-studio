@@ -99,6 +99,45 @@ function useOrbit(index: number, count: number, still: boolean) {
   return { turn, spin };
 }
 
+/**
+ * A live, scaled-down view of the site. Sites allow board.ethiquerealty.com in
+ * frame-ancestors (swan-engine AGENTS.md); one that does not shows a blank frame.
+ * It cannot be clicked or focused: the Open button above is the way in.
+ */
+function SitePreview({ url, name }: { url: string; name: string }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(0.3);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const fit = () => setScale(el.clientWidth / PREVIEW_WIDTH);
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <figure className="tv-preview" aria-label={`Live view of ${name}`}>
+      <div className="tv-preview-box" ref={box}>
+        <iframe
+          key={url}
+          src={url}
+          title={`Live view of ${name}`}
+          tabIndex={-1}
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          sandbox="allow-scripts allow-same-origin"
+          style={{ width: PREVIEW_WIDTH, height: PREVIEW_HEIGHT, transform: `scale(${scale})` }}
+        />
+      </div>
+      <figcaption>Live view. Blank means the site does not allow previews yet.</figcaption>
+    </figure>
+  );
+}
+
+const PREVIEW_WIDTH = 1280;
+const PREVIEW_HEIGHT = 800;
+
 type Group = "all" | "live" | "preview" | "down";
 
 const GROUPS: Group[] = ["all", "live", "preview", "down"];
@@ -321,21 +360,24 @@ export function TvBoard({ cards: allCards, summary, checkedAtIst, owners }: { ca
             ) : (
               <p className="tv-plan tv-dim">No plan written yet. Add a row in src/data/plans.json.</p>
             )}
-            <dl className="tv-facts">
-              <div>
-                <dt>Status</dt>
-                <dd className={`tv-up tv-up-${card.uptime.state}`}>
-                  {uptimeText[card.uptime.state]}
-                  {card.uptime.ms !== null ? <span className="tv-ms"> {card.uptime.ms} ms</span> : null}
-                </dd>
-              </div>
-              <div><dt>Stage</dt><dd>{stageText[card.stage]}</dd></div>
-              <div className="tv-wide"><dt>Last deploy</dt><dd className={card.lastDeploy?.state === "ERROR" ? "tv-bad" : undefined}>{deployText(card)}</dd></div>
-              <div className="tv-wide">
-                <dt>Domain</dt>
-                <dd className={card.domainDaysLeft !== null && card.domainDaysLeft < 30 ? "tv-bad" : undefined}>{domainText(card)}</dd>
-              </div>
-            </dl>
+            <div className="tv-lower">
+              <dl className="tv-facts">
+                <div>
+                  <dt>Status</dt>
+                  <dd className={`tv-up tv-up-${card.uptime.state}`}>
+                    {uptimeText[card.uptime.state]}
+                    {card.uptime.ms !== null ? <span className="tv-ms"> {card.uptime.ms} ms</span> : null}
+                  </dd>
+                </div>
+                <div><dt>Stage</dt><dd>{stageText[card.stage]}</dd></div>
+                <div className="tv-wide"><dt>Last deploy</dt><dd className={card.lastDeploy?.state === "ERROR" ? "tv-bad" : undefined}>{deployText(card)}</dd></div>
+                <div className="tv-wide">
+                  <dt>Domain</dt>
+                  <dd className={card.domainDaysLeft !== null && card.domainDaysLeft < 30 ? "tv-bad" : undefined}>{domainText(card)}</dd>
+                </div>
+              </dl>
+              {card.url ? <SitePreview url={card.url} name={card.name} /> : null}
+            </div>
             <div className="tv-progress" aria-hidden="true">
               <span key={`${index}-${paused}`} className={paused ? "tv-progress-paused" : undefined} />
             </div>
