@@ -130,7 +130,7 @@ function SitePreview({ url, name }: { url: string; name: string }) {
           style={{ width: PREVIEW_WIDTH, height: PREVIEW_HEIGHT, transform: `scale(${scale})` }}
         />
       </div>
-      <figcaption>Live view. Blank means the site does not allow previews yet.</figcaption>
+      <figcaption>Live view. Blank means the site blocks previews.</figcaption>
     </figure>
   );
 }
