@@ -4,7 +4,7 @@
   "owners": [
     {
       "owner": "Claude",
-      "doing": "Company Tracker redesign, then NRI Desk"
+      "doing": "NRI Desk redesign, then Corridor Living"
     },
     {
       "owner": "Grok",
@@ -34,21 +34,21 @@
       "match": [
         "swan-engine-dholera-company-tracker"
       ],
-      "state": "doing",
+      "state": "calm",
       "owner": "Claude",
-      "now": "New ledger design in preview",
-      "next": "Go live after Sunil checks",
-      "waitingOn": "Sunil review of the preview"
+      "now": "New ledger design is live",
+      "next": "Watch for feedback",
+      "waitingOn": null
     },
     {
       "match": [
         "swan-engine-dholera-nri-desk"
       ],
-      "state": "waiting",
+      "state": "doing",
       "owner": "Claude",
-      "now": "Route map design, third in line",
-      "next": "Build after Company Tracker",
-      "waitingOn": "Company Tracker going live"
+      "now": "Route map design, being drawn",
+      "next": "Preview for Sunil to check",
+      "waitingOn": null
     },
     {
       "match": [
@@ -58,7 +58,7 @@
       "owner": "Claude",
       "now": "Distance strip design, fourth in line",
       "next": "Build after NRI Desk",
-      "waitingOn": "NRI Desk redesign"
+      "waitingOn": "NRI Desk going live"
     },
     {
       "match": [
