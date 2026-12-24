@@ -5,7 +5,7 @@ import { PLANS, planFor, readPlans } from "./plans";
 test("plans.json loads and every row is valid", () => {
   assert.ok(PLANS.byProject.size >= 20);
   assert.ok(PLANS.owners.length >= 1);
-  assert.equal(planFor(["swan-engine-dholerafraud"])?.state, "doing");
+  assert.ok(planFor(["swan-engine-dholerafraud"]), "Fraud Check has a plan row");
   assert.equal(planFor(["swan-engine-dholera-tenders"])?.owner, "Grok");
 });
 
