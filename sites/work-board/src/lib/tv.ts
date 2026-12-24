@@ -68,9 +68,11 @@ export function isVercelHost(url: string): boolean {
 }
 
 export function checkUrlFor(project: BoardProject): { url: string | null; stage: TvCard["stage"] } {
-  if (project.liveUrl) return { url: withHttps(project.liveUrl), stage: isVercelHost(project.liveUrl) ? "preview" : "live" };
   const preview = latestReadyPreview(project.previews);
+  if (project.liveUrl && !isVercelHost(project.liveUrl)) return { url: withHttps(project.liveUrl), stage: "live" };
+  // No real domain yet: the newest ready branch preview is what the team should open, not an old main build.
   if (preview?.url) return { url: withHttps(preview.url), stage: "preview" };
+  if (project.liveUrl) return { url: withHttps(project.liveUrl), stage: "preview" };
   if (project.previewUrl) return { url: withHttps(project.previewUrl), stage: "preview" };
   return { url: null, stage: "none" };
 }
@@ -110,10 +112,11 @@ export function buildTvCards(feed: BoardFeed, uptime: Map<string, Uptime>, now: 
   const cards = feed.projects.filter(isCompanyWebsite).map((project): TvCard => {
     const { url, stage } = checkUrlFor(project);
     const domain = findDomain(project, feed.domains);
-    const deploy = project.production
+    const newest = latestReadyPreview(project.previews);
+    const deploy = project.production && (stage === "live" || !newest)
       ? { state: project.production.state, when: project.production.deployedAtIst, branch: "main" }
       : (() => {
-          const p = latestReadyPreview(project.previews) ?? project.previews.at(0) ?? null;
+          const p = newest ?? project.previews.at(0) ?? null;
           return p ? { state: p.state, when: p.deployedAtIst, branch: p.branch } : null;
         })();
     return {

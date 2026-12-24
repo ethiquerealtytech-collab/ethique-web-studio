@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { TvCard, TvSummary } from "@/lib/tv";
 import type { OwnerLine, PlanState } from "@/lib/plans";
 
@@ -99,7 +99,30 @@ function useOrbit(index: number, count: number, still: boolean) {
   return { turn, spin };
 }
 
-export function TvBoard({ cards, summary, checkedAtIst, owners }: { cards: TvCard[]; summary: TvSummary; checkedAtIst: string; owners: OwnerLine[] }) {
+type Group = "all" | "live" | "preview" | "down";
+
+const GROUPS: Group[] = ["all", "live", "preview", "down"];
+
+const groupText: Record<Group, string> = { all: "websites", live: "live sites", preview: "previews", down: "sites down" };
+
+function inGroup(card: TvCard, group: Group) {
+  if (group === "live") return card.stage === "live";
+  if (group === "preview") return card.stage === "preview";
+  if (group === "down") return card.uptime.state === "down";
+  return true;
+}
+
+export function TvBoard({ cards: allCards, summary, checkedAtIst, owners }: { cards: TvCard[]; summary: TvSummary; checkedAtIst: string; owners: OwnerLine[] }) {
+  // Tapping a total (Sites, Live, Preview, Down) shows only that group. ?show=live keeps it after a reload.
+  const [group, setGroupState] = useState<Group>("all");
+  useEffect(() => {
+    const show = new URLSearchParams(window.location.search).get("show") as Group | null;
+    if (show && GROUPS.includes(show)) setGroupState(show);
+  }, []);
+  const cards = useMemo(() => {
+    const picked = allCards.filter((c) => inGroup(c, group));
+    return picked.length ? picked : allCards;
+  }, [allCards, group]);
   const router = useRouter();
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -111,6 +134,15 @@ export function TvBoard({ cards, summary, checkedAtIst, owners }: { cards: TvCar
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     setReduced(mq.matches);
     if (mq.matches) setPaused(true);
+  }, []);
+
+  const setGroup = useCallback((next: Group) => {
+    setGroupState(next);
+    setIndex(0);
+    const url = new URL(window.location.href);
+    if (next === "all") url.searchParams.delete("show");
+    else url.searchParams.set("show", next);
+    window.history.replaceState(null, "", url);
   }, []);
 
   const step = useCallback((by: number) => setIndex((i) => (count ? (i + by + count) % count : 0)), [count]);
@@ -161,14 +193,28 @@ export function TvBoard({ cards, summary, checkedAtIst, owners }: { cards: TvCar
             Checked {checkedAtIst}. {summary.mode === "live" ? "Live data from Vercel and GitHub." : "Snapshot data. Add the API tokens for live data."}
           </p>
         </div>
-        <dl className="tv-totals">
-          <div className="tv-glass"><dt>Sites</dt><dd>{summary.total}</dd></div>
-          <div className="tv-glass"><dt>Live</dt><dd className="tv-ok">{summary.live}</dd></div>
-          <div className="tv-glass"><dt>Preview</dt><dd>{summary.preview}</dd></div>
-          <div className={`tv-glass${summary.down ? " tv-glass-bad" : ""}`}><dt>Down</dt><dd className={summary.down ? "tv-bad" : undefined}>{summary.down}</dd></div>
-          <div className="tv-glass tv-off"><dt>Visitors today</dt><dd>Not set up</dd></div>
-          <div className="tv-glass tv-off"><dt>Leads today</dt><dd>Not connected</dd></div>
-        </dl>
+        <div className="tv-totals" role="group" aria-label="Show a group of sites">
+          {([
+            ["all", "Sites", summary.total, ""],
+            ["live", "Live", summary.live, " tv-ok"],
+            ["preview", "Preview", summary.preview, ""],
+            ["down", "Down", summary.down, summary.down ? " tv-bad" : ""],
+          ] as [Group, string, number, string][]).map(([g, label, n, cls]) => (
+            <button
+              key={g}
+              type="button"
+              className={`tv-glass tv-total${g === "down" && summary.down ? " tv-glass-bad" : ""}`}
+              aria-pressed={group === g}
+              disabled={g === "down" && !summary.down}
+              onClick={() => setGroup(group === g ? "all" : g)}
+            >
+              <span className="tv-total-label">{label}</span>
+              <span className={`tv-total-n${cls}`}>{n}</span>
+            </button>
+          ))}
+          <div className="tv-glass tv-off"><span className="tv-total-label">Visitors today</span><span className="tv-total-n">Not set up</span></div>
+          <div className="tv-glass tv-off"><span className="tv-total-label">Leads today</span><span className="tv-total-n">Not connected</span></div>
+        </div>
       </header>
 
       <div className="tv-body">
@@ -196,8 +242,8 @@ export function TvBoard({ cards, summary, checkedAtIst, owners }: { cards: TvCar
               ))}
             </g>
             <ellipse cx="160" cy="140" rx="46" ry="26" fill="rgba(255,255,255,0.10)" transform="rotate(-28 160 140)" />
-            <text x="200" y="196" textAnchor="middle" className="tv-globe-num">{summary.live}</text>
-            <text x="200" y="226" textAnchor="middle" className="tv-globe-cap">live sites</text>
+            <text x="200" y="196" textAnchor="middle" className="tv-globe-num">{group === "all" ? summary.live : cards.length}</text>
+            <text x="200" y="226" textAnchor="middle" className="tv-globe-cap">{group === "all" ? "live sites" : groupText[group]}</text>
           </svg>
 
           <svg className="tv-ring" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">
@@ -257,6 +303,14 @@ export function TvBoard({ cards, summary, checkedAtIst, owners }: { cards: TvCar
                 host(card.url)
               )}
             </p>
+            {card.url ? (
+              <p className="tv-open">
+                <a className="tv-open-btn" href={card.url} target="_blank" rel="noreferrer noopener">
+                  {card.stage === "live" ? "Open the live site" : "Open the preview"}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </p>
+            ) : null}
             {card.plan ? (
               <dl className="tv-plan">
                 <div><dt>Owner</dt><dd>{card.plan.owner}</dd></div>
