@@ -4,7 +4,7 @@
   "owners": [
     {
       "owner": "Claude",
-      "doing": "NRI Desk redesign, then Corridor Living"
+      "doing": "Corridor Living redesign, then Plot Care"
     },
     {
       "owner": "Grok",
@@ -44,21 +44,21 @@
       "match": [
         "swan-engine-dholera-nri-desk"
       ],
-      "state": "doing",
+      "state": "calm",
       "owner": "Claude",
-      "now": "Route map design, being drawn",
-      "next": "Preview for Sunil to check",
+      "now": "New route map design is live",
+      "next": "Watch for feedback",
       "waitingOn": null
     },
     {
       "match": [
         "swan-engine-semicon-corridor-living"
       ],
-      "state": "waiting",
+      "state": "doing",
       "owner": "Claude",
-      "now": "Distance strip design, fourth in line",
-      "next": "Build after NRI Desk",
-      "waitingOn": "NRI Desk going live"
+      "now": "Distance strip design, being drawn",
+      "next": "Preview for Sunil to check",
+      "waitingOn": null
     },
     {
       "match": [
@@ -68,7 +68,7 @@
       "owner": "Claude and Sunil",
       "now": "Field report design, fifth in line",
       "next": "Build with real visit photos",
-      "waitingOn": "Visit photos from Sunil"
+      "waitingOn": "Visit photos from Sunil, and Corridor Living going live"
     },
     {
       "match": [
