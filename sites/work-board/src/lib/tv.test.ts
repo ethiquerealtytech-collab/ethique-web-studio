@@ -91,3 +91,14 @@ test("Vercel project names read as plain words, domains stay", () => {
   assert.equal(displayName("swan-engine-dholera-lothal-trip"), "Dholera lothal trip");
   assert.equal(displayName("dsirgyan.com"), "dsirgyan.com");
 });
+
+test("live sites come before previews, even a preview with an old failed deploy", async () => {
+  const { sortCards } = await import("./tv");
+  const base = { url: null, uptime: { state: "up" as const, httpStatus: 200, ms: 1 }, phase: null, domain: null, domainExpires: null, domainDaysLeft: null, openPulls: 0, attention: null, plan: null };
+  const cards = sortCards([
+    { ...base, id: "p", name: "A preview", stage: "preview", lastDeploy: { state: "ERROR", when: null, branch: "main" } },
+    { ...base, id: "l", name: "Z live", stage: "live", lastDeploy: { state: "READY", when: null, branch: "main" } },
+    { ...base, id: "d", name: "M down", stage: "preview", lastDeploy: null, uptime: { state: "down", httpStatus: 500, ms: 1 } },
+  ]);
+  assert.deepEqual(cards.map((c) => c.id), ["d", "l", "p"]);
+});

@@ -4,10 +4,13 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { TvCard, TvSummary } from "@/lib/tv";
+import type { OwnerLine, PlanState } from "@/lib/plans";
 
 const ROTATE_MS = 10_000;
 const REFRESH_MS = 120_000;
 const TAU = Math.PI * 2;
+/** Ring positions behind this depth (0 back, 1 front) are hidden. */
+const VISIBLE_DEPTH = 0.62;
 
 const uptimeText: Record<TvCard["uptime"]["state"], string> = {
   up: "Up",
@@ -40,7 +43,20 @@ function domainText(card: TvCard) {
   return `${card.domain}, expires in ${card.domainDaysLeft} days`;
 }
 
-const isAlarm = (c: TvCard) => c.uptime.state === "down" || c.lastDeploy?.state === "ERROR";
+const isAlarm = (c: TvCard) => c.uptime.state === "down" || c.lastDeploy?.state === "ERROR" || c.plan?.state === "action";
+
+const planText: Record<PlanState, string> = {
+  doing: "Doing now",
+  waiting: "Waiting",
+  calm: "Running fine",
+  action: "Needs action now",
+};
+
+/** The card colour follows the worst news: alarm, then the plan state. */
+function tone(card: TvCard): PlanState {
+  if (isAlarm(card)) return "action";
+  return card.plan?.state ?? "calm";
+}
 
 /**
  * The orbit angle eases toward the selected site, always the short way round.
@@ -83,7 +99,7 @@ function useOrbit(index: number, count: number, still: boolean) {
   return { turn, spin };
 }
 
-export function TvBoard({ cards, summary, checkedAtIst }: { cards: TvCard[]; summary: TvSummary; checkedAtIst: string }) {
+export function TvBoard({ cards, summary, checkedAtIst, owners }: { cards: TvCard[]; summary: TvSummary; checkedAtIst: string; owners: OwnerLine[] }) {
   const router = useRouter();
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -127,6 +143,7 @@ export function TvBoard({ cards, summary, checkedAtIst }: { cards: TvCard[]; sum
   const { turn, spin } = useOrbit(index, count, reduced || paused);
   const card = cards.at(index % Math.max(count, 1));
   const alarm = card ? isAlarm(card) : false;
+  const cardTone = card ? tone(card) : "calm";
 
   // Globe drawing: a sphere with meridians and parallels in a 400 x 400 box.
   const R = 150;
@@ -179,8 +196,8 @@ export function TvBoard({ cards, summary, checkedAtIst }: { cards: TvCard[]; sum
               ))}
             </g>
             <ellipse cx="160" cy="140" rx="46" ry="26" fill="rgba(255,255,255,0.10)" transform="rotate(-28 160 140)" />
-            <text x="200" y="196" textAnchor="middle" className="tv-globe-num">{summary.total}</text>
-            <text x="200" y="226" textAnchor="middle" className="tv-globe-cap">websites</text>
+            <text x="200" y="196" textAnchor="middle" className="tv-globe-num">{summary.live}</text>
+            <text x="200" y="226" textAnchor="middle" className="tv-globe-cap">live sites</text>
           </svg>
 
           <svg className="tv-ring" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">
@@ -191,12 +208,15 @@ export function TvBoard({ cards, summary, checkedAtIst }: { cards: TvCard[]; sum
             {cards.map((c, i) => {
               const a = (TAU * (i - turn)) / Math.max(count, 1);
               const depth = (Math.cos(a) + 1) / 2; // 1 at the front, 0 at the back
+              // Only the front of the ring shows names, so labels never pile on each other.
+              const shown = depth > VISIBLE_DEPTH;
               const style = {
-                left: `${50 + Math.sin(a) * 40}%`,
-                top: `${50 + Math.cos(a) * 30}%`,
-                transform: `translate(-50%, -50%) scale(${0.62 + depth * 0.48})`,
-                opacity: 0.28 + depth * 0.72,
-                zIndex: Math.round(depth * 100) + (depth > 0.5 ? 200 : 0),
+                left: `${50 + Math.sin(a) * 46}%`,
+                top: `${50 + Math.cos(a) * 34}%`,
+                transform: `translate(-50%, -50%) scale(${0.7 + depth * 0.35})`,
+                opacity: shown ? (depth - VISIBLE_DEPTH) / (1 - VISIBLE_DEPTH) * 0.75 + 0.25 : 0,
+                zIndex: Math.round(depth * 100),
+                visibility: shown ? ("visible" as const) : ("hidden" as const),
               };
               return (
                 <li key={c.id} style={style} className="tv-node-wrap">
@@ -217,10 +237,10 @@ export function TvBoard({ cards, summary, checkedAtIst }: { cards: TvCard[]; sum
         </div>
 
         {card ? (
-          <section className={`tv-card tv-glass${alarm ? " tv-card-alarm" : ""}`} aria-labelledby="tv-card-name" key={card.id}>
+          <section className={`tv-card tv-glass tv-tone-${cardTone}`} aria-labelledby="tv-card-name" key={card.id}>
             <p className="tv-pos">
               {index + 1} of {count}
-              {alarm ? <span className="tv-flag">Needs action now</span> : null}
+              <span className={`tv-flag tv-flag-${cardTone}`}>{planText[cardTone]}</span>
             </p>
             <h2 id="tv-card-name">{card.name}</h2>
             <p className="tv-host">
@@ -233,6 +253,16 @@ export function TvBoard({ cards, summary, checkedAtIst }: { cards: TvCard[]; sum
                 host(card.url)
               )}
             </p>
+            {card.plan ? (
+              <dl className="tv-plan">
+                <div><dt>Owner</dt><dd>{card.plan.owner}</dd></div>
+                <div><dt>Now</dt><dd>{card.plan.now}</dd></div>
+                <div><dt>Next</dt><dd>{card.plan.next}</dd></div>
+                <div><dt>Waiting on</dt><dd className={card.plan.waitingOn ? "tv-wait" : "tv-dim"}>{card.plan.waitingOn ?? "Nothing"}</dd></div>
+              </dl>
+            ) : (
+              <p className="tv-plan tv-dim">No plan written yet. Add a row in src/data/plans.json.</p>
+            )}
             <dl className="tv-facts">
               <div>
                 <dt>Status</dt>
@@ -241,14 +271,12 @@ export function TvBoard({ cards, summary, checkedAtIst }: { cards: TvCard[]; sum
                   {card.uptime.ms !== null ? <span className="tv-ms"> {card.uptime.ms} ms</span> : null}
                 </dd>
               </div>
-              <div><dt>Stage</dt><dd>{stageText[card.stage]}{card.phase !== null ? `, phase ${card.phase}` : ""}</dd></div>
+              <div><dt>Stage</dt><dd>{stageText[card.stage]}</dd></div>
               <div className="tv-wide"><dt>Last deploy</dt><dd className={card.lastDeploy?.state === "ERROR" ? "tv-bad" : undefined}>{deployText(card)}</dd></div>
               <div className="tv-wide">
                 <dt>Domain</dt>
                 <dd className={card.domainDaysLeft !== null && card.domainDaysLeft < 30 ? "tv-bad" : undefined}>{domainText(card)}</dd>
               </div>
-              <div><dt>Open pull requests</dt><dd>{card.openPulls}</dd></div>
-              <div><dt>Visitors and leads</dt><dd className="tv-dim">Not set up yet</dd></div>
             </dl>
             <div className="tv-progress" aria-hidden="true">
               <span key={`${index}-${paused}`} className={paused ? "tv-progress-paused" : undefined} />
@@ -258,6 +286,16 @@ export function TvBoard({ cards, summary, checkedAtIst }: { cards: TvCard[]; sum
           <p className="tv-card tv-glass">No company websites found in the feed.</p>
         )}
       </div>
+
+      {owners.length ? (
+        <section className="tv-strip tv-glass" aria-label="Who is doing what">
+          {owners.map((o) => (
+            <p key={o.owner}>
+              <b>{o.owner}</b> {o.doing}
+            </p>
+          ))}
+        </section>
+      ) : null}
 
       <nav className="tv-controls" aria-label="Wall screen controls">
         <button type="button" className="tv-glass" onClick={() => step(-1)}>Previous</button>

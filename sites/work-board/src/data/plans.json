@@ -1,0 +1,35 @@
+{
+  "updated": "2026-12-24",
+  "howToEdit": "One row per site. Change now, next, owner or waitingOn and push. state is one of: doing, waiting, calm, action. match lists the Vercel project names the row covers.",
+  "owners": [
+    { "owner": "Claude", "doing": "Fraud Check redesign, then Company Tracker" },
+    { "owner": "Grok", "doing": "Gujarati pages fix on the 10 previews" },
+    { "owner": "Sunil", "doing": "Plot Care visit photos, GitHub token for the board" },
+    { "owner": "Team", "doing": "Decide address, Bulk Land rate and domains" }
+  ],
+  "sites": [
+    { "match": ["swan-engine-dholerafraud"], "state": "doing", "owner": "Claude", "now": "New check sheet design", "next": "Company Tracker redesign", "waitingOn": null },
+    { "match": ["swan-engine-dholera-company-tracker"], "state": "waiting", "owner": "Claude", "now": "Ledger design, second in line", "next": "Build after Fraud Check", "waitingOn": "Fraud Check redesign" },
+    { "match": ["swan-engine-dholera-nri-desk"], "state": "waiting", "owner": "Claude", "now": "Route map design, third in line", "next": "Build after Company Tracker", "waitingOn": "Company Tracker redesign" },
+    { "match": ["swan-engine-semicon-corridor-living"], "state": "waiting", "owner": "Claude", "now": "Distance strip design, fourth in line", "next": "Build after NRI Desk", "waitingOn": "NRI Desk redesign" },
+    { "match": ["swan-engine-dholera-plot-care"], "state": "waiting", "owner": "Claude and Sunil", "now": "Field report design, fifth in line", "next": "Build with real visit photos", "waitingOn": "Visit photos from Sunil" },
+    { "match": ["swan-engine-dholera-atlas"], "state": "calm", "owner": "Claude", "now": "Running, regular checks", "next": "Nothing planned", "waitingOn": null },
+    { "match": ["swan-engine-dholera-weekly"], "state": "calm", "owner": "Team", "now": "Running", "next": "New issue when the team sends content", "waitingOn": null },
+    { "match": ["swan-engine-dholera-price-index"], "state": "calm", "owner": "Team", "now": "Running", "next": "Update rates when new rates come in", "waitingOn": null },
+    { "match": ["swan-engine-dholera-lothal-trip"], "state": "calm", "owner": "Claude", "now": "Running, regular checks", "next": "Nothing planned", "waitingOn": null },
+    { "match": ["ethique-web-studio"], "state": "waiting", "owner": "Team", "now": "Running", "next": "Fix the office address", "waitingOn": "Ahmedabad or Tapovan decision" },
+    { "match": ["swan-engine-1n7m"], "state": "calm", "owner": "Claude", "now": "Running, regular checks", "next": "Nothing planned", "waitingOn": null },
+    { "match": ["swan-engine-dholeraplotsforsale"], "state": "calm", "owner": "Claude", "now": "Running, regular checks", "next": "Nothing planned", "waitingOn": null },
+    { "match": ["swan-engine-dholerainvestorsguide"], "state": "calm", "owner": "Nobody", "now": "Stays as it is", "next": "No changes by rule", "waitingOn": null },
+    { "match": ["dholera-funnels"], "state": "calm", "owner": "Sunil", "now": "Running, separate repo", "next": "Nothing planned", "waitingOn": null },
+    {
+      "match": [
+        "swan-engine-dholera-build", "swan-engine-dholera-tp-scheme", "swan-engine-dholera-stamp-duty", "swan-engine-dholera-tenders",
+        "swan-engine-dholera-landowner", "swan-engine-dholera-supplier", "swan-engine-dholera-then-and-now", "swan-engine-dholera-resale",
+        "swan-engine-dholera-rera-check", "swan-engine-dholera-bulk-land"
+      ],
+      "state": "waiting", "owner": "Grok", "now": "Preview ready, Gujarati pages being fixed", "next": "Merge and connect a domain", "waitingOn": "Merge order and domain choice"
+    },
+    { "match": ["swan-engine-dholera-airport-guide"], "state": "waiting", "owner": "Claude", "now": "Preview ready", "next": "Merge and connect a domain", "waitingOn": "Domain choice" }
+  ]
+}

@@ -137,7 +137,10 @@ This is an internal table, not a marketing page. Use the web interface guideline
 - Which sites: every public project, plus every `swan-engine-*` Vercel project. Internal tools (`work-board`, `sunil-work-tracker`) and legacy rows are left out. See `isCompanyWebsite` in `src/lib/tv.ts`.
 - Which URL is checked: the live URL if there is one, otherwise the newest READY preview.
 - Up or down: one HEAD request per URL (GET if HEAD is refused), 6 second timeout, cached for about a minute. 2xx and 3xx are Up. 401 and 403 are "Behind login" (Vercel protection), not Down. 404, 5xx, a timeout or a network error are Down.
-- Order: Down first, then a failed last deploy, then a domain that expires within 30 days, then live sites, then previews. Down sites and failed deploys get a red frame.
+- Order: Down first, then live sites with trouble (failed deploy, domain expiring within 30 days, plan state `action`), then live sites, then previews with trouble, then previews. Live sites always come before previews.
+- The globe counts live sites. Only the front of the ring shows names, so labels never pile up.
+- Plan (design C, chosen by Sunil on 24 Dec 2026): each card shows Owner, Now, Next and Waiting on from `src/data/plans.json`, and the card frame and badge follow the plan state: green `calm`, yellow `waiting`, violet `doing`, red `action` (red also for Down or a failed deploy). The strip under the card lists what each owner is doing (`owners` in the same file).
+- To change a plan: edit one row in `src/data/plans.json`, push, and the TV updates after the deploy. `match` holds Vercel project names. A row with a typo is skipped, not fatal. Tests: `src/lib/plans.test.ts`.
 - Domain expiry comes from the domain table in `portfolio.json`.
 - Visitors and leads show "Not set up" and "Not connected" on purpose. They need Vercel Web Analytics on each site and the AiSensy lead count by site tag (steps 2 and 4 of the live tracker plan). Do not fill them with guesses.
 

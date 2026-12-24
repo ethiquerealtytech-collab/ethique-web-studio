@@ -1,0 +1,31 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { PLANS, planFor, readPlans } from "./plans";
+
+test("plans.json loads and every row is valid", () => {
+  assert.ok(PLANS.byProject.size >= 20);
+  assert.ok(PLANS.owners.length >= 1);
+  assert.equal(planFor(["swan-engine-dholerafraud"])?.state, "doing");
+  assert.equal(planFor(["swan-engine-dholera-tenders"])?.owner, "Grok");
+});
+
+test("bad rows are dropped and the first match wins", () => {
+  const plans = readPlans({
+    owners: [{ owner: "A", doing: "x" }, { owner: 3 }],
+    sites: [
+      { match: ["p"], state: "doing", owner: "A", now: "n", next: "x", waitingOn: null },
+      { match: ["p"], state: "calm", owner: "B", now: "n", next: "x", waitingOn: null },
+      { match: ["q"], state: "sleeping", owner: "A", now: "n", next: "x", waitingOn: null },
+    ],
+  });
+  assert.equal(plans.owners.length, 1);
+  assert.equal(planFor(["p"], plans)?.owner, "A");
+  assert.equal(planFor(["q"], plans), null);
+  assert.equal(planFor([null, "missing"], plans), null);
+});
+
+test("garbage file gives empty plans, not a crash", () => {
+  const plans = readPlans("nope");
+  assert.equal(plans.byProject.size, 0);
+  assert.deepEqual(plans.owners, []);
+});

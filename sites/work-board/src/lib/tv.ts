@@ -1,4 +1,5 @@
 import type { BoardFeed, BoardProject, Domain, PreviewDeploy } from "../data/types";
+import { planFor, type SitePlan } from "./plans";
 
 /**
  * Data for the /tv wall screen: one card per company website, with the
@@ -27,6 +28,8 @@ export type TvCard = {
   domainDaysLeft: number | null;
   openPulls: number;
   attention: string | null;
+  /** Who works on this site and what comes next, from src/data/plans.json. */
+  plan: SitePlan | null;
 };
 
 export type TvSummary = {
@@ -126,19 +129,20 @@ export function buildTvCards(feed: BoardFeed, uptime: Map<string, Uptime>, now: 
       domainDaysLeft: daysUntil(domain?.expires ?? null, now),
       openPulls: project.pullRequests.length,
       attention: project.attention,
+      plan: planFor([project.vercelProject, project.id]),
     };
   });
   return sortCards(cards);
 }
 
-/** Down first, then sites that need a look, then live, then preview. */
+/** Down first, then live sites with trouble, then live sites, then previews (trouble first). */
 export function sortCards(cards: TvCard[]): TvCard[] {
   const rank = (c: TvCard) => {
     if (c.uptime.state === "down") return 0;
-    if (c.lastDeploy?.state === "ERROR") return 1;
-    if (c.domainDaysLeft !== null && c.domainDaysLeft < 30) return 2;
-    if (c.stage === "live") return 3;
-    if (c.stage === "preview") return 4;
+    const failed = c.lastDeploy?.state === "ERROR" || c.plan?.state === "action";
+    const expiring = c.domainDaysLeft !== null && c.domainDaysLeft < 30;
+    if (c.stage === "live") return failed || expiring ? 1 : 2;
+    if (c.stage === "preview") return failed ? 3 : 4;
     return 5;
   };
   return [...cards].sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
@@ -157,5 +161,5 @@ export function summarize(cards: TvCard[], feed: BoardFeed): TvSummary {
 
 /** A card needs a red mark when the site is down or its last deploy failed. */
 export function isAlarm(card: TvCard): boolean {
-  return card.uptime.state === "down" || card.lastDeploy?.state === "ERROR";
+  return card.uptime.state === "down" || card.lastDeploy?.state === "ERROR" || card.plan?.state === "action";
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { TvBoard } from "@/components/TvBoard";
 import { getTvData } from "@/lib/tv-feed";
+import { PLANS } from "@/lib/plans";
 
 export const metadata: Metadata = {
   title: "Wall screen",
@@ -27,5 +28,5 @@ export default function TvPage({ searchParams }: { searchParams: Promise<{ refre
 async function TvLoader({ searchParams }: { searchParams: Promise<{ refresh?: string }> }) {
   const params = await searchParams;
   const data = await getTvData(params.refresh === "1");
-  return <TvBoard cards={data.cards} summary={data.summary} checkedAtIst={data.checkedAtIst} />;
+  return <TvBoard cards={data.cards} summary={data.summary} checkedAtIst={data.checkedAtIst} owners={PLANS.owners} />;
 }
