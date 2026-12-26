@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-26",
   "howToEdit": "One row per site. Change now, next, owner or waitingOn and push. state is one of: doing, waiting, calm, action. match lists the Vercel project names the row covers.",
   "owners": [
     {
       "owner": "Claude",
-      "doing": "Live preview on the wall screen, then Plot Care"
+      "doing": "Dholera Daily (news.dsirgyan.com), then Plot Care"
     },
     {
       "owner": "Grok",
@@ -188,6 +188,16 @@
       "now": "Preview ready",
       "next": "Merge and connect a domain",
       "waitingOn": "Domain choice"
+    },
+    {
+      "match": [
+        "swan-engine-dholera-daily"
+      ],
+      "state": "doing",
+      "owner": "Claude",
+      "now": "New daily news site, first build",
+      "next": "Publish checked stories every morning",
+      "waitingOn": "Source links for the morning brief"
     }
   ]
 }
