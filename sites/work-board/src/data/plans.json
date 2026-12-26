@@ -198,6 +198,86 @@
       "now": "New daily news site, first build",
       "next": "Publish checked stories every morning",
       "waitingOn": "Source links for the morning brief"
+    },
+    {
+      "match": [
+        "swan-engine-dholera-city-compare"
+      ],
+      "state": "waiting",
+      "owner": "Grok",
+      "now": "City Compare: preview built, team review",
+      "next": "Gujarati read, then G2",
+      "waitingOn": "Team review and domain choice"
+    },
+    {
+      "match": [
+        "dholera-sites-expressway-trip"
+      ],
+      "state": "waiting",
+      "owner": "Grok",
+      "now": "Expressway Trip: preview built, team review",
+      "next": "Gujarati read, then G2",
+      "waitingOn": "Team review and domain choice"
+    },
+    {
+      "match": [
+        "dholera-sites-govt-plot-scheme"
+      ],
+      "state": "waiting",
+      "owner": "Grok",
+      "now": "Govt Plot Scheme: preview built, team review",
+      "next": "Gujarati read, then G2",
+      "waitingOn": "Team review and domain choice"
+    },
+    {
+      "match": [
+        "dholera-sites-plot-loan"
+      ],
+      "state": "waiting",
+      "owner": "Grok",
+      "now": "Plot Loan: preview built, team review",
+      "next": "Gujarati read, then G2",
+      "waitingOn": "Team review and domain choice"
+    },
+    {
+      "match": [
+        "dholera-sites-registry"
+      ],
+      "state": "waiting",
+      "owner": "Grok",
+      "now": "Registry Day: preview built, team review",
+      "next": "Gujarati read, then G2",
+      "waitingOn": "Team review and domain choice"
+    },
+    {
+      "match": [
+        "dholera-sites-commercial"
+      ],
+      "state": "waiting",
+      "owner": "Grok",
+      "now": "Commercial Plots: preview built, team review",
+      "next": "Gujarati read, then G2",
+      "waitingOn": "Team review and domain choice"
+    },
+    {
+      "match": [
+        "dholera-sites-ground-check"
+      ],
+      "state": "waiting",
+      "owner": "Grok",
+      "now": "Ground Check: preview built, team review",
+      "next": "Gujarati read, then G2",
+      "waitingOn": "Team review and domain choice"
+    },
+    {
+      "match": [
+        "dholera-sites-land-eligibility"
+      ],
+      "state": "waiting",
+      "owner": "Grok",
+      "now": "Who Can Buy This Land: preview built, team review",
+      "next": "Gujarati read, then G2",
+      "waitingOn": "Team review and domain choice"
     }
   ]
 }
