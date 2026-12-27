@@ -151,7 +151,9 @@ function inGroup(card: TvCard, group: Group) {
   return true;
 }
 
-export function TvBoard({ cards: allCards, summary, checkedAtIst, owners }: { cards: TvCard[]; summary: TvSummary; checkedAtIst: string; owners: OwnerLine[] }) {
+export type TvLeads = { today: number; week: number; bySite: Record<string, { today: number; week: number }> } | null;
+
+export function TvBoard({ cards: allCards, summary, checkedAtIst, owners, leads = null }: { cards: TvCard[]; summary: TvSummary; checkedAtIst: string; owners: OwnerLine[]; leads?: TvLeads }) {
   // Tapping a total (Sites, Live, Preview, Down) shows only that group. ?show=live keeps it after a reload.
   const [group, setGroupState] = useState<Group>("all");
   useEffect(() => {
@@ -252,7 +254,14 @@ export function TvBoard({ cards: allCards, summary, checkedAtIst, owners }: { ca
             </button>
           ))}
           <div className="tv-glass tv-off"><span className="tv-total-label">Visitors today</span><span className="tv-total-n">Not set up</span></div>
-          <div className="tv-glass tv-off"><span className="tv-total-label">Leads today</span><span className="tv-total-n">Not connected</span></div>
+          {leads ? (
+            <div className="tv-glass" title="WhatsApp and Call taps on our sites, since midnight India time">
+              <span className="tv-total-label">Leads today</span>
+              <span className="tv-total-n">{leads.today}<span className="tv-ms"> {leads.week} in 7 days</span></span>
+            </div>
+          ) : (
+            <div className="tv-glass tv-off"><span className="tv-total-label">Leads today</span><span className="tv-total-n">Not connected</span></div>
+          )}
         </div>
       </header>
 
@@ -371,6 +380,12 @@ export function TvBoard({ cards: allCards, summary, checkedAtIst, owners }: { ca
                   </dd>
                 </div>
                 <div><dt>Stage</dt><dd>{stageText[card.stage]}</dd></div>
+                {leads ? (
+                  <div>
+                    <dt>Leads</dt>
+                    <dd>{leads.bySite[card.site ?? ""]?.today ?? 0} today<span className="tv-ms"> {leads.bySite[card.site ?? ""]?.week ?? 0} in 7 days</span></dd>
+                  </div>
+                ) : null}
                 <div className="tv-wide"><dt>Last deploy</dt><dd className={card.lastDeploy?.state === "ERROR" ? "tv-bad" : undefined}>{deployText(card)}</dd></div>
                 <div className="tv-wide">
                   <dt>Domain</dt>

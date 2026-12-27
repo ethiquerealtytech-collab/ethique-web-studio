@@ -1,4 +1,5 @@
 import type { BoardFeed, BoardProject, Domain, PreviewDeploy } from "../data/types";
+import { siteSlugFor } from "./leads";
 import { planFor, type SitePlan } from "./plans";
 
 /**
@@ -32,6 +33,8 @@ export type TvCard = {
   plan: SitePlan | null;
   /** Days since the plan row or the site last changed, when work is open (doing or waiting). */
   quietDays: number | null;
+  /** The SITE slug its analytics.js writes to lead_clicks, e.g. "dholera-price-index". */
+  site: string | null;
 };
 
 /** Open work with no plan change and no deploy for this many days turns grey on the wall. */
@@ -163,6 +166,7 @@ export function buildTvCards(feed: BoardFeed, uptime: Map<string, Uptime>, now: 
       attention: project.attention,
       plan,
       quietDays: quietDaysFor(plan, deployAt, now),
+      site: siteSlugFor(project.vercelProject ?? project.id),
     };
   });
   return sortCards(cards);

@@ -147,3 +147,11 @@ This is an internal table, not a marketing page. Use the web interface guideline
 - Visitors and leads show "Not set up" and "Not connected" on purpose. They need Vercel Web Analytics on each site and the AiSensy lead count by site tag (steps 2 and 4 of the live tracker plan). Do not fill them with guesses.
 
 `/tv` sits behind the password gate when `WORK_BOARD_PASSWORD` is set. Tests: `src/lib/tv.test.ts`.
+
+### Leads and quiet work on the wall screen (27 Dec 2026)
+
+- **Leads today.** Each live Dholera site's `analytics.js` writes one row to Supabase `public.lead_clicks` (site slug, `whatsapp` or `call`, page path, time) when someone taps WhatsApp or Call. No name, phone or IP is stored. Sites can insert, never read. Only active `board_members` can read, so `/tv` reads with the viewer's own session cookie (`src/lib/leads.ts`, `src/app/tv/page.tsx`). Counts: since midnight India time, and the last 7 days. If the read fails the tile says "Not connected", never a made-up 0.
+- These are taps, not sent messages. The AiSensy WhatsApp number (+91 98703 75378) is not the number on the sites (+91 85951 11222), so AiSensy cannot count site leads until the team picks one number.
+- Card slug: `swan-engine-<x>` maps to `<x>`, `dholera-sites-<x>` maps to `dholera-<x>`, the same as `SITE` in each `analytics.js`.
+- **Quiet work.** A card goes grey with "No change for N days" when its plan is `doing` or `waiting` and neither the plan row (`updated` in `plans.json`, else the file date) nor the last deploy changed for 3 days. Set `updated` on a row when you change it.
+- `dholera-sites-*` Vercel projects (the second site repo, made when swan-engine hit 25 projects) count as company websites, like `swan-engine-*`.

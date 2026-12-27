@@ -95,7 +95,7 @@ test("Vercel project names read as plain words, domains stay", () => {
 
 test("live sites come before previews, even a preview with an old failed deploy", async () => {
   const { sortCards } = await import("./tv");
-  const base = { url: null, uptime: { state: "up" as const, httpStatus: 200, ms: 1 }, phase: null, domain: null, domainExpires: null, domainDaysLeft: null, openPulls: 0, attention: null, plan: null, quietDays: null };
+  const base = { url: null, uptime: { state: "up" as const, httpStatus: 200, ms: 1 }, phase: null, domain: null, domainExpires: null, domainDaysLeft: null, openPulls: 0, attention: null, plan: null, quietDays: null, site: null };
   const cards = sortCards([
     { ...base, id: "p", name: "A preview", stage: "preview", lastDeploy: { state: "ERROR", when: null, branch: "main" } },
     { ...base, id: "l", name: "Z live", stage: "live", lastDeploy: { state: "READY", when: null, branch: "main" } },
