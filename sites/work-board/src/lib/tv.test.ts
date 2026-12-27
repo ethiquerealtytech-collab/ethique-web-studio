@@ -123,10 +123,10 @@ test("open work goes quiet after 3 days with no plan change and no deploy", () =
 });
 
 test("cards carry quietDays and isQuiet uses the 3 day line", () => {
-  const p = project({ id: "q", name: "swan-engine-dholera-daily", scope: "internal", vercelProject: "swan-engine-dholera-daily",
+  const p = project({ id: "q", name: "dholera-sites-plot-tax", scope: "internal", vercelProject: "dholera-sites-plot-tax",
     production: { state: "READY", commitSha: null, commitShort: null, deployedAt: "2026-12-10T10:00:00Z", deployedAtIst: null, url: null } });
   const [card] = buildTvCards(feed([p]), new Map(), Date.UTC(2026, 11, 27, 12));
-  assert.ok(card.plan, "plans.json has a row for swan-engine-dholera-daily");
+  assert.equal(card.plan?.state, "waiting", "plans.json has a waiting row for dholera-sites-plot-tax");
   assert.equal(typeof card.quietDays, "number");
   assert.equal(isQuiet({ ...card, quietDays: 3 }), true);
   assert.equal(isQuiet({ ...card, quietDays: 2 }), false);
