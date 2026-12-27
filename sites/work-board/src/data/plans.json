@@ -278,6 +278,96 @@
       "now": "Who Can Buy This Land: preview built, team review",
       "next": "Gujarati read, then G2",
       "waitingOn": "Team review and domain choice"
+    },
+    {
+      "match": [
+        "dholera-sites-village-check"
+      ],
+      "state": "waiting",
+      "owner": "Grok",
+      "now": "Village Name Check: Batch 5 preview built, team review",
+      "next": "Gujarati read, then G2",
+      "waitingOn": "Team review and domain choice"
+    },
+    {
+      "match": [
+        "dholera-sites-plot-tax"
+      ],
+      "state": "waiting",
+      "owner": "Grok",
+      "now": "Plot Sale Tax: Batch 5 preview built, team review",
+      "next": "Gujarati read, then G2",
+      "waitingOn": "Team review and domain choice"
+    },
+    {
+      "match": [
+        "dholera-sites-utilities"
+      ],
+      "state": "waiting",
+      "owner": "Grok",
+      "now": "Utilities Readiness: Batch 5 preview built, team review",
+      "next": "Gujarati read, then G2",
+      "waitingOn": "Team review and domain choice"
+    },
+    {
+      "match": [
+        "dholera-sites-amenities"
+      ],
+      "state": "waiting",
+      "owner": "Grok",
+      "now": "Civic Amenities: Batch 5 preview built, team review",
+      "next": "Gujarati read, then G2",
+      "waitingOn": "Team review and domain choice"
+    },
+    {
+      "match": [
+        "dholera-sites-mutation"
+      ],
+      "state": "waiting",
+      "owner": "Grok",
+      "now": "Mutation After Registry: Batch 5 preview built, team review",
+      "next": "Gujarati read, then G2",
+      "waitingOn": "Team review and domain choice"
+    },
+    {
+      "match": [
+        "dholera-sites-varsai"
+      ],
+      "state": "waiting",
+      "owner": "Grok",
+      "now": "Varsai and Inheritance: Batch 5 preview built, team review",
+      "next": "Gujarati read, then G2",
+      "waitingOn": "Team review and domain choice"
+    },
+    {
+      "match": [
+        "dholera-sites-title-chain"
+      ],
+      "state": "waiting",
+      "owner": "Grok",
+      "now": "Index-2 and EC Reader: Batch 5 preview built, team review",
+      "next": "Gujarati read, then G2",
+      "waitingOn": "Team review and domain choice"
+    },
+    {
+      "match": [
+        "dholera-sites-rtloc"
+      ],
+      "state": "waiting",
+      "owner": "Grok",
+      "now": "RT-LOC Certificate: Batch 5 preview built, team review",
+      "next": "Gujarati read, then G2",
+      "waitingOn": "Team review and domain choice"
+    },
+    {
+      "match": [
+        "dholera-sites-deed-types"
+      ],
+      "state": "waiting",
+      "owner": "Grok",
+      "now": "Title Document Types: Batch 5 preview built, team review",
+      "next": "Gujarati read, then G2",
+      "waitingOn": "Team review and domain choice"
     }
   ]
 }
