@@ -248,6 +248,11 @@ h3 { font-size: 16px; margin: 0 0 8px; font-weight: 600; }
 .tv-flag-doing { background: #c9bfff; color: #1e1553; }
 .tv-flag-waiting { background: #f3d27a; color: #3d2a00; }
 .tv-flag-calm { background: #9fe6c0; color: #0a3a22; }
+/* Open work with no plan change and no deploy for 3+ days: grey it so stuck work stands out. */
+.tv-quiet { filter: grayscale(0.85); border-color: rgba(170, 170, 180, 0.6); }
+.tv-quiet .tv-flag-quiet { filter: none; }
+.tv-flag-quiet { background: #d4d4d8; color: #27272a; margin-left: 8px; }
+.tv-node-quiet { filter: grayscale(1); opacity: 0.75; }
 .tv-plan { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 28px; margin: 0 0 clamp(12px, 1.6vw, 20px); padding-bottom: clamp(12px, 1.6vw, 20px); border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
 .tv-plan dt { color: #b4bfd6; font-size: 13px; }
 .tv-plan dd { margin: 4px 0 0; font-size: clamp(16px, 1.5vw, 24px); font-weight: 600; line-height: 1.25; }

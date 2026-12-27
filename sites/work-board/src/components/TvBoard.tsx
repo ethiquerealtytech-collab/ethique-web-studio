@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { TvCard, TvSummary } from "@/lib/tv";
+import { isQuiet, type TvCard, type TvSummary } from "@/lib/tv";
 import type { OwnerLine, PlanState } from "@/lib/plans";
 
 const ROTATE_MS = 10_000;
@@ -311,13 +311,13 @@ export function TvBoard({ cards: allCards, summary, checkedAtIst, owners }: { ca
                 <li key={c.id} style={style} className="tv-node-wrap">
                   <button
                     type="button"
-                    className={`tv-node tv-node-${c.uptime.state}${isAlarm(c) ? " tv-node-alarm" : ""}${i === index ? " tv-node-on" : ""}`}
+                    className={`tv-node tv-node-${c.uptime.state}${isAlarm(c) ? " tv-node-alarm" : ""}${isQuiet(c) ? " tv-node-quiet" : ""}${i === index ? " tv-node-on" : ""}`}
                     aria-current={i === index ? "true" : undefined}
                     onClick={() => setIndex(i)}
                   >
                     <span className="tv-dot" aria-hidden="true" />
                     <span className="tv-node-label">{c.name}</span>
-                    <span className="sr-only">, {uptimeText[c.uptime.state]}</span>
+                    <span className="sr-only">, {uptimeText[c.uptime.state]}{isQuiet(c) ? `, no change for ${c.quietDays} days` : ""}</span>
                   </button>
                 </li>
               );
@@ -326,10 +326,11 @@ export function TvBoard({ cards: allCards, summary, checkedAtIst, owners }: { ca
         </div>
 
         {card ? (
-          <section className={`tv-card tv-glass tv-tone-${cardTone}`} aria-labelledby="tv-card-name" key={card.id}>
+          <section className={`tv-card tv-glass tv-tone-${cardTone}${isQuiet(card) ? " tv-quiet" : ""}`} aria-labelledby="tv-card-name" key={card.id}>
             <p className="tv-pos">
               {index + 1} of {count}
               <span className={`tv-flag tv-flag-${cardTone}`}>{planText[cardTone]}</span>
+              {isQuiet(card) ? <span className="tv-flag tv-flag-quiet">No change for {card.quietDays} days</span> : null}
             </p>
             <h2 id="tv-card-name">{card.name}</h2>
             <p className="tv-host">

@@ -13,11 +13,13 @@ export type SitePlan = {
   now: string;
   next: string;
   waitingOn: string | null;
+  /** Day the row was last changed (YYYY-MM-DD). Falls back to the file's "updated". */
+  updated: string | null;
 };
 
 export type OwnerLine = { owner: string; doing: string };
 
-type PlanRow = SitePlan & { match: string[] };
+type PlanRow = Omit<SitePlan, "updated"> & { match: string[]; updated?: string };
 type PlansFile = { updated: string; owners: OwnerLine[]; sites: PlanRow[] };
 
 const STATES: PlanState[] = ["doing", "waiting", "calm", "action"];
@@ -32,7 +34,8 @@ function isRow(value: unknown): value is PlanRow {
     typeof row.owner === "string" &&
     typeof row.now === "string" &&
     typeof row.next === "string" &&
-    (row.waitingOn === null || typeof row.waitingOn === "string")
+    (row.waitingOn === null || typeof row.waitingOn === "string") &&
+    (row.updated === undefined || typeof row.updated === "string")
   );
 }
 
@@ -40,9 +43,10 @@ function isRow(value: unknown): value is PlanRow {
 export function readPlans(raw: unknown): { updated: string; owners: OwnerLine[]; byProject: Map<string, SitePlan> } {
   const file = (raw && typeof raw === "object" ? raw : {}) as Partial<PlansFile>;
   const byProject = new Map<string, SitePlan>();
+  const fileDate = typeof file.updated === "string" ? file.updated : null;
   for (const row of Array.isArray(file.sites) ? file.sites : []) {
     if (!isRow(row)) continue;
-    const plan: SitePlan = { state: row.state, owner: row.owner, now: row.now, next: row.next, waitingOn: row.waitingOn };
+    const plan: SitePlan = { state: row.state, owner: row.owner, now: row.now, next: row.next, waitingOn: row.waitingOn, updated: row.updated ?? fileDate };
     for (const key of row.match) if (!byProject.has(key)) byProject.set(key, plan);
   }
   const owners = (Array.isArray(file.owners) ? file.owners : []).filter(

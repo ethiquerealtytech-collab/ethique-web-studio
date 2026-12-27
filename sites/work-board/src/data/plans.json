@@ -193,11 +193,12 @@
       "match": [
         "swan-engine-dholera-daily"
       ],
-      "state": "doing",
+      "state": "calm",
       "owner": "Claude",
-      "now": "New daily news site, first build",
-      "next": "Publish checked stories every morning",
-      "waitingOn": "Source links for the morning brief"
+      "now": "Daily brief runs by itself: brief JSON, checks, Supabase, rebuild",
+      "next": "Grok adds a brief each morning",
+      "waitingOn": null,
+      "updated": "2026-12-27"
     },
     {
       "match": [
@@ -207,7 +208,8 @@
       "owner": "Grok",
       "now": "City Compare: preview built, team review",
       "next": "Gujarati read, then G2",
-      "waitingOn": "Team review and domain choice"
+      "waitingOn": "Team review and domain choice",
+      "updated": "2026-12-27"
     },
     {
       "match": [
@@ -217,7 +219,8 @@
       "owner": "Grok",
       "now": "Expressway Trip: preview built, team review",
       "next": "Gujarati read, then G2",
-      "waitingOn": "Team review and domain choice"
+      "waitingOn": "Team review and domain choice",
+      "updated": "2026-12-27"
     },
     {
       "match": [
@@ -227,7 +230,8 @@
       "owner": "Grok",
       "now": "Govt Plot Scheme: preview built, team review",
       "next": "Gujarati read, then G2",
-      "waitingOn": "Team review and domain choice"
+      "waitingOn": "Team review and domain choice",
+      "updated": "2026-12-27"
     },
     {
       "match": [
@@ -237,7 +241,8 @@
       "owner": "Grok",
       "now": "Plot Loan: preview built, team review",
       "next": "Gujarati read, then G2",
-      "waitingOn": "Team review and domain choice"
+      "waitingOn": "Team review and domain choice",
+      "updated": "2026-12-27"
     },
     {
       "match": [
@@ -247,7 +252,8 @@
       "owner": "Grok",
       "now": "Registry Day: preview built, team review",
       "next": "Gujarati read, then G2",
-      "waitingOn": "Team review and domain choice"
+      "waitingOn": "Team review and domain choice",
+      "updated": "2026-12-27"
     },
     {
       "match": [
@@ -257,7 +263,8 @@
       "owner": "Grok",
       "now": "Commercial Plots: preview built, team review",
       "next": "Gujarati read, then G2",
-      "waitingOn": "Team review and domain choice"
+      "waitingOn": "Team review and domain choice",
+      "updated": "2026-12-27"
     },
     {
       "match": [
@@ -267,7 +274,8 @@
       "owner": "Grok",
       "now": "Ground Check: preview built, team review",
       "next": "Gujarati read, then G2",
-      "waitingOn": "Team review and domain choice"
+      "waitingOn": "Team review and domain choice",
+      "updated": "2026-12-27"
     },
     {
       "match": [
@@ -277,7 +285,8 @@
       "owner": "Grok",
       "now": "Who Can Buy This Land: preview built, team review",
       "next": "Gujarati read, then G2",
-      "waitingOn": "Team review and domain choice"
+      "waitingOn": "Team review and domain choice",
+      "updated": "2026-12-27"
     },
     {
       "match": [
@@ -287,7 +296,8 @@
       "owner": "Grok",
       "now": "Village Name Check: Batch 5 preview built, team review",
       "next": "Gujarati read, then G2",
-      "waitingOn": "Team review and domain choice"
+      "waitingOn": "Team review and domain choice",
+      "updated": "2026-12-27"
     },
     {
       "match": [
@@ -297,7 +307,8 @@
       "owner": "Grok",
       "now": "Plot Sale Tax: Batch 5 preview built, team review",
       "next": "Gujarati read, then G2",
-      "waitingOn": "Team review and domain choice"
+      "waitingOn": "Team review and domain choice",
+      "updated": "2026-12-27"
     },
     {
       "match": [
@@ -307,7 +318,8 @@
       "owner": "Grok",
       "now": "Utilities Readiness: Batch 5 preview built, team review",
       "next": "Gujarati read, then G2",
-      "waitingOn": "Team review and domain choice"
+      "waitingOn": "Team review and domain choice",
+      "updated": "2026-12-27"
     },
     {
       "match": [
@@ -317,7 +329,8 @@
       "owner": "Grok",
       "now": "Civic Amenities: Batch 5 preview built, team review",
       "next": "Gujarati read, then G2",
-      "waitingOn": "Team review and domain choice"
+      "waitingOn": "Team review and domain choice",
+      "updated": "2026-12-27"
     },
     {
       "match": [
@@ -327,7 +340,8 @@
       "owner": "Grok",
       "now": "Mutation After Registry: Batch 5 preview built, team review",
       "next": "Gujarati read, then G2",
-      "waitingOn": "Team review and domain choice"
+      "waitingOn": "Team review and domain choice",
+      "updated": "2026-12-27"
     },
     {
       "match": [
@@ -337,7 +351,8 @@
       "owner": "Grok",
       "now": "Varsai and Inheritance: Batch 5 preview built, team review",
       "next": "Gujarati read, then G2",
-      "waitingOn": "Team review and domain choice"
+      "waitingOn": "Team review and domain choice",
+      "updated": "2026-12-27"
     },
     {
       "match": [
@@ -347,7 +362,8 @@
       "owner": "Grok",
       "now": "Index-2 and EC Reader: Batch 5 preview built, team review",
       "next": "Gujarati read, then G2",
-      "waitingOn": "Team review and domain choice"
+      "waitingOn": "Team review and domain choice",
+      "updated": "2026-12-27"
     },
     {
       "match": [
@@ -357,7 +373,8 @@
       "owner": "Grok",
       "now": "RT-LOC Certificate: Batch 5 preview built, team review",
       "next": "Gujarati read, then G2",
-      "waitingOn": "Team review and domain choice"
+      "waitingOn": "Team review and domain choice",
+      "updated": "2026-12-27"
     },
     {
       "match": [
@@ -367,7 +384,8 @@
       "owner": "Grok",
       "now": "Title Document Types: Batch 5 preview built, team review",
       "next": "Gujarati read, then G2",
-      "waitingOn": "Team review and domain choice"
+      "waitingOn": "Team review and domain choice",
+      "updated": "2026-12-27"
     }
   ]
 }

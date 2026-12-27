@@ -1,3 +1,4 @@
+import { isSiteProjectName } from "./tv";
 import type {
   AttentionItem,
   BoardFeed,
@@ -301,7 +302,7 @@ function applyVercelDomains(projects: BoardProject[], vercelProjects: Normalized
     const unknown = project.attention === "check" && project.happening === UNKNOWN_PROJECT;
     if (!domain) {
       // A swan-engine site with no domain is a normal preview, not a problem.
-      if (unknown && vercel.name.startsWith("swan-engine-")) {
+      if (unknown && isSiteProjectName(vercel.name)) {
         project.attention = null;
         project.status = "check";
         project.happening = "Preview on Vercel. No domain yet.";

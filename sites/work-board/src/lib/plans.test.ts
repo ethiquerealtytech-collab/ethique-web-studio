@@ -29,3 +29,11 @@ test("garbage file gives empty plans, not a crash", () => {
   assert.equal(plans.byProject.size, 0);
   assert.deepEqual(plans.owners, []);
 });
+
+test("a row's own updated date wins, else the file date", async () => {
+  const { readPlans } = await import("./plans");
+  const base = { state: "doing", owner: "A", now: "n", next: "x", waitingOn: null };
+  const out = readPlans({ updated: "2026-12-20", owners: [], sites: [{ ...base, match: ["a"], updated: "2026-12-25" }, { ...base, match: ["b"] }] });
+  assert.equal(out.byProject.get("a")?.updated, "2026-12-25");
+  assert.equal(out.byProject.get("b")?.updated, "2026-12-20");
+});
