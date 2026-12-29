@@ -5,14 +5,14 @@ import { Reveal } from "@/components/Reveal";
 import type { V2Copy } from "@/data/v2Copy";
 import { planZones } from "@/data/v2Media";
 
-const PLAN_WEBP = "/v2/dholera-smart-plan-clean.webp";
-const PLAN_PNG = "/v2/dholera-smart-plan-clean.png";
-// The old plan image came from the internet and is not the official DSIR map (Sync Up, 28 Dec 2026).
-// Keep this false until the official DSIRDA/DICDL file is added under public/v2 with its source line.
-const SHOW_PLAN_IMAGE = false;
+const PLAN_WEBP = "/v2/dholera-sir-schematic.webp";
+const PLAN_PNG = "/v2/dholera-sir-schematic.jpg";
+// Schematic drawn from DSIRDA figures and labelled "Not the official map" (checked 29 Dec 2026).
+// Set to false to fall back to the note and official link only.
+const SHOW_PLAN_IMAGE = true;
 const OFFICIAL_SITE = "https://dholera.gujarat.gov.in/";
-const PLAN_W = 1376;
-const PLAN_H = 768;
+const PLAN_W = 2560;
+const PLAN_H = 1446;
 
 type Props = {
   copy: V2Copy;
@@ -126,6 +126,15 @@ export function MasterPlan({ copy }: Props) {
                 </li>
               ))}
             </ul>
+            <p className="mt-5 text-sm leading-relaxed text-forest/75">{copy.planCheckNote}</p>
+            <a
+              className="plan-official-link mt-4 inline-flex min-h-11 items-center border border-forest px-5 text-sm text-forest"
+              href={OFFICIAL_SITE}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {copy.planOfficialCta}
+            </a>
           </div>
         </div>
       </div>
