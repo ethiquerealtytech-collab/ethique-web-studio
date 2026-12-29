@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -35,7 +34,7 @@ export function HeroBrand({ locale = "en" }: Props) {
             return;
           }
 
-          gsap.set(".hero-enter-logo, .hero-enter-line", { autoAlpha: 0, y: 18 });
+          gsap.set(".hero-enter-line", { autoAlpha: 0, y: 18 });
 
           const tl = gsap.timeline({
             defaults: { ease: "power2.out" },
@@ -44,19 +43,8 @@ export function HeroBrand({ locale = "en" }: Props) {
             },
           });
 
-          tl.to(".hero-enter-logo", {
-            autoAlpha: 1,
-            y: 0,
-            duration: 1.05,
-          }).to(
-            ".hero-enter-line",
-            {
-              autoAlpha: 1,
-              y: 0,
-              duration: 0.95,
-            },
-            "-=0.62",
-          );
+          // The logo lives in the nav only (one logo per screen, Grok/Sunil 29 Dec 2026).
+          tl.to(".hero-enter-line", { autoAlpha: 1, y: 0, duration: 0.95, delay: 0.2 });
         },
       );
 
@@ -72,16 +60,6 @@ export function HeroBrand({ locale = "en" }: Props) {
     >
       <div className="pointer-events-auto max-w-xl">
         <h1 className="sr-only">{t.h1}</h1>
-        <div className="hero-enter hero-enter-logo relative mb-8 h-28 w-72 md:h-36 md:w-[28rem]">
-          <Image
-            src="/logo-hero.png"
-            alt={t.logoAlt}
-            fill
-            sizes="448px"
-            className="object-contain object-left"
-            priority
-          />
-        </div>
         <p className="hero-enter hero-enter-line max-w-md font-sans text-base leading-relaxed text-cream/90 md:text-lg">
           {t.heroLine}
         </p>
