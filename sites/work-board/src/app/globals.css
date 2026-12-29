@@ -318,3 +318,5 @@ h3 { font-size: 16px; margin: 0 0 8px; font-weight: 600; }
 .meeting h3 { margin: 16px 0 6px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
 .meeting ul { margin: 0; padding-left: 20px; line-height: 1.55; }
 .meeting-steps { min-width: 560px; }
+.meeting-topic + .meeting-topic { margin-top: 10px; }
+.meeting-topic-head { margin: 0 0 4px; font-weight: 600; }

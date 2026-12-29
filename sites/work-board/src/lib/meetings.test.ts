@@ -33,3 +33,13 @@ test("readMeetings sorts newest first and lists broken files", () => {
 test("readMeetings returns empty when the folder is missing", () => {
   assert.deepEqual(readMeetings("/nope/meetings"), { meetings: [], problems: [] });
 });
+
+test("parseMeeting reads grouped topics and the seeded 28 Dec file", async () => {
+  const { readFileSync } = await import("node:fs");
+  const raw = JSON.parse(readFileSync(new URL("../../meetings/2026-12-28.json", import.meta.url), "utf8"));
+  const { meeting, problem } = parseMeeting(raw, "2026-12-28.json");
+  assert.equal(problem, null);
+  assert.equal(meeting?.topics[0].heading, "Numbers and brand structure");
+  assert.ok((meeting?.nextSteps.length ?? 0) >= 10);
+  assert.equal(meeting?.time, "4:41 PM - 5:18 PM IST");
+});

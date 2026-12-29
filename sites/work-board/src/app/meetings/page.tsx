@@ -40,11 +40,22 @@ export default function MeetingsPage() {
                   <time dateTime={m.date}>{meetingDateText(m.date)}</time>
                   <span className="meeting-title">{m.title}</span>
                 </h2>
-                {m.attendees.length ? <p className="muted">With {m.attendees.join(", ")}</p> : null}
+                {m.time || m.attendees.length ? (
+                  <p className="muted">
+                    {m.time ? m.time : null}
+                    {m.time && m.attendees.length ? " · " : null}
+                    {m.attendees.length ? `With ${m.attendees.join(", ")}` : null}
+                  </p>
+                ) : null}
                 {m.topics.length ? (
                   <>
                     <h3>Talked about</h3>
-                    <ul>{m.topics.map((t) => <li key={t}>{t}</li>)}</ul>
+                    {m.topics.map((g, i) => (
+                      <div key={`${g.heading}-${i}`} className="meeting-topic">
+                        {g.heading ? <p className="meeting-topic-head">{g.heading}</p> : null}
+                        <ul>{g.points.map((pt) => <li key={pt}>{pt}</li>)}</ul>
+                      </div>
+                    ))}
                   </>
                 ) : null}
                 {m.decisions.length ? (

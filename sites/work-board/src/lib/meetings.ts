@@ -6,12 +6,14 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
+export type TopicGroup = { heading: string; points: string[] };
 export type NextStep = { task: string; owner: string; due: string | null };
 export type Meeting = {
   date: string;
   title: string;
+  time: string | null;
   attendees: string[];
-  topics: string[];
+  topics: TopicGroup[];
   decisions: string[];
   nextSteps: NextStep[];
   file: string;
@@ -27,6 +29,22 @@ export function parseMeeting(raw: unknown, file: string): { meeting: Meeting | n
   const r = raw as Record<string, unknown>;
   if (!isDate(r.date)) return { meeting: null, problem: `${file}: "date" must be YYYY-MM-DD` };
   if (typeof r.title !== "string" || !r.title.trim()) return { meeting: null, problem: `${file}: "title" is missing` };
+  // Topics may be plain lines or { heading, points } groups.
+  const topics: TopicGroup[] = [];
+  if (Array.isArray(r.topics)) {
+    for (const t of r.topics) {
+      if (typeof t === "string" && t.trim()) {
+        const last = topics[topics.length - 1];
+        if (last && last.heading === "") last.points.push(t.trim());
+        else topics.push({ heading: "", points: [t.trim()] });
+      } else if (t && typeof t === "object") {
+        const o = t as Record<string, unknown>;
+        const points = strings(o.points);
+        const heading = typeof o.heading === "string" ? o.heading.trim() : "";
+        if (heading || points.length) topics.push({ heading, points });
+      }
+    }
+  }
   const stepsRaw = r.next_steps ?? r.nextSteps;
   const nextSteps: NextStep[] = Array.isArray(stepsRaw)
     ? stepsRaw
@@ -48,8 +66,9 @@ export function parseMeeting(raw: unknown, file: string): { meeting: Meeting | n
     meeting: {
       date: r.date,
       title: r.title.trim(),
+      time: typeof r.time === "string" && r.time.trim() ? r.time.trim() : null,
       attendees: strings(r.attendees),
-      topics: strings(r.topics),
+      topics,
       decisions: strings(r.decisions),
       nextSteps,
       file,
