@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState, useSyncExternalStore } from "react";
+import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { heroMediaSlides } from "@/data/heroMedia";
@@ -18,44 +18,11 @@ const KEN_BURNS = [
   { from: { scale: 1.14, xPercent: -1.5, yPercent: -1 }, to: { scale: 1.08, xPercent: 1.5, yPercent: 2 } },
 ] as const;
 
-type Props = {
-  pauseLabel: string;
-  playLabel: string;
-};
-
 /** Full-bleed hero: the Dholera ground film, muted, looping when it is the only slide. */
-export function HeroBackdrop({ pauseLabel, playLabel }: Props) {
+// No pause button on the hero (Sunil, 29 Dec 2026): the film plays muted on its own.
+// Visitors who ask for reduced motion get the still poster, set in the matchMedia block below.
+export function HeroBackdrop() {
   const rootRef = useRef<HTMLDivElement>(null);
-  const [paused, setPaused] = useState<boolean | null>(null);
-  const reduced = useSyncExternalStore(
-    (onChange) => {
-      const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-      media.addEventListener("change", onChange);
-      return () => media.removeEventListener("change", onChange);
-    },
-    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-    () => false,
-  );
-  const filmPaused = paused === null ? reduced : paused;
-
-  const toggleFilm = () => {
-    const root = rootRef.current;
-    const video = root?.querySelector("video");
-    if (!video) return;
-    if (video.paused) {
-      const play = video.play();
-      setPaused(false);
-      if (play && typeof play.catch === "function") {
-        play.catch(() => setPaused(true));
-      }
-      return;
-    }
-    video.pause();
-    root?.querySelectorAll("[data-hero-media]").forEach((el) => {
-      gsap.killTweensOf(el);
-    });
-    setPaused(true);
-  };
 
   useGSAP(
     () => {
@@ -314,14 +281,6 @@ export function HeroBackdrop({ pauseLabel, playLabel }: Props) {
       <div className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(115deg,rgba(11,35,25,0.5)_0%,rgba(15,51,38,0.22)_48%,rgba(15,51,38,0.08)_100%)]" />
       <div className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(to_top,rgba(11,35,25,0.86)_0%,rgba(11,35,25,0.55)_34%,rgba(11,35,25,0.16)_62%,transparent_78%)]" />
     </div>
-    <button
-      type="button"
-      className="hero-film-btn"
-      aria-pressed={filmPaused}
-      onClick={toggleFilm}
-    >
-      {filmPaused ? playLabel : pauseLabel}
-    </button>
     </div>
   );
 }
