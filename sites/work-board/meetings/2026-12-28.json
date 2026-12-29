@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-28",
+  "title": "Sync Up - Websites",
+  "time": "4:41 PM - 5:18 PM IST",
+  "attendees": ["Ashish Gupta", "Vaibhav Gupta", "Sunil (Dholera Tech)"],
+  "topics": [
+    {"heading": "Numbers and brand structure", "points": [
+      "8595 number stays for personal, product and inquiry work. Vaibhav gets a separate number for dholera.com leads.",
+      "Official company number expected in 15-20 days; 8595 will be updated on all sites at once.",
+      "Ethique Realty and DSIR Gyan are one company: DSIR Gyan for consulting, ethiquerealty.com for Ethique Realty.",
+      "Generic Dholera information needs its own site, lightly linked to the Ethique Realty site."
+    ]},
+    {"heading": "Websites and Google visibility", "points": [
+      "Ethique Realty dropped from Google results after a few days (6 organic clicks). Google Business Profile registration should help.",
+      "Old generic photos on ethiquerealty.com need replacing after layout and location are final.",
+      "Current Dholera map is from the internet, not the official DSIR map, and will be replaced.",
+      "'Project Highlights' heading does not fit; some items and text are wrong.",
+      "Remaining sites need click-hook offers and project pages, plus neutral industrial, farmhouse and warehouse land pages."
+    ]},
+    {"heading": "Product pre-launch", "points": [
+      "Pre-launch target 15-25 days, likely end of January. Whole land process takes up to 4 months.",
+      "Pre-launch will not be heavily marketed; first buyers are internal investors.",
+      "Masterclass is not a priority right now."
+    ]},
+    {"heading": "Payments, booking and brokers", "points": [
+      "Zero cash. All payments online and on the books.",
+      "Booking system via a Hyderabad CRM company; booking app later.",
+      "Weekly broker commission in proportion to buyer payments is a 2-3 month item."
+    ]},
+    {"heading": "Leads and pre-sales", "points": [
+      "Lead ad campaigns start after product pre-launch. Till then, sites bring leads through SEO and short boosting.",
+      "Pre-sales staff will be added one per week as leads grow, up to 8."
+    ]}
+  ],
+  "decisions": [
+    "First priority: build ethiquerealty.com properly.",
+    "Zero cash transactions.",
+    "Lead campaigns start after pre-launch.",
+    "Booking app and broker commission system are 2-3 month items."
+  ],
+  "next_steps": [
+    {"task": "Register Ethique Realty on Google Business Profile", "owner": "Vaibhav Gupta"},
+    {"task": "Update 8595 number on all sites once official number is ready", "owner": "Vaibhav Gupta"},
+    {"task": "Share linking domain for Spade on Investment", "owner": "Vaibhav Gupta"},
+    {"task": "Replace the internet map with the official DSIR map", "owner": "Vaibhav Gupta"},
+    {"task": "Check which filters were used on the pottery retreat ad campaign", "owner": "Vaibhav Gupta"},
+    {"task": "Arrange official number, office photos and location pin", "owner": "Ashish Gupta"},
+    {"task": "Get animated location map and a designer for gate, park and villa renders", "owner": "Ashish Gupta"},
+    {"task": "Share architect layout and authority-approved plan", "owner": "Ashish Gupta"},
+    {"task": "Add click-hook offers, project pages and neutral land pages on remaining sites", "owner": "Website team"},
+    {"task": "Watch Dholera videos to build knowledge for content", "owner": "Sunil"}
+  ],
+  "internal_only": true
+}
