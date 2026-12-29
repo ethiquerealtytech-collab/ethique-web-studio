@@ -4,6 +4,9 @@ export type V2Copy = {
   planMark: string;
   planTitle: string;
   planLead: string;
+  planPendingLead: string;
+  planPendingNote: string;
+  planOfficialCta: string;
   planExpand: string;
   planClose: string;
   planZoomIn: string;
@@ -26,6 +29,11 @@ const en: V2Copy = {
   planTitle: "Dholera Smart City Master Plan",
   planLead:
     "Colour zones for the airport, expressway, solar park, freight, and the first activation areas. Tap the plan to read each zone up close.",
+  planPendingLead:
+    "The official Development Plan for Dholera SIR is published by DSIRDA and DICDL. We are adding that official map here, with its source.",
+  planPendingNote:
+    "Until it is up, read the Final Development Plan, the villages map and the TP scheme maps on the official Dholera site, under Development Plan.",
+  planOfficialCta: "Open the official Dholera site",
   planExpand: "Tap to expand",
   planClose: "Close",
   planZoomIn: "Zoom in",
@@ -45,7 +53,7 @@ const en: V2Copy = {
   visionAlt:
     "Illustrative golden-hour aerial of the Dholera SIR corridor, with expressway, solar park, construction, and the airport belt",
   disclaimer:
-    "Figures on this page, including ₹20 lakh crore for the corridor and ₹1 lakh crore for the Tata plant, are projected numbers quoted in meetings. They are not a promise of return. Title, NA use, and plan approval have to be read on the papers before you commit. The master plan is a colour layout for orientation. The warm-light picture is an illustrative vision of the Dholera SIR corridor, not a photograph of one plot.",
+    "Figures on this page, including ₹20 lakh crore for the corridor and ₹1 lakh crore for the Tata plant, are projected numbers quoted in meetings. They are not a promise of return. Title, NA use, and plan approval have to be read on the papers before you commit. The warm-light picture is an illustrative vision of the Dholera SIR corridor, not a photograph of one plot.",
 };
 
 const hi: V2Copy = {
@@ -53,6 +61,11 @@ const hi: V2Copy = {
   planTitle: "धोलेरा स्मार्ट सिटी मास्टर प्लान",
   planLead:
     "एयरपोर्ट, एक्सप्रेसवे, सोलर पार्क, फ्रेट और पहले एक्टिवेशन एरिया के रंगीन ज़ोन। हर ज़ोन पास से देखने के लिए प्लान पर टैप करें।",
+  planPendingLead:
+    "धोलेरा SIR का आधिकारिक डेवलपमेंट प्लान DSIRDA और DICDL जारी करते हैं। वही आधिकारिक नक्शा, उसके स्रोत के साथ, हम यहाँ लगा रहे हैं।",
+  planPendingNote:
+    "तब तक Final Development Plan, गाँवों का नक्शा और TP स्कीम के नक्शे आधिकारिक धोलेरा साइट पर Development Plan में देखें।",
+  planOfficialCta: "आधिकारिक धोलेरा साइट खोलें",
   planExpand: "बड़ा करके देखें",
   planClose: "बंद करें",
   planZoomIn: "ज़ूम इन",
@@ -72,7 +85,7 @@ const hi: V2Copy = {
   visionAlt:
     "धोलेरा SIR कॉरिडोर का सुनहरी रोशनी वाला एरियल चित्र: एक्सप्रेसवे, सोलर पार्क, निर्माण और एयरपोर्ट बेल्ट",
   disclaimer:
-    "इस पेज के आंकड़े, कॉरिडोर के ₹20 लाख करोड़ और टाटा प्लांट के ₹1 लाख करोड़, मीटिंग में बोले गए अनुमान हैं। ये रिटर्न का वादा नहीं हैं। टाइटल, NA यूज़ और प्लान अप्रूवल पेपर पर पढ़कर ही तय करें। मास्टर प्लान दिशा के लिए रंगीन लेआउट है। गर्म रोशनी वाला चित्र धोलेरा SIR कॉरिडोर का इलस्ट्रेटिव विजन है, किसी एक प्लॉट की फोटो नहीं।",
+    "इस पेज के आंकड़े, कॉरिडोर के ₹20 लाख करोड़ और टाटा प्लांट के ₹1 लाख करोड़, मीटिंग में बोले गए अनुमान हैं। ये रिटर्न का वादा नहीं हैं। टाइटल, NA यूज़ और प्लान अप्रूवल पेपर पर पढ़कर ही तय करें। गर्म रोशनी वाला चित्र धोलेरा SIR कॉरिडोर का इलस्ट्रेटिव विजन है, किसी एक प्लॉट की फोटो नहीं।",
 };
 
 const gu: V2Copy = {
@@ -80,6 +93,11 @@ const gu: V2Copy = {
   planTitle: "ધોલેરા સ્માર્ટ સિટી માસ્ટર પ્લાન",
   planLead:
     "એરપોર્ટ, એક્સપ્રેસવે, સોલર પાર્ક, ફ્રેટ અને પહેલા એક્ટિવેશન એરિયાના રંગીન ઝોન. દરેક ઝોન પાસેથી જોવા પ્લાન પર ટૅપ કરો.",
+  planPendingLead:
+    "ધોલેરા SIR નો સત્તાવાર ડેવલપમેન્ટ પ્લાન DSIRDA અને DICDL બહાર પાડે છે. એ જ સત્તાવાર નકશો, તેના સ્ત્રોત સાથે, અમે અહીં મૂકી રહ્યા છીએ.",
+  planPendingNote:
+    "ત્યાં સુધી Final Development Plan, ગામોનો નકશો અને TP સ્કીમના નકશા સત્તાવાર ધોલેરા સાઇટ પર Development Plan માં જુઓ.",
+  planOfficialCta: "સત્તાવાર ધોલેરા સાઇટ ખોલો",
   planExpand: "મોટું કરીને જુઓ",
   planClose: "બંધ કરો",
   planZoomIn: "ઝૂમ ઇન",
@@ -99,7 +117,7 @@ const gu: V2Copy = {
   visionAlt:
     "ધોલેરા SIR કોરિડોરનું સોનેરી અજવાળાનું એરિયલ ચિત્ર: એક્સપ્રેસવે, સોલર પાર્ક, બાંધકામ અને એરપોર્ટ બેલ્ટ",
   disclaimer:
-    "આ પેજના આંકડા, કોરિડોરના ₹20 લાખ કરોડ અને ટાટા પ્લાન્ટના ₹1 લાખ કરોડ, મિટિંગમાં બોલાયેલા અંદાજ છે. આ વળતરનું વચન નથી. ટાઇટલ, NA ઉપયોગ અને પ્લાન મંજૂરી પેપર પર વાંચીને જ નક્કી કરો. માસ્ટર પ્લાન દિશા માટે રંગીન લેઆઉટ છે. ગરમ અજવાળાનું ચિત્ર ધોલેરા SIR કોરિડોરનું ઇલસ્ટ્રેટિવ વિઝન છે, એક પ્લોટનો ફોટો નથી.",
+    "આ પેજના આંકડા, કોરિડોરના ₹20 લાખ કરોડ અને ટાટા પ્લાન્ટના ₹1 લાખ કરોડ, મિટિંગમાં બોલાયેલા અંદાજ છે. આ વળતરનું વચન નથી. ટાઇટલ, NA ઉપયોગ અને પ્લાન મંજૂરી પેપર પર વાંચીને જ નક્કી કરો. ગરમ અજવાળાનું ચિત્ર ધોલેરા SIR કોરિડોરનું ઇલસ્ટ્રેટિવ વિઝન છે, એક પ્લોટનો ફોટો નથી.",
 };
 
 const mr: V2Copy = {
@@ -107,6 +125,11 @@ const mr: V2Copy = {
   planTitle: "धोलेरा स्मार्ट सिटी मास्टर प्लॅन",
   planLead:
     "एअरपोर्ट, एक्सप्रेसवे, सोलर पार्क, फ्रेट आणि पहिल्या अॅक्टिवेशन एरियाचे रंगीत झोन. प्रत्येक झोन जवळून पाहण्यासाठी प्लॅनवर टॅप करा.",
+  planPendingLead:
+    "धोलेरा SIR चा अधिकृत डेव्हलपमेंट प्लॅन DSIRDA आणि DICDL प्रसिद्ध करतात. तोच अधिकृत नकाशा, त्याच्या स्रोतासह, आम्ही इथे लावत आहोत.",
+  planPendingNote:
+    "तोपर्यंत Final Development Plan, गावांचा नकाशा आणि TP स्कीमचे नकाशे अधिकृत धोलेरा साइटवर Development Plan मध्ये पाहा.",
+  planOfficialCta: "अधिकृत धोलेरा साइट उघडा",
   planExpand: "मोठे करून पाहा",
   planClose: "बंद करा",
   planZoomIn: "झूम इन",
@@ -126,7 +149,7 @@ const mr: V2Copy = {
   visionAlt:
     "धोलेरा SIR कॉरिडॉरचे सोनेरी प्रकाशातील एरियल चित्र: एक्सप्रेसवे, सोलर पार्क, बांधकाम आणि एअरपोर्ट बेल्ट",
   disclaimer:
-    "या पानावरील आकडे, कॉरिडॉरचे ₹20 लाख कोटी आणि टाटा प्लांटचे ₹1 लाख कोटी, मीटिंगमध्ये सांगितलेले अंदाज आहेत. हे परताव्याचे वचन नाही. टायटल, NA वापर आणि प्लॅन मंजुरी कागदपत्रांवर वाचूनच ठरवा. मास्टर प्लॅन दिशेसाठी रंगीत लेआउट आहे. उबदार प्रकाशातील चित्र धोलेरा SIR कॉरिडॉरचे इलस्ट्रेटिव्ह व्हिजन आहे, एका प्लॉटचा फोटो नाही.",
+    "या पानावरील आकडे, कॉरिडॉरचे ₹20 लाख कोटी आणि टाटा प्लांटचे ₹1 लाख कोटी, मीटिंगमध्ये सांगितलेले अंदाज आहेत. हे परताव्याचे वचन नाही. टायटल, NA वापर आणि प्लॅन मंजुरी कागदपत्रांवर वाचूनच ठरवा. उबदार प्रकाशातील चित्र धोलेरा SIR कॉरिडॉरचे इलस्ट्रेटिव्ह व्हिजन आहे, एका प्लॉटचा फोटो नाही.",
 };
 
 const copy: Record<Locale, V2Copy> = { en, hi, gu, mr };
