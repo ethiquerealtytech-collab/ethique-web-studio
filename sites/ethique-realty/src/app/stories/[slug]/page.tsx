@@ -139,7 +139,11 @@ export default async function StoryPage({
           <div className="relative h-[42vh] min-h-[260px] w-full overflow-hidden bg-[var(--forest-mid)] md:h-[48vh]">
             <Image
               src={story.image}
-              alt={`${story.title} in the Dholera corridor`}
+              alt={
+                story.image.includes("vision-aerial")
+                  ? "Illustrative aerial of the Dholera SIR corridor, not the official plan"
+                  : `${story.title} in the Dholera corridor`
+              }
               fill
               priority
               sizes="100vw"
