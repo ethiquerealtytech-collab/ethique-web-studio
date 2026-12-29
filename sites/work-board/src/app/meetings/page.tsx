@@ -8,8 +8,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-// Built from meetings/*.json at deploy time. A new meeting file in a commit rebuilds this page.
-export const dynamic = "force-static";
+// Read from meetings/*.json when the board builds. A new meeting file in a commit rebuilds this page.
 
 export default function MeetingsPage() {
   const { meetings, problems } = readMeetings(join(process.cwd(), "meetings"));
