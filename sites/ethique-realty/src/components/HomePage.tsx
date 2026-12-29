@@ -43,7 +43,7 @@ export function HomePage({ locale }: Props) {
 
       <main id="main" lang={meta.bcp47}>
         <section className="grain relative min-h-[100svh] overflow-hidden bg-forest text-cream">
-          <HeroBackdrop pauseLabel={t.pauseFilm} playLabel={t.playFilm} />
+          <HeroBackdrop />
           <HeroBrand locale={locale} />
         </section>
 

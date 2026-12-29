@@ -7,6 +7,10 @@ import { planZones } from "@/data/v2Media";
 
 const PLAN_WEBP = "/v2/dholera-smart-plan-clean.webp";
 const PLAN_PNG = "/v2/dholera-smart-plan-clean.png";
+// The old plan image came from the internet and is not the official DSIR map (Sync Up, 28 Dec 2026).
+// Keep this false until the official DSIRDA/DICDL file is added under public/v2 with its source line.
+const SHOW_PLAN_IMAGE = false;
+const OFFICIAL_SITE = "https://dholera.gujarat.gov.in/";
 const PLAN_W = 1376;
 const PLAN_H = 768;
 
@@ -66,6 +70,31 @@ export function MasterPlan({ copy }: Props) {
     setOpen(false);
     setZoomed(false);
   };
+
+  if (!SHOW_PLAN_IMAGE) {
+    return (
+      <section id="master-plan" className="section bg-cream">
+        <div className="section-wrap">
+          <Reveal variant="rise">
+            <p className="chapter-mark">{copy.planMark}</p>
+            <h2 className="section-title max-w-3xl text-forest">{copy.planTitle}</h2>
+            <p className="mt-5 max-w-2xl text-forest/75">{copy.planPendingLead}</p>
+          </Reveal>
+          <div className="corner-frame mt-10 max-w-2xl bg-beige">
+            <p className="text-base leading-relaxed text-forest/80">{copy.planPendingNote}</p>
+            <a
+              className="plan-official-link mt-6 inline-flex min-h-11 items-center border border-forest px-5 text-sm text-forest"
+              href={OFFICIAL_SITE}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {copy.planOfficialCta}
+            </a>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section id="master-plan" className="section bg-cream">

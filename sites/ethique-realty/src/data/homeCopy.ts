@@ -3,6 +3,8 @@ import type { Locale } from "@/lib/locale";
 export type HomeCopy = {
   skip: string;
   h1: string;
+  heroKicker: string;
+  heroTitle: string;
   heroLine: string;
   logoAlt: string;
   enquire: string;
@@ -100,8 +102,10 @@ export type HomeCopy = {
 const en: HomeCopy = {
   skip: "Skip to content",
   h1: "Ethique Realty: land advisory for Dholera Smart City",
+  heroKicker: "Land advisory in Dholera SIR, Gujarat",
+  heroTitle: "Buy Dholera land with the facts in hand.",
   heroLine:
-    "Expressway, airport, civic works, and industry taking shape across DSIR. We walk what is live before you commit.",
+    "We check the papers and walk the plot with you, and tell you plainly what is built today and what is still on the plan.",
   logoAlt: "Ethique Realty - Your Ethical Partner",
   enquire: "Enquire now",
   whatsapp: "WhatsApp",
@@ -362,8 +366,10 @@ const en: HomeCopy = {
 const hi: HomeCopy = {
   skip: "मुख्य सामग्री पर जाएँ",
   h1: "Ethique Realty: धोलेरा स्मार्ट सिटी लैंड एडवाइज़री",
+  heroKicker: "धोलेरा SIR, गुजरात में लैंड एडवाइज़री",
+  heroTitle: "धोलेरा में ज़मीन लें, पूरी जानकारी के साथ।",
   heroLine:
-    "एक्सप्रेसवे, एयरपोर्ट, सिविक वर्क्स और इंडस्ट्री DSIR में आकार ले रही है। कमिटमेंट से पहले हम वही दिखाते हैं जो ज़मीन पर लाइव है।",
+    "हम कागज़ जाँचते हैं, आपके साथ प्लॉट देखने चलते हैं, और साफ़ बताते हैं कि आज क्या बन चुका है और क्या अभी प्लान में है।",
   logoAlt: "Ethique Realty - आपका नैतिक साथी",
   enquire: "अभी पूछें",
   whatsapp: "WhatsApp",
@@ -589,8 +595,10 @@ const hi: HomeCopy = {
 const gu: HomeCopy = {
   skip: "મુખ્ય કન્ટેન્ટ પર જાઓ",
   h1: "Ethique Realty: ધોલેરા સ્માર્ટ સિટી લેન્ડ એડવાઇઝરી",
+  heroKicker: "ધોલેરા SIR, ગુજરાતમાં લેન્ડ એડવાઇઝરી",
+  heroTitle: "ધોલેરામાં જમીન લો, પૂરી માહિતી સાથે.",
   heroLine:
-    "એક્સપ્રેસવે, એરપોર્ટ, સિવિક વર્ક્સ અને ઇન્ડસ્ટ્રી DSIRમાં આકાર લઈ રહી છે. કમિટમેન્ટ પહેલાં અમે જે લાઇવ છે તે જમીન પર બતાવીએ છીએ.",
+    "અમે કાગળો તપાસીએ છીએ, તમારી સાથે પ્લોટ જોવા આવીએ છીએ, અને સ્પષ્ટ કહીએ છીએ કે આજે શું બની ગયું છે અને શું હજી પ્લાનમાં છે.",
   logoAlt: "Ethique Realty - તમારો નૈતિક ભાગીદાર",
   enquire: "હમણાં પૂછો",
   whatsapp: "WhatsApp",
@@ -831,8 +839,10 @@ const gu: HomeCopy = {
 const mr: HomeCopy = {
   skip: "मुख्य मजकुराकडे जा",
   h1: "Ethique Realty: धोलेरा स्मार्ट सिटी लँड अॅडव्हायझरी",
+  heroKicker: "धोलेरा SIR, गुजरातमध्ये लँड अॅडव्हायझरी",
+  heroTitle: "धोलेरामध्ये जमीन घ्या, पूर्ण माहितीसह.",
   heroLine:
-    "एक्सप्रेसवे, एअरपोर्ट, सिविक वर्क्स आणि इंडस्ट्री DSIR मध्ये आकार घेत आहे. कमिटमेंटपूर्वी आम्ही जे लाइव्ह आहे ते जमिनीवर दाखवतो.",
+    "आम्ही कागदपत्रे तपासतो, तुमच्यासोबत प्लॉट पाहायला येतो, आणि स्पष्ट सांगतो की आज काय उभे राहिले आहे आणि काय अजून प्लॅनमध्ये आहे.",
   logoAlt: "Ethique Realty - तुमचा नैतिक भागीदार",
   enquire: "आत्ता विचारा",
   whatsapp: "WhatsApp",

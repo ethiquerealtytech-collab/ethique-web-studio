@@ -749,27 +749,6 @@ html.menu-open .site-header {
   background: var(--cream);
 }
 
-.hero-film-btn {
-  position: absolute;
-  top: 5.5rem;
-  right: var(--gutter);
-  z-index: 3;
-  min-height: 44px;
-  padding-inline: 0.9rem;
-  border: 1px solid rgba(241, 232, 216, 0.5);
-  background: rgba(11, 35, 25, 0.72);
-  color: #f7f1e6;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.hero-film-btn:hover {
-  border-color: var(--cognac-soft);
-  color: var(--cognac-soft);
-}
-
 .media-ground {
   background: var(--forest-mid);
 }
@@ -1250,3 +1229,7 @@ html.motion .reveal-group.is-in [data-stagger-item] {
     transition: none;
   }
 }
+
+.plan-official-link { cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+.plan-official-link:hover { background: var(--forest); color: var(--cream); }
+.plan-official-link:active { opacity: 0.85; }
