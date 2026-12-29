@@ -1018,10 +1018,11 @@ html.motion .reveal-group.is-in [data-stagger-item] {
   height: auto;
 }
 
+/* Sits under the plan, not over it, so the plan's own source line stays readable. */
 .plan-open-label {
-  position: absolute;
-  right: 0.75rem;
-  bottom: 0.75rem;
+  display: block;
+  width: fit-content;
+  margin: 0.6rem 0 0 auto;
   background: #2c1e16;
   color: var(--cream);
   padding: 0.55rem 0.8rem;
@@ -1108,7 +1109,7 @@ html.motion .reveal-group.is-in [data-stagger-item] {
 }
 
 .plan-stage.is-zoomed .plan-stage-img {
-  width: 1376px;
+  width: 2560px;
   max-width: none;
 }
 

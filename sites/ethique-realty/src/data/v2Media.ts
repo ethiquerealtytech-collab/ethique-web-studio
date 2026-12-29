@@ -13,14 +13,10 @@ export const civicChapters = [
 
 /** Zone names printed on the colour master plan. */
 export const planZones = [
-  "Dholera International Airport",
-  "Ahmedabad-Dholera Expressway",
-  "Solar Park",
-  "Metro Rail Corridor",
-  "Dedicated Freight",
-  "Activation Area TP1 & TP2",
-  "Industrial Zone",
-  "Logistics Hub",
-  "CBD",
-  "Residential Zone",
+  "Total SIR area: 920 sq km",
+  "TP development area: 422 sq km",
+  "TP 1: about 51 sq km",
+  "TP 2: about 102 sq km",
+  "Activation Area: about 22.5 sq km (TP 2A and 4A)",
+  "Airport near Navagam, about 20 km from Dholera",
 ] as const;
